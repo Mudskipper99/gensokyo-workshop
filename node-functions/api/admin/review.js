@@ -4,6 +4,7 @@ import {
   deleteRelease,
   downloadReleaseAsset,
   getReleaseById,
+  listReleases,
   putIndexJson,
 } from "../../../_lib/github.js";
 import { extractScriptFromPck } from "../../../_lib/pck_audit.js";
@@ -77,13 +78,17 @@ export async function onRequestPost(context) {
       const modId = String(body.mod_id || "").trim();
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id" }, 400);
       let removed = null;
+      let removedTag = "";
       await putIndexJson(
         repo,
         token,
         (idx) => {
           const list = Array.isArray(idx.mods) ? idx.mods : [];
           const target = list.find((m) => m.id === modId);
-          if (target) removed = target.title || modId;
+          if (target) {
+            removed = target.title || modId;
+            removedTag = target.release_tag || "";
+          }
           idx.mods = list.filter((m) => m.id !== modId);
           return idx;
         },
@@ -91,6 +96,17 @@ export async function onRequestPost(context) {
       );
       if (!removed) {
         return jsonResponse({ ok: false, error: `未找到已上架 MOD: ${modId}` }, 404);
+      }
+      // 顺带清理对应的公开 Release 与 Git Tag，避免仓库堆积废弃附件
+      if (removedTag) {
+        try {
+          const allRel = await listReleases(repo, token, 50);
+          const rel = allRel.find((r) => r.tag_name === removedTag);
+          if (rel) await deleteRelease(repo, token, rel.id).catch(() => {});
+          await deleteGitTag(repo, token, removedTag).catch(() => {});
+        } catch {
+          // ignore cleanup failure
+        }
       }
       return jsonResponse({ ok: true, action: "takedown", mod_id: modId, title: removed });
     }

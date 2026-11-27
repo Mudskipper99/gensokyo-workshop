@@ -13,7 +13,7 @@ export async function onRequestGet(context) {
     const nocache = reqUrl.searchParams.get("nocache") === "1";
 
     let data = null;
-    if (nocache && token) {
+    if (token) {
       try {
         const res = await getIndexJson(repo, token);
         data = res.index;
@@ -37,11 +37,6 @@ export async function onRequestGet(context) {
       } catch {
         data = null;
       }
-    }
-
-    if (!data && token) {
-      const res = await getIndexJson(repo, token);
-      data = res.index;
     }
 
     if (!data || !Array.isArray(data.mods)) {
@@ -90,7 +85,7 @@ export async function onRequestGet(context) {
         status: 200,
         headers: corsHeaders({
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": nocache ? "no-store" : "public, max-age=15",
+          "Cache-Control": "no-store",
         }),
       }
     );

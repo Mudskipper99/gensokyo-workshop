@@ -209,7 +209,7 @@
     async function loadMods(nocache = false) {
       const grid = document.getElementById("modsGrid");
       try {
-        const res = await fetch("/api/mods" + (nocache ? "?nocache=1" : ""));
+        const res = await fetch("/api/mods?_t=" + Date.now() + (nocache ? "&nocache=1" : ""), { cache: "no-store" });
         const data = await res.json();
         allMods = Array.isArray(data.mods) ? data.mods : [];
         document.getElementById("repoInfo").textContent = `仓库：${data.repo || ""} · 已上架 ${allMods.length} 款 MOD`;
