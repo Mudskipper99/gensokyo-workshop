@@ -1,5 +1,5 @@
-import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../_lib/auth.js";
-import { getIndexJson } from "../_lib/github.js";
+import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { getIndexJson } from "../../_lib/github.js";
 
 export function onRequestOptions() {
   return optionsResponse();
