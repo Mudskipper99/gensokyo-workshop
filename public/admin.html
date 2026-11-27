@@ -210,8 +210,15 @@
     async function apiAdmin(url, opt = {}) {
       const headers = { "X-Admin-Secret": adminSecret, ...(opt.headers || {}) };
       const r = await fetch(url, { ...opt, headers });
-      const data = await r.json();
-      if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+      const rawText = await r.text();
+      let data = null;
+      try {
+        data = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        const plain = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+        throw new Error(`HTTP ${r.status} 非 JSON 响应: ${plain || "(空)"}`);
+      }
+      if (!r.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${r.status}`);
       return data;
     }
 

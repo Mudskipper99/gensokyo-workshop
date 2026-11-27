@@ -2,6 +2,7 @@ import { getEnv, jsonResponse, optionsResponse, sha256Hex, verifyUploadToken } f
 import { deleteRelease, getReleaseById, uploadReleaseAsset } from "../../../_lib/github.js";
 import { auditPckBuffer } from "../../../_lib/pck_audit.js";
 import {
+  makeSafeReleaseAssetName,
   publishSubmissionRelease,
   readSubmissionFromRelease,
   saveSubmissionToRelease,
@@ -14,133 +15,140 @@ export function onRequestOptions() {
 }
 
 export async function onRequestPost(context) {
-  const ghToken = getEnv(context, "GITHUB_TOKEN", "");
-  const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-  if (!ghToken) {
-    return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN" }, 500);
-  }
-
-  const reqUrl = new URL(context.request.url);
-  const uploadToken = reqUrl.searchParams.get("token") || "";
-  const partIdx = parseInt(reqUrl.searchParams.get("part") || "0", 10);
-
-  const verified = verifyUploadToken(context, uploadToken);
-  if (!verified.ok) {
-    return jsonResponse({ ok: false, error: verified.error }, 401);
-  }
-  const tok = verified.payload;
-  if (!Number.isInteger(partIdx) || partIdx < 0 || partIdx >= Number(tok.total_parts || 1)) {
-    return jsonResponse({ ok: false, error: "分片序号非法" }, 400);
-  }
-
-  let chunkBuf;
   try {
-    const ab = await context.request.arrayBuffer();
-    chunkBuf = Buffer.from(ab);
-  } catch (err) {
-    return jsonResponse({ ok: false, error: `读取上传分片失败: ${err.message}` }, 400);
-  }
-
-  if (!chunkBuf.byteLength || chunkBuf.byteLength > MAX_PART_BYTES) {
-    return jsonResponse({ ok: false, error: `分片大小异常 (${chunkBuf.byteLength} bytes)` }, 400);
-  }
-
-  if (partIdx === 0 && chunkBuf.subarray(0, 4).toString("ascii") !== "GDPC") {
-    await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-    return jsonResponse({ ok: false, error: "文件魔数不是 GDPC，已拒绝并清理草稿" }, 400);
-  }
-
-  const release = await getReleaseById(repo, ghToken, tok.release_id);
-
-  // 单片快速路径：≤ 3.5 MB 的 MOD 一次完成验签、服务端独立安检与入库
-  if (Number(tok.total_parts) === 1) {
-    if (chunkBuf.byteLength !== Number(tok.expected_size)) {
-      await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse({ ok: false, error: "上传字节数与声明不一致，草稿已丢弃" }, 400);
-    }
-    const actualSha = sha256Hex(chunkBuf);
-    if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
-      await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse({ ok: false, error: "SHA-256 校验失败，上传已损毁" }, 400);
+    const ghToken = getEnv(context, "GITHUB_TOKEN", "");
+    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
+    if (!ghToken) {
+      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN" }, 500);
     }
 
-    const serverAudit = auditPckBuffer(chunkBuf, tok.filename);
-    if (serverAudit.level === "blocked") {
+    const reqUrl = new URL(context.request.url);
+    const uploadToken = reqUrl.searchParams.get("token") || "";
+    const partIdx = parseInt(reqUrl.searchParams.get("part") || "0", 10);
+
+    const verified = verifyUploadToken(context, uploadToken);
+    if (!verified.ok) {
+      return jsonResponse({ ok: false, error: verified.error }, 401);
+    }
+    const tok = verified.payload;
+    if (!Number.isInteger(partIdx) || partIdx < 0 || partIdx >= Number(tok.total_parts || 1)) {
+      return jsonResponse({ ok: false, error: "分片序号非法" }, 400);
+    }
+
+    let chunkBuf;
+    try {
+      const ab = await context.request.arrayBuffer();
+      chunkBuf = Buffer.from(ab);
+    } catch (err) {
+      return jsonResponse({ ok: false, error: `读取上传分片失败: ${err.message}` }, 400);
+    }
+
+    if (!chunkBuf.byteLength || chunkBuf.byteLength > MAX_PART_BYTES) {
+      return jsonResponse({ ok: false, error: `分片大小异常 (${chunkBuf.byteLength} bytes)` }, 400);
+    }
+
+    if (partIdx === 0 && chunkBuf.subarray(0, 4).toString("ascii") !== "GDPC") {
       await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse(
-        {
-          ok: false,
-          blocked: true,
-          error: `云端安检一票拒收：${serverAudit.blocked_reason || serverAudit.summary}`,
-          server_audit: serverAudit,
-        },
-        400
+      return jsonResponse({ ok: false, error: "文件魔数不是 GDPC，已拒绝并清理草稿" }, 400);
+    }
+
+    const release = await getReleaseById(repo, ghToken, tok.release_id);
+
+    // 单片快速路径：≤ 3.5 MB 的 MOD 一次完成验签、服务端独立安检与入库
+    if (Number(tok.total_parts) === 1) {
+      if (chunkBuf.byteLength !== Number(tok.expected_size)) {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse({ ok: false, error: "上传字节数与声明不一致，草稿已丢弃" }, 400);
+      }
+      const actualSha = sha256Hex(chunkBuf);
+      if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse({ ok: false, error: "SHA-256 校验失败，上传已损毁" }, 400);
+      }
+
+      const serverAudit = auditPckBuffer(chunkBuf, tok.filename);
+      if (serverAudit.level === "blocked") {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse(
+          {
+            ok: false,
+            blocked: true,
+            error: `云端安检一票拒收：${serverAudit.blocked_reason || serverAudit.summary}`,
+            server_audit: serverAudit,
+          },
+          400
+        );
+      }
+
+      const safeAssetName = makeSafeReleaseAssetName(tok.mod_id, tok.filename);
+      const pckAsset = await uploadReleaseAsset(
+        repo,
+        ghToken,
+        release.upload_url,
+        safeAssetName,
+        chunkBuf,
+        "application/octet-stream"
       );
+
+      const subObj = (await readSubmissionFromRelease(repo, ghToken, release)) || {
+        submission_id: tok.sub_id,
+        mod_id: tok.mod_id,
+        filename: tok.filename,
+        size: tok.expected_size,
+        sha256: tok.expected_sha256,
+      };
+      subObj.asset_name = pckAsset.name || safeAssetName;
+      subObj.server_audit = serverAudit;
+      subObj.pck_asset_id = pckAsset.id;
+      subObj.status = "pending_review";
+
+      await saveSubmissionToRelease(repo, ghToken, release, subObj);
+
+      if (tok.whitelisted && serverAudit.level === "safe") {
+        const freshRelease = await getReleaseById(repo, ghToken, tok.release_id);
+        const published = await publishSubmissionRelease(repo, ghToken, freshRelease, subObj, "whitelist-auto");
+        return jsonResponse({
+          ok: true,
+          completed: true,
+          status: "published",
+          submission_id: tok.sub_id,
+          mod_id: tok.mod_id,
+          server_audit: serverAudit,
+          published,
+          message: "白名单创作者且通过零联网绿标安检，已自动上架幻想工坊！",
+        });
+      }
+
+      return jsonResponse({
+        ok: true,
+        completed: true,
+        status: "pending_review",
+        submission_id: tok.sub_id,
+        mod_id: tok.mod_id,
+        server_audit: serverAudit,
+        message: "上传并完成云端安检！已进入站长审核队列，请耐心等待放行。",
+      });
     }
 
-    const pckAsset = await uploadReleaseAsset(
+    // 多分片暂存至 Draft Release
+    await uploadReleaseAsset(
       repo,
       ghToken,
       release.upload_url,
-      tok.filename,
+      `__part_${partIdx}.bin`,
       chunkBuf,
       "application/octet-stream"
     );
 
-    const subObj = (await readSubmissionFromRelease(repo, ghToken, release)) || {
-      submission_id: tok.sub_id,
-      mod_id: tok.mod_id,
-      filename: tok.filename,
-      size: tok.expected_size,
-      sha256: tok.expected_sha256,
-    };
-    subObj.server_audit = serverAudit;
-    subObj.pck_asset_id = pckAsset.id;
-    subObj.status = "pending_review";
-
-    await saveSubmissionToRelease(repo, ghToken, release, subObj);
-
-    if (tok.whitelisted && serverAudit.level === "safe") {
-      const freshRelease = await getReleaseById(repo, ghToken, tok.release_id);
-      const published = await publishSubmissionRelease(repo, ghToken, freshRelease, subObj, "whitelist-auto");
-      return jsonResponse({
-        ok: true,
-        completed: true,
-        status: "published",
-        submission_id: tok.sub_id,
-        mod_id: tok.mod_id,
-        server_audit: serverAudit,
-        published,
-        message: "白名单创作者且通过零联网绿标安检，已自动上架幻想工坊！",
-      });
-    }
-
     return jsonResponse({
       ok: true,
-      completed: true,
-      status: "pending_review",
-      submission_id: tok.sub_id,
-      mod_id: tok.mod_id,
-      server_audit: serverAudit,
-      message: "上传并完成云端安检！已进入站长审核队列，请耐心等待放行。",
+      completed: false,
+      part: partIdx,
+      total_parts: tok.total_parts,
+      received_bytes: chunkBuf.byteLength,
     });
+  } catch (err) {
+    const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
+    return jsonResponse({ ok: false, error: (err && err.message) || String(err) }, status);
   }
-
-  // 多分片暂存至 Draft Release
-  await uploadReleaseAsset(
-    repo,
-    ghToken,
-    release.upload_url,
-    `__part_${partIdx}.bin`,
-    chunkBuf,
-    "application/octet-stream"
-  );
-
-  return jsonResponse({
-    ok: true,
-    completed: false,
-    part: partIdx,
-    total_parts: tok.total_parts,
-    received_bytes: chunkBuf.byteLength,
-  });
 }

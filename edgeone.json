@@ -1,3 +1,6 @@
 {
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "cloudFunctions": {
+    "maxDuration": 60
+  }
 }

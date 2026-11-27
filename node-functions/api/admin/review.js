@@ -7,105 +7,112 @@ import {
   putIndexJson,
 } from "../../../_lib/github.js";
 import { extractScriptFromPck } from "../../../_lib/pck_audit.js";
-import { publishSubmissionRelease, readSubmissionFromRelease } from "../../../_lib/workshop_ops.js";
+import {
+  findPckAsset,
+  publishSubmissionRelease,
+  readSubmissionFromRelease,
+} from "../../../_lib/workshop_ops.js";
 
 export function onRequestOptions() {
   return optionsResponse();
 }
 
 export async function onRequestPost(context) {
-  const auth = checkAdminSecret(context);
-  if (!auth.ok) {
-    return jsonResponse({ ok: false, error: auth.error }, auth.status);
-  }
-
-  const token = getEnv(context, "GITHUB_TOKEN", "");
-  const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-  if (!token) {
-    return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN" }, 500);
-  }
-
-  let body;
   try {
-    body = await context.request.json();
-  } catch {
-    return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400);
-  }
-
-  const action = String(body.action || "").trim().toLowerCase();
-
-  if (action === "approve") {
-    const releaseId = body.release_id;
-    const note = String(body.note || "").trim();
-    if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
-
-    const release = await getReleaseById(repo, token, releaseId);
-    const subObj = await readSubmissionFromRelease(repo, token, release);
-    if (!subObj) {
-      return jsonResponse({ ok: false, error: "草稿内缺少 submission.json 元数据" }, 404);
+    const auth = checkAdminSecret(context);
+    if (!auth.ok) {
+      return jsonResponse({ ok: false, error: auth.error }, auth.status);
     }
 
-    const published = await publishSubmissionRelease(repo, token, release, subObj, note);
-    const safeOut = { ...published };
-    delete safeOut.update_key_hash;
-    return jsonResponse({ ok: true, action: "approve", published: safeOut });
-  }
+    const token = getEnv(context, "GITHUB_TOKEN", "");
+    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
+    if (!token) {
+      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN" }, 500);
+    }
 
-  if (action === "reject") {
-    const releaseId = body.release_id;
-    if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
-    let tagName = "";
+    let body;
     try {
-      const rel = await getReleaseById(repo, token, releaseId);
-      tagName = rel.tag_name || "";
+      body = await context.request.json();
     } catch {
-      tagName = "";
+      return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400);
     }
-    await deleteRelease(repo, token, releaseId);
-    if (tagName) {
-      await deleteGitTag(repo, token, tagName).catch(() => {});
-    }
-    return jsonResponse({ ok: true, action: "reject", release_id: releaseId });
-  }
 
-  if (action === "takedown") {
-    const modId = String(body.mod_id || "").trim();
-    if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id" }, 400);
-    let removed = null;
-    await putIndexJson(
-      repo,
-      token,
-      (idx) => {
-        const list = Array.isArray(idx.mods) ? idx.mods : [];
-        const target = list.find((m) => m.id === modId);
-        if (target) removed = target.title || modId;
-        idx.mods = list.filter((m) => m.id !== modId);
-        return idx;
-      },
-      `Takedown MOD ${modId}`
-    );
-    if (!removed) {
-      return jsonResponse({ ok: false, error: `未找到已上架 MOD: ${modId}` }, 404);
-    }
-    return jsonResponse({ ok: true, action: "takedown", mod_id: modId, title: removed });
-  }
+    const action = String(body.action || "").trim().toLowerCase();
 
-  if (action === "get_source") {
-    const releaseId = body.release_id;
-    const filePath = String(body.file_path || "").trim();
-    if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
-    const release = await getReleaseById(repo, token, releaseId);
-    const subObj = await readSubmissionFromRelease(repo, token, release);
-    const assets = Array.isArray(release.assets) ? release.assets : [];
-    const targetName = (subObj && subObj.filename) || "";
-    const pckAsset = assets.find((a) => a.name === targetName) || assets.find((a) => a.name.toLowerCase().endsWith(".pck"));
-    if (!pckAsset) {
-      return jsonResponse({ ok: false, error: "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
-    }
-    const pckBuf = await downloadReleaseAsset(repo, token, pckAsset.id);
-    const extracted = extractScriptFromPck(pckBuf, filePath);
-    return jsonResponse(extracted, extracted.ok ? 200 : 400);
-  }
+    if (action === "approve") {
+      const releaseId = body.release_id;
+      const note = String(body.note || "").trim();
+      if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
 
-  return jsonResponse({ ok: false, error: `不支持的 action: ${action}` }, 400);
+      const release = await getReleaseById(repo, token, releaseId);
+      const subObj = await readSubmissionFromRelease(repo, token, release);
+      if (!subObj) {
+        return jsonResponse({ ok: false, error: "草稿内缺少 submission.json 元数据" }, 404);
+      }
+
+      const published = await publishSubmissionRelease(repo, token, release, subObj, note);
+      const safeOut = { ...published };
+      delete safeOut.update_key_hash;
+      return jsonResponse({ ok: true, action: "approve", published: safeOut });
+    }
+
+    if (action === "reject") {
+      const releaseId = body.release_id;
+      if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
+      let tagName = "";
+      try {
+        const rel = await getReleaseById(repo, token, releaseId);
+        tagName = rel.tag_name || "";
+      } catch {
+        tagName = "";
+      }
+      await deleteRelease(repo, token, releaseId);
+      if (tagName) {
+        await deleteGitTag(repo, token, tagName).catch(() => {});
+      }
+      return jsonResponse({ ok: true, action: "reject", release_id: releaseId });
+    }
+
+    if (action === "takedown") {
+      const modId = String(body.mod_id || "").trim();
+      if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id" }, 400);
+      let removed = null;
+      await putIndexJson(
+        repo,
+        token,
+        (idx) => {
+          const list = Array.isArray(idx.mods) ? idx.mods : [];
+          const target = list.find((m) => m.id === modId);
+          if (target) removed = target.title || modId;
+          idx.mods = list.filter((m) => m.id !== modId);
+          return idx;
+        },
+        `Takedown MOD ${modId}`
+      );
+      if (!removed) {
+        return jsonResponse({ ok: false, error: `未找到已上架 MOD: ${modId}` }, 404);
+      }
+      return jsonResponse({ ok: true, action: "takedown", mod_id: modId, title: removed });
+    }
+
+    if (action === "get_source") {
+      const releaseId = body.release_id;
+      const filePath = String(body.file_path || "").trim();
+      if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
+      const release = await getReleaseById(repo, token, releaseId);
+      const subObj = await readSubmissionFromRelease(repo, token, release);
+      const pckAsset = findPckAsset(release.assets, subObj || {});
+      if (!pckAsset) {
+        return jsonResponse({ ok: false, error: "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
+      }
+      const pckBuf = await downloadReleaseAsset(repo, token, pckAsset.id);
+      const extracted = extractScriptFromPck(pckBuf, filePath);
+      return jsonResponse(extracted, extracted.ok ? 200 : 400);
+    }
+
+    return jsonResponse({ ok: false, error: `不支持的 action: ${action}` }, 400);
+  } catch (err) {
+    const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
+    return jsonResponse({ ok: false, error: (err && err.message) || String(err) }, status);
+  }
 }

@@ -44,6 +44,34 @@ export async function saveSubmissionToRelease(repo, token, release, submissionOb
   return uploaded;
 }
 
+export function findPckAsset(assets, submissionObj = {}) {
+  const list = Array.isArray(assets) ? assets : [];
+  const candidates = [submissionObj.asset_name, submissionObj.filename]
+    .map((x) => String(x || "").trim())
+    .filter(Boolean);
+  for (const name of candidates) {
+    const exact = list.find((a) => a.name === name);
+    if (exact) return exact;
+  }
+  return (
+    list.find(
+      (a) =>
+        a.name &&
+        a.name.toLowerCase().endsWith(".pck") &&
+        !a.name.startsWith("__part_")
+    ) || null
+  );
+}
+
+export function makeSafeReleaseAssetName(modId, origFilename) {
+  const base = String(origFilename || "").trim();
+  if (/^[A-Za-z0-9._-]+$/.test(base) && base.toLowerCase().endsWith(".pck")) {
+    return base;
+  }
+  const safeId = sanitizeTagPart(modId || "mod");
+  return `${safeId}.pck`;
+}
+
 export async function publishSubmissionRelease(repo, token, release, submissionObj, reviewerNote = "") {
   const modId = submissionObj.mod_id;
   const nowIso = new Date().toISOString();
@@ -62,15 +90,16 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     }
   } else {
     const assets = Array.isArray(release.assets) ? release.assets : [];
-    const pckAsset = assets.find((a) => a.name === submissionObj.filename);
+    const pckAsset = findPckAsset(assets, submissionObj);
     if (!pckAsset) {
-      throw new Error(`Draft Release 中未找到目标文件: ${submissionObj.filename}`);
+      throw new Error(`Draft Release 中未找到目标 .pck 资产 (期望: ${submissionObj.filename || "mod.pck"})`);
     }
-    for (const a of assets) {
-      if (a.name === "submission.json" || a.name.startsWith("__part_")) {
-        await deleteReleaseAsset(repo, token, a.id).catch(() => {});
-      }
-    }
+    const garbageAssets = assets.filter(
+      (a) => a.name === "submission.json" || (a.name && a.name.startsWith("__part_"))
+    );
+    await Promise.all(
+      garbageAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false))
+    );
     const shortTs = Date.now().toString(36).slice(-5);
     releaseTag = `mod-${sanitizeTagPart(modId)}-${sanitizeTagPart(submissionObj.version)}-${shortTs}`;
     const bodyText = [
@@ -92,7 +121,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
       prerelease: false,
     });
     const pubAssets = Array.isArray(publishedRel.assets) ? publishedRel.assets : [];
-    const pubPck = pubAssets.find((a) => a.name === submissionObj.filename) || pckAsset;
+    const pubPck = findPckAsset(pubAssets, submissionObj) || pckAsset;
     downloadUrl = pubPck.browser_download_url;
     releaseUrl = publishedRel.html_url || "";
   }
