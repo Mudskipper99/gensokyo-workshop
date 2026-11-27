@@ -1,6 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "",
+  "updated_at": "2026-11-27T17:10:54.199Z",
   "repo": "Mudskipper99/gensokyo-workshop",
-  "mods": []
+  "mods": [
+    {
+      "id": "mod-lssrra",
+      "title": "东方沙盒_幻想乡随机安科与好感骰MOD_修复版",
+      "version": "v0.1.1",
+      "author": "弹涂",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "东方沙盒_幻想乡随机安科与好感骰MOD_v0.1.1修复版.pck",
+      "size": 104608,
+      "sha256": "07cc94e9529cad83e6950498be82697bb9fdf86b00f192aa7f68ee91f45bcec3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-lssrra-v0.1.1-8mltf/mod-lssrra.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-lssrra-v0.1.1-8mltf",
+      "release_tag": "mod-mod-lssrra-v0.1.1-8mltf",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "AnkaModUI.gd"
+      ],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "1383e4d1b34dea202a6aa5f437e2eed322302853eaf24df7c50e5dd9b1e2f7be",
+      "reviewer_note": "",
+      "created_at": "2026-11-27T17:09:58.569Z",
+      "updated_at": "2026-11-27T17:10:51.939Z"
+    }
+  ]
 }
