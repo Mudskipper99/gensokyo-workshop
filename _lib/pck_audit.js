@@ -179,12 +179,17 @@ const DANGER_RULES = [
 const WARN_RULES = [
   {
     code: "network_api",
-    label: "包含 Godot 网络通信类",
-    regex: /\b(HTTPRequest|HTTPClient|StreamPeerTCP|StreamPeerTLS|PacketPeerUDP|WebSocketPeer|WebSocketClient|ENetMultiplayerPeer)\b/,
+    label: "包含 Godot 网络通信类（未见硬编码外发地址）",
+    regex: /\b(HTTPRequest|HTTPClient|ENetMultiplayerPeer)\b/,
+  },
+  {
+    code: "raw_socket_api",
+    label: "包含底层 Socket / WebSocket 网络类",
+    regex: /\b(StreamPeerTCP|StreamPeerTLS|PacketPeerUDP|WebSocketPeer|WebSocketClient)\b/,
   },
   {
     code: "external_url",
-    label: "代码中出现外部 HTTP/HTTPS 链接",
+    label: "代码中出现硬编码外部 HTTP/HTTPS 链接",
     regex: /["']https?:\/\/[^\s"'<>]+["']/i,
   },
   {
@@ -200,6 +205,8 @@ const WARN_RULES = [
 ];
 
 const FILE_ACCESS_RE = /\b(FileAccess|DirAccess)\b/;
+const OBFUSCATED_BYTES_RE = /\bMarshalls\.base64_to_|\bExpression\.new\s*\(|\bString\.chr\s*\(|PackedByteArray\s*\(\s*\[/;
+const READS_API_KEY_RE = /\bapi_key\b|\bAIClient\b/i;
 const CORE_HOOK_RE = /\b(PromptBuilder|GameState|ScheduleManager|CardDB)\b.*\.(set_script|new\s*\()|\.remap$/;
 const AUTOLOAD_RE = /^mods\/autoloads\/([^/]+\.gd)$/i;
 
@@ -265,6 +272,10 @@ export function auditPckBuffer(input, filename = "") {
   const autoloads = [];
   const remaps = [];
   let hasNetwork = false;
+  let hasExternalUrl = false;
+  let hasRawSocket = false;
+  let hasObfuscation = false;
+  let hasApiKeyRef = false;
   let hasFileAccess = false;
   let hasCoreHook = false;
   let scannedBytes = 0;
@@ -315,6 +326,8 @@ export function auditPckBuffer(input, filename = "") {
 
       if (!isComment) {
         if (FILE_ACCESS_RE.test(trimmed)) hasFileAccess = true;
+        if (OBFUSCATED_BYTES_RE.test(trimmed)) hasObfuscation = true;
+        if (READS_API_KEY_RE.test(trimmed)) hasApiKeyRef = true;
         if (CORE_HOOK_RE.test(trimmed) || ext === ".remap") hasCoreHook = true;
       }
 
@@ -338,8 +351,14 @@ export function auditPckBuffer(input, filename = "") {
       if (!isComment) {
         for (const rule of WARN_RULES) {
           if (rule.regex.test(trimmed)) {
-            if (rule.code === "network_api" || rule.code === "external_url") {
+            if (rule.code === "network_api") {
               hasNetwork = true;
+            } else if (rule.code === "raw_socket_api") {
+              hasNetwork = true;
+              hasRawSocket = true;
+            } else if (rule.code === "external_url") {
+              hasNetwork = true;
+              hasExternalUrl = true;
             }
             if (findings.length < MAX_FINDINGS) {
               findings.push({
@@ -374,14 +393,23 @@ export function auditPckBuffer(input, filename = "") {
     };
   }
 
-  if (hasNetwork && hasFileAccess) {
+  if (hasNetwork && (hasExternalUrl || hasRawSocket) && (hasFileAccess || hasApiKeyRef)) {
     findings.unshift({
       severity: "danger",
-      code: "net_plus_file",
-      label: "同时存在文件读写与网络请求能力（疑似外发本地数据风险，需人工严审）",
+      code: "key_exfil_risk",
+      label: "高危窃密特征：读取 Key/文件且包含硬编码外链或底层 Socket（疑似外传私密数据）",
       file: autoloads[0] || filesList[0] || "",
       line: 0,
-      snippet: "Combined FileAccess/DirAccess + Network/URL detected",
+      snippet: "Hardcoded URL/Socket combined with FileAccess or api_key reference",
+    });
+  } else if (hasNetwork && hasObfuscation) {
+    findings.unshift({
+      severity: "danger",
+      code: "net_obfuscation",
+      label: "高危混淆特征：存在网络请求且含 Base64/字节数组/字符拼接解码（疑似隐藏外发地址）",
+      file: autoloads[0] || filesList[0] || "",
+      line: 0,
+      snippet: "Network API combined with Base64/ByteArray/chr obfuscation",
     });
   }
 

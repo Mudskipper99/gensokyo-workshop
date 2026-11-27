@@ -97,6 +97,25 @@ export function isWhitelistedKey(context, key) {
   return false;
 }
 
+export function shouldAutoApprove(context, auditLevel, whitelisted = false) {
+  const lvl = String(auditLevel || "").toLowerCase();
+  // 含违禁文件(blocked)或高危窃密风险(danger)永远禁止免审，必须人工复核
+  if (lvl === "blocked" || lvl === "danger") {
+    return false;
+  }
+  if (whitelisted && lvl === "safe") {
+    return true;
+  }
+  const policy = getEnv(context, "AUTO_APPROVE_LEVEL", "none").toLowerCase();
+  if (policy === "warn") {
+    return lvl === "safe" || lvl === "warn";
+  }
+  if (policy === "safe" || policy === "1" || policy === "true") {
+    return lvl === "safe";
+  }
+  return false;
+}
+
 export function checkAdminSecret(context) {
   const expected = getEnv(context, "ADMIN_SECRET", "");
   if (!expected) {

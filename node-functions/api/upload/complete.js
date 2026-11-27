@@ -1,4 +1,11 @@
-import { getEnv, jsonResponse, optionsResponse, sha256Hex, verifyUploadToken } from "../../../_lib/auth.js";
+import {
+  getEnv,
+  jsonResponse,
+  optionsResponse,
+  sha256Hex,
+  shouldAutoApprove,
+  verifyUploadToken,
+} from "../../../_lib/auth.js";
 import {
   deleteRelease,
   deleteReleaseAsset,
@@ -109,9 +116,10 @@ export async function onRequestPost(context) {
     subObj.status = "pending_review";
     await saveSubmissionToRelease(repo, ghToken, release, subObj);
 
-    if (tok.whitelisted && serverAudit.level === "safe") {
+    if (shouldAutoApprove(context, serverAudit.level, tok.whitelisted)) {
       const freshRelease = await getReleaseById(repo, ghToken, tok.release_id);
-      const published = await publishSubmissionRelease(repo, ghToken, freshRelease, subObj, "whitelist-auto");
+      const noteTag = tok.whitelisted ? "whitelist-auto" : "auto-security-pass";
+      const published = await publishSubmissionRelease(repo, ghToken, freshRelease, subObj, noteTag);
       return jsonResponse({
         ok: true,
         completed: true,
@@ -120,7 +128,7 @@ export async function onRequestPost(context) {
         mod_id: tok.mod_id,
         server_audit: serverAudit,
         published,
-        message: "白名单创作者且通过零联网绿标安检，已自动上架幻想工坊！",
+        message: "已通过云端防偷 API Key 安检闸机并自动上架幻想工坊！",
       });
     }
 
