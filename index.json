@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27T18:51:56.155Z",
+  "updated_at": "2026-11-27T19:04:59.887Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,15 +9,15 @@
       "version": "v1.0",
       "author": "OverWatcher",
       "category": "gameplay",
-      "description": "AI 判定的死亡与各类即死结局都会被拦截，游戏不会结束，角色也不会被送去三途河、进不了四季的死后八回合审判，如果你以未知方式（比如其他mod）进入了八回合审判那么这个mod同样不拦截该种死亡方法（小季小季好可怕）；拦下来之后角色怎么继续由 AI 按角色设定自行演出，本 MOD 不写剧情、不改存档、不改数值。不拦“主动回外界”这个正结局。也拦不住背叛处决（说实话这不算剧情杀）——那条是引擎的独立开关，一旦触发会直接结束游戏，同样不进三途河。单独安装即可生效，不需要其他 MOD 或核心包，删掉 pck 就恢复原版死亡流程。",
+      "description": "AI 判定的死亡与各类即死结局（常见的幻想乡作死方法，想必大家都不由自主的回想起来了吧）都会被拦截（代码层面上，理论上修改规则可以阻止 AI 输出死亡结局，但 AI 不一定听话），游戏不会结束，角色也不会被送去三途河、进不了四季的死后八回合审判，如果你以未知方式（比如其他 MOD）进入了八回合审判那么这个 MOD 同样不拦截该种死亡方法（小季小季好可怕）；拦下来之后角色怎么继续由 AI 按角色设定自行演出，本 MOD 不写剧情、不改存档、不改数值。不拦\"主动回外界\"这个正结局。也拦不住背叛处决（说实话这不算剧情杀）——那条是引擎的独立开关，一旦触发会直接结束游戏，同样不进三途河。使用时需要 MOD 加载器（或绘卷框架），不需要其他 MOD 或核心包；删掉 pck 就恢复原版死亡流程。",
       "changelog": "",
       "filename": "东方沙盒_剧情杀豁免_v1.0.pck",
       "size": 2961,
       "sha256": "76f00d3d25a36330d1828a99de376d58debb2a9d5e9228b8421c044982f9342d",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ugcyrq-v1.0-c8j5y/mod-ugcyrq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ugcyrq-v1.0-c8j5y",
-      "release_tag": "mod-mod-ugcyrq-v1.0-c8j5y",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ugcyrq-v1.0-cpbxf/mod-ugcyrq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ugcyrq-v1.0-cpbxf",
+      "release_tag": "mod-mod-ugcyrq-v1.0-cpbxf",
       "godot_version": "4.7.2",
       "autoloads": [
         "StoryDeathExempt.gd"
@@ -34,7 +34,7 @@
       "update_key_hash": "522a12abb652026261d1c30d2314f86c4bd631d9d06a18ca5debe544863ba3e3",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-27T18:51:35.488Z",
-      "updated_at": "2026-11-27T18:51:53.866Z"
+      "updated_at": "2026-11-27T19:04:57.479Z"
     }
   ]
 }
