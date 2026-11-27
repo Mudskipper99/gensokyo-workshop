@@ -1,0 +1,7 @@
+{
+  "name": "gensokyo-workshop-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "东方幻想绘卷框架「幻想工坊」云端免登录上传网关、静态安检与站长审核后台（EdgeOne Pages）"
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏮 东方幻想绘卷 · 幻想工坊</title>
+  <style>
+    :root {
+      --bg: #f4ebd8;
+      --paper: #fcf7eb;
+      --border: rgba(186, 144, 78, 0.55);
+      --gold: #c69648;
+      --red: #b92b27;
+      --ink: #241b16;
+      --muted: #6b5848;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(185, 43, 39, 0.14), transparent 45%),
+        radial-gradient(ellipse at 90% 90%, rgba(198, 150, 72, 0.2), transparent 50%),
+        linear-gradient(155deg, #fbf4e4 0%, #f0e1c4 100%);
+      min-height: 100vh;
+    }
+    .topbar {
+      padding: 16px 24px;
+      background: linear-gradient(90deg, #2b1815, #481d1a, #2c1a16);
+      color: #fdf4e2;
+      border-bottom: 2px solid #d4a657;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar h1 { font-size: 20px; letter-spacing: 1px; }
+    .topbar p { font-size: 12.5px; opacity: 0.85; margin-top: 3px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid #d4a657;
+      background: rgba(255, 248, 232, 0.12);
+      color: #fde9c4;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(212, 166, 87, 0.28); }
+    .wrap { max-width: 1080px; margin: 22px auto; padding: 0 18px 40px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .toolbar input, .toolbar select {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fffdf7;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .toolbar input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+    .chk-safe { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(64, 38, 16, 0.08);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 700; color: #361e16; }
+    .ver-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #f3e4c7;
+      color: #6b451a;
+      white-space: nowrap;
+    }
+    .meta-row { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .badge.safe { background: #e6f6ec; color: #166534; border: 1px solid #86efac; }
+    .badge.warn { background: #fff4e5; color: #9a3412; border: 1px solid #fdba74; }
+    .badge.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .desc { font-size: 13px; line-height: 1.55; color: #3d2d22; flex: 1; white-space: pre-wrap; }
+    .caps { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cap-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(198, 150, 72, 0.14);
+      color: #5b4125;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(186, 144, 78, 0.35);
+      gap: 8px;
+    }
+    .dl-btn {
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #b92b27, #8b1e1b);
+      color: #fff8eb;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--paper);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    footer { text-align: center; margin-top: 28px; font-size: 12.5px; color: var(--muted); }
+    footer a { color: #8b1e1b; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🏮 东方幻想绘卷 · 幻想工坊</h1>
+      <p>玩家在绘卷框架「🏮 幻想工坊」分页内可一键安装、更新或直接免账号投稿 .pck 符卡</p>
+    </div>
+    <a class="btn" href="/admin.html">🛡️ 站长审核后台</a>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="搜索 MOD 名称、作者或关键词..." oninput="renderList()" />
+      <select id="catFilter" onchange="renderList()">
+        <option value="all">全部分类</option>
+        <option value="gameplay">机制玩法</option>
+        <option value="story">剧情扩展</option>
+        <option value="visual">立绘界面</option>
+        <option value="utility">辅助节流</option>
+        <option value="overhaul">大型魔改</option>
+        <option value="other">其他</option>
+      </select>
+      <label class="chk-safe">
+        <input type="checkbox" id="safeOnlyChk" onchange="renderList()" />
+        <span>仅看 🟢 零联网绿标</span>
+      </label>
+      <button class="btn" style="color:#4a2b17;border-color:var(--border);background:#fff9eb;" onclick="loadMods(true)">🔄 刷新</button>
+    </div>
+
+    <div id="modsGrid" class="grid">
+      <div class="empty">正在连接幻想工坊清单...</div>
+    </div>
+
+    <footer>
+      <span id="repoInfo"></span> · <a href="/admin.html">进入站长审核后台 (/admin.html)</a>
+    </footer>
+  </main>
+
+  <script>
+    let allMods = [];
+    const CAT_MAP = {
+      gameplay: "机制玩法",
+      story: "剧情扩展",
+      visual: "立绘界面",
+      utility: "辅助节流",
+      overhaul: "大型魔改",
+      other: "其他",
+    };
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function fmtSize(bytes) {
+      const n = Number(bytes || 0);
+      if (n >= 1048576) return (n / 1048576).toFixed(2) + " MB";
+      return Math.max(1, Math.round(n / 1024)) + " KB";
+    }
+
+    async function loadMods(nocache = false) {
+      const grid = document.getElementById("modsGrid");
+      try {
+        const res = await fetch("/api/mods" + (nocache ? "?nocache=1" : ""));
+        const data = await res.json();
+        allMods = Array.isArray(data.mods) ? data.mods : [];
+        document.getElementById("repoInfo").textContent = `仓库：${data.repo || ""} · 已上架 ${allMods.length} 款 MOD`;
+        renderList();
+      } catch (e) {
+        grid.innerHTML = `<div class="empty">加载工坊清单失败：${esc(e.message)}</div>`;
+      }
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const safeOnly = document.getElementById("safeOnlyChk").checked;
+      const list = allMods.filter((m) => {
+        if (cat !== "all" && String(m.category || "other") !== cat) return false;
+        if (safeOnly && m.security_level !== "safe" && !m.zero_network) return false;
+        if (q) {
+          const hay = [m.title, m.author, m.description, m.filename].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const grid = document.getElementById("modsGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">暂无符合条件的 MOD 符卡，欢迎创作者在《东方幻想绘卷框架》内直接投稿分享！</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((m) => {
+        const lvl = m.security_level === "safe" ? "safe" : m.security_level === "danger" ? "danger" : "warn";
+        const caps = (m.capabilities || []).map((c) => `<span class="cap-pill">${esc(c)}</span>`).join("");
+        const dlHref = `/api/download?id=${encodeURIComponent(m.id)}`;
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-title">${esc(m.title)}</div>
+              <span class="ver-tag">${esc(m.version)}</span>
+            </div>
+            <div class="meta-row">
+              <span>作者：${esc(m.author)}</span>
+              <span>分类：${esc(CAT_MAP[m.category] || m.category)}</span>
+              <span>${fmtSize(m.size)}</span>
+            </div>
+            <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span></div>
+            <div class="desc">${esc(m.description || "暂无简介")}</div>
+            <div class="caps">${caps}</div>
+            <div class="card-foot">
+              <span style="font-size:11.5px;color:#7a6552;word-break:break-all;">${esc(m.filename)}</span>
+              <a class="dl-btn" href="${dlHref}">📥 下载 .pck</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    loadMods(false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+const API_BASE = "https://api.github.com";
+
+function ghHeaders(token, extra = {}) {
+  const h = {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "gensokyo-workshop-gateway/1.0",
+    ...extra,
+  };
+  if (token) {
+    h.Authorization = `Bearer ${token}`;
+  }
+  return h;
+}
+
+async function ghJson(url, token, options = {}) {
+  const resp = await fetch(url, {
+    ...options,
+    headers: ghHeaders(token, options.headers || {}),
+  });
+  const text = await resp.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = { raw: text };
+  }
+  if (!resp.ok) {
+    const msg = (data && data.message) || text || `HTTP ${resp.status}`;
+    const err = new Error(`GitHub API ${resp.status}: ${msg}`);
+    err.status = resp.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+export async function getIndexJson(repo, token) {
+  const url = `${API_BASE}/repos/${repo}/contents/index.json?ref=main&_t=${Date.now()}`;
+  try {
+    const data = await ghJson(url, token);
+    const decoded = Buffer.from(String(data.content || "").replace(/\s+/g, ""), "base64").toString("utf8");
+    const parsed = JSON.parse(decoded);
+    if (!Array.isArray(parsed.mods)) parsed.mods = [];
+    return { index: parsed, sha: data.sha };
+  } catch (err) {
+    if (err.status === 404) {
+      return {
+        index: {
+          schema_version: 1,
+          updated_at: new Date().toISOString(),
+          repo,
+          mods: [],
+        },
+        sha: null,
+      };
+    }
+    throw err;
+  }
+}
+
+export async function putIndexJson(repo, token, mutateFn, commitMessage = "Update workshop index.json") {
+  let attempt = 0;
+  while (attempt < 2) {
+    attempt += 1;
+    const { index, sha } = await getIndexJson(repo, token);
+    const nextIndex = mutateFn(JSON.parse(JSON.stringify(index)));
+    nextIndex.schema_version = nextIndex.schema_version || 1;
+    nextIndex.repo = repo;
+    nextIndex.updated_at = new Date().toISOString();
+    const contentB64 = Buffer.from(JSON.stringify(nextIndex, null, 2) + "\n", "utf8").toString("base64");
+    const body = {
+      message: commitMessage,
+      content: contentB64,
+      branch: "main",
+    };
+    if (sha) body.sha = sha;
+    try {
+      await ghJson(`${API_BASE}/repos/${repo}/contents/index.json`, token, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      return nextIndex;
+    } catch (err) {
+      if (err.status === 409 && attempt < 2) {
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw new Error("更新 index.json 时发生并发冲突");
+}
+
+export async function listReleases(repo, token, perPage = 60) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases?per_page=${perPage}&_t=${Date.now()}`, token);
+}
+
+export async function getReleaseById(repo, token, releaseId) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases/${releaseId}?_t=${Date.now()}`, token);
+}
+
+export async function createDraftRelease(repo, token, { tagName, name, body = "" }) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases`, token, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tag_name: tagName,
+      target_commitish: "main",
+      name,
+      body,
+      draft: true,
+      prerelease: false,
+    }),
+  });
+}
+
+export async function updateRelease(repo, token, releaseId, patch) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases/${releaseId}`, token, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(patch),
+  });
+}
+
+export async function deleteRelease(repo, token, releaseId) {
+  const resp = await fetch(`${API_BASE}/repos/${repo}/releases/${releaseId}`, {
+    method: "DELETE",
+    headers: ghHeaders(token),
+  });
+  if (!resp.ok && resp.status !== 404) {
+    throw new Error(`删除 Release 失败: HTTP ${resp.status}`);
+  }
+  return true;
+}
+
+export async function deleteGitTag(repo, token, tagName) {
+  if (!tagName) return false;
+  const resp = await fetch(`${API_BASE}/repos/${repo}/git/refs/tags/${encodeURIComponent(tagName)}`, {
+    method: "DELETE",
+    headers: ghHeaders(token),
+  });
+  return resp.ok || resp.status === 404;
+}
+
+export async function uploadReleaseAsset(repo, token, uploadUrlTemplate, filename, bytes, contentType = "application/octet-stream") {
+  let baseUpload = String(uploadUrlTemplate || "").replace(/\{[^}]*\}/g, "");
+  if (!baseUpload) {
+    throw new Error("缺少 GitHub Release upload_url");
+  }
+  const url = `${baseUpload}?name=${encodeURIComponent(filename)}`;
+  const bodyData = typeof bytes === "string" ? Buffer.from(bytes, "utf8") : bytes;
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: ghHeaders(token, {
+      "Content-Type": contentType,
+      "Content-Length": String(bodyData.byteLength),
+    }),
+    body: bodyData,
+  });
+  const text = await resp.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null;
+  }
+  if (!resp.ok) {
+    throw new Error(`上传资产 ${filename} 失败: HTTP ${resp.status} ${(data && data.message) || text}`);
+  }
+  return data;
+}
+
+export async function deleteReleaseAsset(repo, token, assetId) {
+  const resp = await fetch(`${API_BASE}/repos/${repo}/releases/assets/${assetId}`, {
+    method: "DELETE",
+    headers: ghHeaders(token),
+  });
+  return resp.ok || resp.status === 404;
+}
+
+export async function downloadReleaseAsset(repo, token, assetId) {
+  const apiUrl = `${API_BASE}/repos/${repo}/releases/assets/${assetId}`;
+  const resp = await fetch(apiUrl, {
+    method: "GET",
+    headers: ghHeaders(token, { Accept: "application/octet-stream" }),
+    redirect: "manual",
+  });
+  if ([301, 302, 303, 307, 308].includes(resp.status)) {
+    const location = resp.headers.get("location");
+    if (!location) {
+      throw new Error(`GitHub 资产重定向缺少 Location (${assetId})`);
+    }
+    // 跳转到 AWS S3 签名链接时绝不能携带 Authorization 头，否则 S3 会返回 400
+    const s3Resp = await fetch(location, { method: "GET" });
+    if (!s3Resp.ok) {
+      throw new Error(`拉取资产内容失败: HTTP ${s3Resp.status}`);
+    }
+    return Buffer.from(await s3Resp.arrayBuffer());
+  }
+  if (!resp.ok) {
+    throw new Error(`下载 GitHub 资产失败: HTTP ${resp.status}`);
+  }
+  return Buffer.from(await resp.arrayBuffer());
+}

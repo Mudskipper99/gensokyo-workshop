@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛡️ 幻想工坊 · 站长安全审核后台</title>
+  <style>
+    :root {
+      --bg: #f3e9d6;
+      --paper: #fcf8ee;
+      --border: rgba(186, 144, 78, 0.55);
+      --red: #b92b27;
+      --ink: #241b16;
+      --muted: #6c5949;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(185, 43, 39, 0.12), transparent 45%),
+        linear-gradient(155deg, #fbf4e4 0%, #ede0c4 100%);
+      min-height: 100vh;
+    }
+    .topbar {
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #2a1714, #491d19, #2b1915);
+      color: #fdf4e2;
+      border-bottom: 2px solid #d4a657;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar h1 { font-size: 18px; }
+    .wrap { max-width: 1120px; margin: 18px auto; padding: 0 14px 50px; }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(60, 34, 14, 0.08);
+    }
+    .login-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="password"], input[type="search"], input[type="text"] {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fffdf8;
+      font-size: 13.5px;
+      color: var(--ink);
+      flex: 1 1 220px;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, #b92b27, #8b1e1b); color: #fff8eb; }
+    .btn-ok { background: #15803d; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sec { background: #f6ebd4; color: #54381d; border-color: var(--border); }
+    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #efe2c8;
+      color: #54381d;
+      border: 1px solid var(--border);
+    }
+    .tab-btn.active { background: #8b1e1b; color: #fff8eb; border-color: #d4a657; }
+    .sub-card {
+      background: #fffcf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .sub-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+    .sub-title { font-size: 16px; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .badge.safe { background: #e6f6ec; color: #166534; border: 1px solid #86efac; }
+    .badge.warn { background: #fff4e5; color: #9a3412; border: 1px solid #fdba74; }
+    .badge.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .meta { font-size: 12.5px; color: var(--muted); margin: 6px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .findings-box {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 9px;
+      background: #fdf6e9;
+      border: 1px solid rgba(186, 144, 78, 0.35);
+      font-size: 12.5px;
+    }
+    .finding-item { padding: 5px 0; border-bottom: 1px dashed rgba(186, 144, 78, 0.28); }
+    .finding-item:last-child { border-bottom: none; }
+    .snippet-code {
+      display: block;
+      margin-top: 3px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: #231915;
+      color: #fde68a;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .files-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .file-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      background: #f3e6cc;
+      color: #4b3119;
+      border: 1px solid rgba(186, 144, 78, 0.45);
+      cursor: pointer;
+    }
+    .code-viewer {
+      margin-top: 10px;
+      background: #1d1512;
+      color: #f9eed8;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b1815;
+      color: #fdf4e2;
+      padding: 9px 18px;
+      border-radius: 99px;
+      border: 1px solid #d4a657;
+      font-size: 13px;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🛡️ 幻想工坊 · 站长安全审核后台</h1>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="/" style="color:#fde68a;font-size:13px;text-decoration:none;">← 返回工坊首页</a>
+      <button id="btnLogout" class="btn-sec hidden" onclick="logoutAdmin()">退出登录</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="loginPanel" class="panel">
+      <h2 style="font-size:15.5px;margin-bottom:8px;">🔑 输入站长管理口令（ADMIN_SECRET）</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">仅保存在当前浏览器标签页 sessionStorage，关闭网页即清除。手机和电脑均可直接审核放行。</p>
+      <div class="login-row">
+        <input type="password" id="secretInput" placeholder="输入在 EdgeOne Pages 设置的 ADMIN_SECRET..." onkeydown="if(event.key==='Enter')loginAdmin()" />
+        <button class="btn-primary" onclick="loginAdmin()">🔓 登录审核台</button>
+      </div>
+    </section>
+
+    <section id="adminApp" class="hidden">
+      <div class="tabs">
+        <button id="tabBtnPending" class="tab-btn active" onclick="switchAdminTab('pending')">📥 待审核投稿 (<span id="pendingCount">0</span>)</button>
+        <button id="tabBtnPublished" class="tab-btn" onclick="switchAdminTab('published')">📦 已上架管理 (<span id="publishedCount">0</span>)</button>
+        <button class="btn-sec" onclick="loadDashboard()">🔄 刷新队列</button>
+      </div>
+
+      <div id="pendingView" class="panel"></div>
+      <div id="publishedView" class="panel hidden"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let adminSecret = sessionStorage.getItem("gsk_admin_secret") || "";
+    let pendingList = [];
+    let publishedList = [];
+    let currentTab = "pending";
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function fmtSize(n) {
+      const v = Number(n || 0);
+      return v >= 1048576 ? (v / 1048576).toFixed(2) + " MB" : Math.max(1, Math.round(v / 1024)) + " KB";
+    }
+
+    async function apiAdmin(url, opt = {}) {
+      const headers = { "X-Admin-Secret": adminSecret, ...(opt.headers || {}) };
+      const r = await fetch(url, { ...opt, headers });
+      const data = await r.json();
+      if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+      return data;
+    }
+
+    async function loginAdmin() {
+      const val = document.getElementById("secretInput").value.trim();
+      if (!val) return toast("请输入 ADMIN_SECRET");
+      adminSecret = val;
+      try {
+        await loadDashboard();
+        sessionStorage.setItem("gsk_admin_secret", adminSecret);
+        document.getElementById("loginPanel").classList.add("hidden");
+        document.getElementById("adminApp").classList.remove("hidden");
+        document.getElementById("btnLogout").classList.remove("hidden");
+      } catch (e) {
+        adminSecret = "";
+        sessionStorage.removeItem("gsk_admin_secret");
+        toast("❌ 登录失败：" + e.message);
+      }
+    }
+
+    function logoutAdmin() {
+      adminSecret = "";
+      sessionStorage.removeItem("gsk_admin_secret");
+      document.getElementById("adminApp").classList.add("hidden");
+      document.getElementById("btnLogout").classList.add("hidden");
+      document.getElementById("loginPanel").classList.remove("hidden");
+    }
+
+    function switchAdminTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabBtnPending").classList.toggle("active", tab === "pending");
+      document.getElementById("tabBtnPublished").classList.toggle("active", tab === "published");
+      document.getElementById("pendingView").classList.toggle("hidden", tab !== "pending");
+      document.getElementById("publishedView").classList.toggle("hidden", tab !== "published");
+    }
+
+    async function loadDashboard() {
+      const data = await apiAdmin("/api/admin/pending");
+      pendingList = data.pending || [];
+      publishedList = data.published || [];
+      document.getElementById("pendingCount").textContent = pendingList.length;
+      document.getElementById("publishedCount").textContent = publishedList.length;
+      renderPending();
+      renderPublished();
+    }
+
+    function renderPending() {
+      const box = document.getElementById("pendingView");
+      if (!pendingList.length) {
+        box.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);">🎉 暂无待审核 MOD 投稿！</div>`;
+        return;
+      }
+      box.innerHTML = pendingList.map((s) => {
+        const audit = s.server_audit || {};
+        const lvl = audit.level === "safe" ? "safe" : audit.level === "danger" ? "danger" : "warn";
+        const findings = audit.findings || [];
+        const fHtml = findings.length
+          ? findings.map((f) => `
+              <div class="finding-item">
+                <strong>[${esc(f.severity)}] ${esc(f.label)}</strong> · ${esc(f.file)}${f.line ? `:${f.line}` : ""}
+                ${f.snippet ? `<code class="snippet-code">${esc(f.snippet)}</code>` : ""}
+              </div>`).join("")
+          : `<div style="color:#166534;font-weight:600;">✅ 静态安检未检出敏感 API Key 读取、系统命令执行或恶意联网代码。</div>`;
+
+        const gdFiles = (audit.files || []).filter((fp) => /\.(gd|remap|cfg)$/i.test(fp));
+        const chips = gdFiles.slice(0, 24).map((fp) =>
+          `<span class="file-chip" onclick="inspectScript('${esc(s.release_id)}', '${esc(fp)}')">📄 ${esc(fp)}</span>`
+        ).join("");
+
+        return `
+          <div class="sub-card" id="sub-${esc(s.release_id)}">
+            <div class="sub-head">
+              <div>
+                <div class="sub-title">${esc(s.title)} <span style="font-weight:400;color:#6c5949;">${esc(s.version)}</span> ${s.is_update ? '<span class="badge warn">版本更新</span>' : ''}</div>
+                <div class="meta">
+                  <span>作者：${esc(s.author)}</span>
+                  <span>ID：${esc(s.mod_id)}</span>
+                  <span>方式：${s.mode === "external" ? "外链" : "直传"}</span>
+                  <span>文件：${esc(s.filename)} (${fmtSize(s.size)})</span>
+                  <span>SHA256：${esc(String(s.sha256 || "").slice(0, 12))}...</span>
+                </div>
+              </div>
+              <span class="badge ${lvl}">${esc(audit.badge || "待审")}</span>
+            </div>
+            <p style="font-size:13px;margin:6px 0;white-space:pre-wrap;">${esc(s.description || "无简介")}</p>
+            ${s.external_url ? `<div style="font-size:12.5px;color:#8b1e1b;">🔗 外链地址：${esc(s.external_url)}</div>` : ""}
+            <div class="findings-box">${fHtml}</div>
+            ${chips ? `<div style="font-size:12px;color:var(--muted);">点击脚本文件名在线查看全文源码：</div><div class="files-strip">${chips}</div>` : ""}
+            <pre id="code-${esc(s.release_id)}" class="code-viewer hidden"></pre>
+            <div class="actions">
+              <button class="btn-ok" onclick="reviewAction('approve', '${esc(s.release_id)}')">✅ 批准上架</button>
+              <button class="btn-danger" onclick="reviewAction('reject', '${esc(s.release_id)}')">🗑️ 驳回并删除</button>
+              ${s.mode !== "external" ? `<button class="btn-sec" onclick="copyAllSourceForAi('${esc(s.release_id)}', '${esc(s.title)}')">📋 一键复制全部源码给 AI 审毒</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPublished() {
+      const box = document.getElementById("publishedView");
+      if (!publishedList.length) {
+        box.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);">暂无已上架 MOD。</div>`;
+        return;
+      }
+      box.innerHTML = publishedList.map((m) => `
+        <div class="sub-card">
+          <div class="sub-head">
+            <div>
+              <div class="sub-title">${esc(m.title)} (${esc(m.version)})</div>
+              <div class="meta">
+                <span>ID：${esc(m.id)}</span>
+                <span>作者：${esc(m.author)}</span>
+                <span>${esc(m.security_badge || "")}</span>
+                <span>${fmtSize(m.size)}</span>
+              </div>
+            </div>
+            <button class="btn-danger" onclick="takedownMod('${esc(m.id)}', '${esc(m.title)}')">⬇️ 下架</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function inspectScript(releaseId, filePath) {
+      const pre = document.getElementById("code-" + releaseId);
+      pre.classList.remove("hidden");
+      pre.textContent = `正在读取 ${filePath} ...`;
+      try {
+        const res = await apiAdmin("/api/admin/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "get_source", release_id: releaseId, file_path: filePath }),
+        });
+        pre.textContent = `// === ${res.path} (${res.size} bytes) ===\n\n${res.content}`;
+      } catch (e) {
+        pre.textContent = "读取源码失败：" + e.message;
+      }
+    }
+
+    async function copyAllSourceForAi(releaseId, title) {
+      toast("正在打包该 MOD 的脚本源码...");
+      try {
+        const res = await apiAdmin("/api/admin/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "get_source", release_id: releaseId }),
+        });
+        const chunks = (res.scripts || []).map((sc) => `\n--- FILE: ${sc.path} ---\n${sc.content}`).join("\n");
+        const prompt = `请帮我审计以下《东方幻想沙盒》Godot MOD（名称：${title}）的全部明文源码，重点检查是否存在：\n1. 读取或外传 api_config.json / framework_config.json / api_key / 环境变量；\n2. 隐藏恶意网络请求、OS.execute 执行命令、或劫持 AIClient。\n如果安全请说明主要功能；若有风险请精确到文件名和行号。\n${chunks}`;
+        await navigator.clipboard.writeText(prompt);
+        toast("📋 已将全量源码 + 审毒提示词复制到剪贴板！");
+      } catch (e) {
+        toast("❌ 提取或复制失败：" + e.message);
+      }
+    }
+
+    async function reviewAction(action, releaseId) {
+      const verb = action === "approve" ? "批准上架到幻想工坊" : "彻底驳回并删除该草稿";
+      if (!confirm(`确定要${verb}吗？`)) return;
+      try {
+        toast("正在处理中...");
+        await apiAdmin("/api/admin/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, release_id: releaseId }),
+        });
+        toast(action === "approve" ? "✅ 已批准上架！" : "🗑️ 已驳回并清理草稿");
+        await loadDashboard();
+      } catch (e) {
+        toast("❌ 操作失败：" + e.message);
+      }
+    }
+
+    async function takedownMod(modId, title) {
+      if (!confirm(`确定要从公开工坊列表下架「${title}」吗？`)) return;
+      try {
+        await apiAdmin("/api/admin/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "takedown", mod_id: modId }),
+        });
+        toast("⬇️ 已下架：" + title);
+        await loadDashboard();
+      } catch (e) {
+        toast("❌ 下架失败：" + e.message);
+      }
+    }
+
+    if (adminSecret) {
+      loadDashboard().then(() => {
+        document.getElementById("loginPanel").classList.add("hidden");
+        document.getElementById("adminApp").classList.remove("hidden");
+        document.getElementById("btnLogout").classList.remove("hidden");
+      }).catch(() => {
+        adminSecret = "";
+        sessionStorage.removeItem("gsk_admin_secret");
+      });
+    }
+  </script>
+</body>
+</html>
