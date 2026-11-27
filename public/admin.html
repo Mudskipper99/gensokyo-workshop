@@ -174,11 +174,50 @@
       <div class="tabs">
         <button id="tabBtnPending" class="tab-btn active" onclick="switchAdminTab('pending')">📥 待审核投稿 (<span id="pendingCount">0</span>)</button>
         <button id="tabBtnPublished" class="tab-btn" onclick="switchAdminTab('published')">📦 已上架管理 (<span id="publishedCount">0</span>)</button>
+        <button id="tabBtnFramework" class="tab-btn" onclick="switchAdminTab('framework')">🚀 发布框架热更新</button>
         <button class="btn-sec" onclick="loadDashboard()">🔄 刷新队列</button>
       </div>
 
       <div id="pendingView" class="panel"></div>
       <div id="publishedView" class="panel hidden"></div>
+      <div id="frameworkView" class="panel hidden">
+        <h2 style="font-size:16px;margin-bottom:8px;">🚀 一键发布《东方幻想绘卷框架》热更新补丁</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+          本页供站长直接发布客户端热更新：运行本地 <code>build_portable.py</code> 后，把生成的 <code>framework_update.json</code>（可选，自动填表）和 <code>东方幻想绘卷框架_热更新补丁vX.XX.zip</code> 选进来点发布即可，玩家下次打开框架自动收到推送！
+        </p>
+        <div id="fwCurrentInfo" class="findings-box" style="margin-bottom:12px;">正在读取当前线上热更新版本...</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">1. 选择自动生成的 framework_update.json（可选 · 自动填好下面全部信息）</div>
+            <input type="file" id="fwJsonFile" accept=".json" onchange="onFwJsonPicked(this)" />
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">2. 选择热更新补丁包 (.zip，必须 ≤ 4.5 MB) *</div>
+            <input type="file" id="fwZipFile" accept=".zip" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">新版本号 *</div>
+            <input type="text" id="fwVerInput" placeholder="例如：v1.63" style="width:100%;" />
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">SHA-256 校验（自动随 JSON 填入，可留空）</div>
+            <input type="text" id="fwShaInput" placeholder="留空则由云端自动计算" style="width:100%;" />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">更新说明（会展示在玩家的热更新弹窗里）</div>
+          <textarea id="fwChangelogInput" rows="5" style="width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-family:inherit;font-size:13px;" placeholder="写明本版本新增与修复内容..."></textarea>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <label style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="fwRequireFullChk" />
+            <span>需要玩家重下完整整合包（仅大改 runtime/EXE 时勾选）</span>
+          </label>
+          <button id="btnPublishFw" class="btn-primary" onclick="publishFrameworkHotfix()">🚀 立即上传并推送给所有玩家</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -251,8 +290,82 @@
       currentTab = tab;
       document.getElementById("tabBtnPending").classList.toggle("active", tab === "pending");
       document.getElementById("tabBtnPublished").classList.toggle("active", tab === "published");
+      document.getElementById("tabBtnFramework").classList.toggle("active", tab === "framework");
       document.getElementById("pendingView").classList.toggle("hidden", tab !== "pending");
       document.getElementById("publishedView").classList.toggle("hidden", tab !== "published");
+      document.getElementById("frameworkView").classList.toggle("hidden", tab !== "framework");
+      if (tab === "framework") loadCurrentFrameworkInfo();
+    }
+
+    async function loadCurrentFrameworkInfo() {
+      const box = document.getElementById("fwCurrentInfo");
+      try {
+        const r = await fetch("/api/framework/update?_t=" + Date.now(), { cache: "no-store" });
+        const d = await r.json();
+        if (d && d.version && d.has_release) {
+          box.innerHTML = `当前线上热更新版本：<strong>${esc(d.version)}</strong> · 补丁大小：${fmtSize(d.patch_size)} · 发布于 ${esc(d.published_at || "-")}<br/><small>SHA-256：<code>${esc(d.patch_sha256 || "")}</code></small>`;
+        } else {
+          box.textContent = "当前线上还没有推送过热更新补丁包（基线版本：" + ((d && d.version) || "未设置") + "）。";
+        }
+      } catch (e) {
+        box.textContent = "读取当前框架版本失败：" + e.message;
+      }
+    }
+
+    async function onFwJsonPicked(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const obj = JSON.parse(await file.text());
+        if (obj.version) document.getElementById("fwVerInput").value = obj.version;
+        if (obj.patch_sha256) document.getElementById("fwShaInput").value = obj.patch_sha256;
+        if (obj.changelog) document.getElementById("fwChangelogInput").value = obj.changelog;
+        document.getElementById("fwRequireFullChk").checked = Boolean(obj.require_full_package);
+        toast("✨ 已从 framework_update.json 自动填入版本与校验信息！");
+      } catch (e) {
+        toast("❌ 读取 JSON 失败：" + e.message);
+      }
+    }
+
+    async function publishFrameworkHotfix() {
+      const ver = document.getElementById("fwVerInput").value.trim();
+      const sha = document.getElementById("fwShaInput").value.trim();
+      const log = document.getElementById("fwChangelogInput").value.trim();
+      const reqFull = document.getElementById("fwRequireFullChk").checked ? "1" : "0";
+      const fileInput = document.getElementById("fwZipFile");
+      const file = fileInput.files && fileInput.files[0];
+      if (!ver) return toast("请填写新版本号（例如 v1.63）");
+      if (!file) return toast("请先选择热更新补丁包 (.zip)");
+      if (file.size > 4.5 * 1024 * 1024) return toast("❌ 文件超过 4.5 MB，请确认选的是「热更新补丁」压缩包而非完整整合包！");
+      if (!confirm(`确定向所有玩家推送框架热更新 ${ver} 吗？`)) return;
+
+      const btn = document.getElementById("btnPublishFw");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在上传补丁包并写入云端清单...";
+      try {
+        const buf = await file.arrayBuffer();
+        const r = await fetch("/api/admin/framework_release", {
+          method: "POST",
+          headers: {
+            "X-Admin-Secret": adminSecret,
+            "Content-Type": "application/zip",
+            "X-Fw-Version": encodeURIComponent(ver),
+            "X-Fw-Changelog": encodeURIComponent(log),
+            "X-Fw-Sha256": sha,
+            "X-Fw-Require-Full": reqFull,
+          },
+          body: buf,
+        });
+        const data = await r.json();
+        if (!r.ok || !data.ok) throw new Error((data && data.error) || `HTTP ${r.status}`);
+        toast("🎉 " + (data.message || "热更新发布成功！"));
+        await loadCurrentFrameworkInfo();
+      } catch (e) {
+        toast("❌ 发布失败：" + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 立即上传并推送给所有玩家";
+      }
     }
 
     async function loadDashboard() {

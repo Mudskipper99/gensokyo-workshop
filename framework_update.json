@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "version": "v1.62",
+  "changelog": "初始基线版本（内置幻想工坊与框架在线热更新）。",
+  "patch_filename": "",
+  "patch_url": "",
+  "patch_asset_id": 0,
+  "patch_sha256": "",
+  "patch_size": 0,
+  "require_full_package": false,
+  "published_at": ""
+}
