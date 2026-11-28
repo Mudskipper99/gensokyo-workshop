@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T09:05:34.894Z",
+  "updated_at": "2026-11-28T09:15:30.553Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "1-2-2-3-mod-neebzq",
-      "title": "适配1.2.2.3 幻想乡动态异变录MOD_测试版",
-      "version": "v0.3",
+      "title": "适配1.2.2.3_幻想乡宴会总管MOD",
+      "version": "v1.0",
       "author": "A",
       "category": "gameplay",
-      "description": "与原作异变机制共存的另一套异变，目前版本内置8套原生剧本，也附带了自创异变机制。",
+      "description": "优化原版宴会功能",
       "changelog": "",
-      "filename": "东方沙盒_幻想乡动态异变录MOD_v0.3测试版.pck",
-      "size": 160229,
-      "sha256": "ed305904577c81a78df3fb02edf1f5a1749d1559d45d8b645bbf00d8f87a9ea7",
+      "filename": "东方沙盒_幻想乡宴会总管MOD_v1.0.pck",
+      "size": 77728,
+      "sha256": "b785f6867b8db7dbcecd894f23e5270a051c2ffadce1c2155b899888d439d9d6",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-neebzq-v0.3-6qbrs/1-2-2-3-mod-neebzq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-neebzq-v0.3-6qbrs",
-      "release_tag": "mod-1-2-2-3-mod-neebzq-v0.3-6qbrs",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-neebzq-v1.0-733av/1-2-2-3-mod-neebzq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-neebzq-v1.0-733av",
+      "release_tag": "mod-1-2-2-3-mod-neebzq-v1.0-733av",
       "godot_version": "4.7.2",
       "autoloads": [
-        "IncidentModUI.gd"
+        "BanquetModUI.gd"
       ],
       "security_level": "safe",
       "security_badge": "🟢 零联网绿标",
@@ -35,7 +35,7 @@
       "update_key_hash": "9c674ef7322a7cd504d0d8a1150afa88f945b28b8e3a02d848b68821fd5cd482",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:57:07.794Z",
-      "updated_at": "2026-11-28T09:05:32.397Z"
+      "updated_at": "2026-11-28T09:15:27.913Z"
     },
     {
       "id": "1-2-2-3-mod-7ounya",
