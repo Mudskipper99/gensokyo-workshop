@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T00:49:28.957Z",
+  "updated_at": "2026-11-28T00:50:55.186Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-hysyq",
+      "title": "东方沙盒_宿傩MOD",
+      "version": "v2.3",
+      "author": "吓哭了",
+      "category": "story",
+      "description": "！？傩傩？！",
+      "changelog": "",
+      "filename": "东方沙盒_两面宿傩MOD_v2.3.pck",
+      "size": 1364875,
+      "sha256": "0274b5d99d3393fa2cd254e2d577ba7a14fc8457245b95099a8b8fb0a76629a4",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hysyq-v2.3-p26u5/mod-hysyq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hysyq-v2.3-p26u5",
+      "release_tag": "mod-mod-hysyq-v2.3-p26u5",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "9a33d09264a431e424ccb60d8e00c8185a875cd7ecbafe56f177abdea8933052",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T00:50:43.635Z",
+      "updated_at": "2026-11-28T00:50:52.936Z"
+    },
     {
       "id": "mod-odvbq",
       "title": "东方沙盒_五条悟MOD",
