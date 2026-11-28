@@ -3,10 +3,10 @@
   "version": "v1.62",
   "changelog": "上传mod添加了提示",
   "patch_filename": "gensokyo_hotfix_v1.62.zip",
-  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.62-vb2r5/gensokyo_hotfix_v1.62.zip",
-  "patch_asset_id": 803098335,
+  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.62-vcf45/gensokyo_hotfix_v1.62.zip",
+  "patch_asset_id": 803100691,
   "patch_sha256": "ee8df6f61d8e286e45c64a172b5268a3e9380b987f534ca499427ecb03257f39",
   "patch_size": 1281554,
   "require_full_package": false,
-  "published_at": "2026-11-28T03:45:48.586Z"
+  "published_at": "2026-11-28T03:46:51.296Z"
 }
