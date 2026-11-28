@@ -1,8 +1,40 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T09:30:20.411Z",
+  "updated_at": "2026-11-28T09:33:18.899Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-hiffiq",
+      "title": "AI输入语义",
+      "version": "v1.2",
+      "author": "yuri",
+      "category": "other",
+      "description": "独立热挂载，可装可不装。\n\n作用：\n- 没被括号包裹 = 旁白/动作/客观叙述\n- 「」内 = 说出口的台词\n- （）内 = 心里话，NPC 默认听不到\n- 强制 AI 按这个规则回复，避免把旁白当台词、把心里话当台词",
+      "changelog": "",
+      "filename": "AI输入语义_v1.2.pck",
+      "size": 4888,
+      "sha256": "0a214ba15197a3784cf1b1403244c983b9751d4cac5c1916c37b97b49a8b1a59",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-hiffiq-v1.2-7pzqk/ai-hiffiq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-hiffiq-v1.2-7pzqk",
+      "release_tag": "mod-ai-hiffiq-v1.2-7pzqk",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "input_semantics.gd"
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "7f2b231cce10a72233d470e0e4c04769cc0e7afe675b531a746dc96e1dfd8ef1",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:33:07.956Z",
+      "updated_at": "2026-11-28T09:33:16.504Z"
+    },
     {
       "id": "1-2-2-3-mod-tycsg",
       "title": "适配1.2.2.3_烈幻入符卡对决MOD_测试版",
