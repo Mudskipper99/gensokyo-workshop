@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T15:53:14.746Z",
+  "updated_at": "2026-11-28T15:53:29.193Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 812688,
       "sha256": "659b1457a3b07f36c845468bfbdeab51f82503f247a9c2be62daa302239e0096",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-04-re6p3a-v2.38-laktn/04-re6p3a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-04-re6p3a-v2.38-laktn",
-      "release_tag": "mod-04-re6p3a-v2.38-laktn",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-04-re6p3a-v2.38-law3g/04-re6p3a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-04-re6p3a-v2.38-law3g",
+      "release_tag": "mod-04-re6p3a-v2.38-law3g",
       "godot_version": "4.7.2",
       "autoloads": [],
       "security_level": "danger",
@@ -33,7 +33,7 @@
       "update_key_hash": "47b67aad8ad6c7f135e642c76556202d3eb877315851e7d022def8cbf111ce76",
       "reviewer_note": "",
       "created_at": "2026-11-28T12:02:32.457Z",
-      "updated_at": "2026-11-28T15:53:11.948Z"
+      "updated_at": "2026-11-28T15:53:26.653Z"
     },
     {
       "id": "ai-hiffiq",
