@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T09:33:18.899Z",
+  "updated_at": "2026-11-28T10:15:04.582Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-mq0b8a",
+      "title": "角色便笺",
+      "version": "v3.2",
+      "author": "风见幽香（守序善）",
+      "category": "gameplay",
+      "description": "增加游戏中直接编辑角色，快速返回创建角色页面",
+      "changelog": "",
+      "filename": "11_角色编辑MOD_v3.2.pck",
+      "size": 32235,
+      "sha256": "ff80b2cc361d29f4717f445c3812f72ceb3fb760f1a92598007c21038eb29295",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-mq0b8a-v3.2-97ow9/mod-mq0b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-mq0b8a-v3.2-97ow9",
+      "release_tag": "mod-mod-mq0b8a-v3.2-97ow9",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "RecreateCharModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "5a2a3d20cd26d7e630887f00749c2f071a407d0fc9175fe643d6c6aaeba6f432",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T10:14:54.247Z",
+      "updated_at": "2026-11-28T10:15:01.385Z"
+    },
     {
       "id": "ai-hiffiq",
       "title": "AI输入语义",
