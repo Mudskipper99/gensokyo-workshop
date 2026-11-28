@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T18:01:36.944Z",
+  "updated_at": "2026-11-28T18:02:12.970Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "id": "04-o7i7q",
-      "title": "AI输入语义",
+      "title": "04外界",
       "version": "v1.19",
       "author": "yuri",
       "category": "gameplay",
@@ -66,7 +66,7 @@
       "update_key_hash": "ae27a94c866da214414d6218f820b7bc5933d6b9fb5c5342f8187d20d579a1b0",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T12:03:07.343Z",
-      "updated_at": "2026-11-28T17:58:05.996Z"
+      "updated_at": "2026-11-28T18:02:12.970Z"
     },
     {
       "id": "ai-hiffiq",
