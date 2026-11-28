@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "version": "v1.66",
-  "changelog": "====================================================================\n        东方幻想绘卷框架 · 美化包 & AI 助手 v1.66 更新内容简要介绍\n====================================================================\n\n✨ 本次 v1.66 在彻底解决 `_framework_assets\\fish_idle.png` 写盘权限阻塞 (`Errno 13`) 的基础上，进一步深度修复了首次启动或搭配立绘/魔改 MOD 时可能出现的「立绘库未识别 / 人物立绘显示失败 / 只显示单一立绘」等连环问题，支持从 v1.62–v1.65 一键在线热更新：\n\n一、本次 v1.66 重点修复与优化\n1. 根治立绘库识别失败与合并包污染问题（`core/pck_tool.py` / `_loader_boot.gd`）：\n   - 剥离整工程误导出的 `project.binary`、`.godot/uid_cache.bin`、`.godot/global_script_class_cache.cfg`，保留更高版本号并兼容旧版 `res://` 前缀路径，防止原版 `res://assets/portraits/` 被遮蔽；\n   - 调整 `.remap` 核心单例热切换顺序，`CardDB` 优先于 `GameState` 与 `PromptBuilder` 初始化，避免漏扫角色立绘；\n   - 新增 `_verify_and_heal_portrait_libs()` 两帧后自愈守卫：若常规立绘库或拼接立绘库被中途清空/漏扫则自动重扫重建；同步补扫游戏同级 `mods/portraits/` 与 `portraits/` 外置立绘目录；自动将社区 `.pck` 中未导入的裸 PNG 立绘解包到可直读路径，彻底消灭 `No loader found`。\n2. 根治和纸舞台立绘显示卡死与误判（`GensokyoFrameworkBridge.gd`）：\n   - `_discover_main_nodes` 与 `_configure_stage_textures` 优先直连官方 `_stage_panel` / `_bg_rect` / `_portrait_row`，并校验完整祖先链，绝不把人物立绘误判拉伸为全屏背景；\n   - `_sync_portrait_centering` 改为全槽位、全纹理 RID 与宽高联合签名，彻底解决 3 人中间角色切换或原地更换 `TextureRect.texture` 时立绘停留在单一素材不刷新的问题；\n   - `_get_portrait_trim_bounds` 对动态 `ImageTexture` 增加 5 点像素采样指纹缓存键，防止裁剪边距缓存串图；\n   - 支持同槽位多图层 `TextureRect` 协同排版，并在 `RenderingServer.frame_pre_draw` 连接入场防飞天锁，压制原版入场 Tween 将立绘拉偏或拽出视口的问题；\n   - `server.py` 灵异诊断室新增立绘库异常与 `.remap` 冲突自动速判提示。\n3. 根治 `_framework_assets` / 合并写盘权限报错（`Errno 13`）与静默启动失败：\n   - 放弃会同步文件权限属性的 `shutil.copy2`，改用安全拷贝/写盘逻辑（字节一致跳过重写、写前解除只读、占用时自动改名让路）；\n   - `_framework_assets` 桌宠图片作为非致命可选资源处理，即使被安全软件拦截也不中断游戏与 MOD 启动；\n   - 前后端启动链路全捕获异常并返回结构化错误提示 Toast。\n4. 继承 `v1.65` 原生独立桌面窗口（WebView2）、`v1.64` 批处理自愈与 `V1.2.2` / 「幻想工坊」全部特性。\n\n--------------------------------------------------------------------\n【热更新提示】\n- 已安装 v1.62 / v1.63 / v1.64 / v1.65 的玩家：直接点击界面右上角亮起的「✨ 发现新版 v1.66」即可一键在线升级！\n- 首次下载玩家：解压 `东方幻想绘卷框架_美化包&ai助手v1.66.zip` 后双击「东方幻想绘卷框架.exe」运行。",
-  "patch_filename": "gensokyo_hotfix_v1.66.zip",
-  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.66-bn5z5/gensokyo_hotfix_v1.66.zip",
-  "patch_asset_id": 804304052,
-  "patch_sha256": "26b2d6ded43fa05fbb0b46b23644ee871252d2266a3377e059f173831e122500",
-  "patch_size": 1556844,
+  "version": "v1.67",
+  "changelog": "====================================================================\n        东方幻想绘卷框架 · 美化包 & AI 助手 v1.67 更新内容简要介绍\n====================================================================\n\n✨ 本次 v1.67 重点优化「幻想工坊」更新已有 MOD 的创作体验，避免更新时误丢简介或跑偏分类，支持从 v1.62–v1.66 一键在线热更新：\n\n一、本次 v1.67 重点优化\n1. 幻想工坊更新已有 MOD 时自动带入老版分类与简介（`web/app.js` / `web/index.html` / `core/workshop.py`）：\n   - 在「上传 MOD 到幻想工坊」弹窗中，无论是从下拉列表选择已有 MOD、选包后自动匹配同款 MOD，还是手动输入已有 MOD ID，都会自动选中线上老版本的「分类」并回填老版本的「简介与注意事项」；\n   - 如果作者已经提前手动写好了新简介，选包自动识别时不会误覆盖手写内容；切回「✨ 全新投稿」时自动还原默认分类与空简介；\n   - 本地上传账本（`workshop_state.json`）同步保存分类与简介，即使 MOD 仍处于未上架草稿状态也能完整回填；\n   - 配套工坊网关新增“更新时简介留空自动继承老版简介”服务端双保险（兼容旧版客户端）。\n\n二、完整继承 v1.66 与历史版本特性\n- 完整保留 v1.66 立绘库识别与两帧自愈、多图层立绘排版、`_framework_assets` 写盘防权限阻塞（`Errno 13`）、v1.65 原生独立桌面窗口（WebView2）、v1.64 批处理防乱码与「幻想工坊」全部功能。\n\n--------------------------------------------------------------------\n【热更新提示】\n- 已安装 v1.62 / v1.63 / v1.64 / v1.65 / v1.66 的玩家：直接点击界面右上角亮起的「✨ 发现新版 v1.67」即可一键在线升级！\n- 首次下载玩家：解压 `东方幻想绘卷框架_美化包&ai助手v1.67.zip` 后双击「东方幻想绘卷框架.exe」运行。",
+  "patch_filename": "gensokyo_hotfix_v1.67.zip",
+  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.67-c8xlu/gensokyo_hotfix_v1.67.zip",
+  "patch_asset_id": 804349300,
+  "patch_sha256": "9bf2fdf214a44147aa61ae6f7978448745278fc60033ccf65104e2f53ebd0549",
+  "patch_size": 1557762,
   "require_full_package": false,
-  "published_at": "2026-11-28T11:23:06.526Z"
+  "published_at": "2026-11-28T11:40:01.808Z"
 }
