@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "version": "v1.63",
-  "changelog": "修复了mod上传没有明确提示的失误",
-  "patch_filename": "gensokyo_hotfix_v1.63.zip",
-  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.63-vweqg/gensokyo_hotfix_v1.63.zip",
-  "patch_asset_id": 803144902,
-  "patch_sha256": "0138ef53195c4e204d79cdf1de7972c180b421633658ddbb01b1b2d0801e44e0",
-  "patch_size": 1281554,
+  "version": "v1.64",
+  "changelog": "====================================================================\n        东方幻想绘卷框架 · 美化包 & AI 助手 v1.64 更新内容简要介绍\n====================================================================\n\n✨ 本次 v1.64 彻底根治了部分 Win11 + Edge 环境启动白屏及调试脚本乱码问题，并支持在线一键热更新自动自愈：\n\n一、本次 v1.64 重点修复与优化\n1. 独立窗口白屏修复 & 8 秒自动逃生兜底：\n   - 当框架存放在中文路径下时，自动为 Edge / Chrome 独立窗口分配纯英文 `%LOCALAPPDATA%\\GensokyoScroll\\browser_profile` 缓存目录，避免部分系统下中文 `--user-data-dir` 导致白屏卡死；\n   - 启动独立窗口时附加 `--no-proxy-server` 与 `--disable-features=msEdgeFirstRunExperience,msEdgeSidebarV2`，屏蔽系统代理劫持 `127.0.0.1` 与 Edge 首次引导页；\n   - 若独立窗口超过 8 秒仍未加载任何前端请求（或异常秒退且未连上），自动关闭白屏窗口并兜底调用系统默认浏览器直接打开框架页面；\n   - 新增 `data/startup_trace.log` 启动轨迹日志，排障一目了然。\n2. 修复 `调试模式启动.bat` 与 `双击启动(备用).bat` 乱码报错：\n   - 改为标准 Windows `CRLF + GBK` 编码（移除易导致 `cmd.exe` 算错行偏移的 `chcp 65001` 与 LF 换行），彻底解决黑框里 `'ASE'`、`'er.py\"'` 等截断乱码；\n   - 通过在线热更新从 `v1.62 / v1.63` 升级到 `v1.64` 后，新版 `server.py` 启动时也会**自动在原地自愈修复**根目录两份 `.bat` 脚本，无需重下完整包。\n\n二、（继承自 v1.63 / v1.62 完整特性）\n- 「🏮 幻想工坊」投稿弹窗结果提示置底常驻可见、5 道防偷 API Key 安检、更新码管家；\n- 「✨ 框架在线安全热更新」：SHA-256 与白名单校验，物理隔离 `data/` 与 `runtime/`；\n- 《东方幻想沙盒》V1.2.2 全套视觉、音效、日志脱敏适配与「仅原版 + MOD」启动模式。\n\n--------------------------------------------------------------------\n【热更新提示】\n- 已使用 v1.62 / v1.63 的玩家：直接点击框架右上角亮起的「✨ 发现新版 v1.64」即可一键热更新并自动修复两份 `.bat` 脚本，个人 API Key 与 MOD 配置 100% 保留。\n- v1.61 及更早版本用户，或遇到双击直接白屏进不去页面的朋友：请下载并解压 `v1.64` 完整便携包覆盖使用（保留原 `data/` 目录即可保留个人配置）。",
+  "patch_filename": "gensokyo_hotfix_v1.64.zip",
+  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.64-zo0ao/gensokyo_hotfix_v1.64.zip",
+  "patch_asset_id": 803415899,
+  "patch_sha256": "117dcf3371d7522988c16d1f5a53a6379cde9c7369ded7160c998e744bae5560",
+  "patch_size": 1283509,
   "require_full_package": false,
-  "published_at": "2026-11-28T04:02:23.725Z"
+  "published_at": "2026-11-28T05:47:50.242Z"
 }
