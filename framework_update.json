@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "version": "v1.62",
-  "changelog": "上传mod添加了提示",
-  "patch_filename": "gensokyo_hotfix_v1.62.zip",
-  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.62-vcf45/gensokyo_hotfix_v1.62.zip",
-  "patch_asset_id": 803100691,
-  "patch_sha256": "ee8df6f61d8e286e45c64a172b5268a3e9380b987f534ca499427ecb03257f39",
+  "version": "v1.63",
+  "changelog": "修复了mod上传没有明确提示的失误",
+  "patch_filename": "gensokyo_hotfix_v1.63.zip",
+  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v1.63-vvyk7/gensokyo_hotfix_v1.63.zip",
+  "patch_asset_id": 803143944,
+  "patch_sha256": "0138ef53195c4e204d79cdf1de7972c180b421633658ddbb01b1b2d0801e44e0",
   "patch_size": 1281554,
   "require_full_package": false,
-  "published_at": "2026-11-28T03:46:51.296Z"
+  "published_at": "2026-11-28T04:02:02.842Z"
 }
