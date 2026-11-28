@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T09:15:30.553Z",
+  "updated_at": "2026-11-28T09:20:09.208Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-nzrmnw",
+      "title": "东方沙盒_病娇拘禁MOD_测试版",
+      "version": "v0.2",
+      "author": "A",
+      "category": "gameplay",
+      "description": "不可说……\n你能想象到的一切颠婆的恶毒行径……已于至亲羁绊联动，二者同装可保命",
+      "changelog": "",
+      "filename": "东方沙盒_病娇拘禁MOD_v0.2测试版.pck",
+      "size": 140136,
+      "sha256": "f6665904dab3713bbdf5957b7f80dfe0e6035de873e88dd4f53dcb31e4a38381",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.2-792fb/mod-nzrmnw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-nzrmnw-v0.2-792fb",
+      "release_tag": "mod-mod-nzrmnw-v0.2-792fb",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "YandereModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "5ddb26b655aac20917494de7000d27664965a40fd06ed7c89dbbae0a3018cb3e",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:19:47.231Z",
+      "updated_at": "2026-11-28T09:20:06.655Z"
+    },
     {
       "id": "1-2-2-3-mod-neebzq",
       "title": "适配1.2.2.3_幻想乡宴会总管MOD",
