@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T09:22:07.941Z",
+  "updated_at": "2026-11-28T09:24:20.914Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-ajbfdq",
+      "title": "适配1.2.2.3_河童黑市与悬赏委托MOD_测试版",
+      "version": "v0.2",
+      "author": "A",
+      "category": "gameplay",
+      "description": "增加妖怪之山的黑市地点，增加若干妙妙小道具，增加一个小型炒股市场，增加独立的高回报委托栏",
+      "changelog": "",
+      "filename": "东方沙盒_河童黑市与悬赏委托MOD_v0.2测试版.pck",
+      "size": 146540,
+      "sha256": "9ddc03f48f952959a31949e2e9b71fb14c63492187c71dc9e41bc8cdd3ae2bf7",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-ajbfdq-v0.2-7egk1/1-2-2-3-mod-ajbfdq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-ajbfdq-v0.2-7egk1",
+      "release_tag": "mod-1-2-2-3-mod-ajbfdq-v0.2-7egk1",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "KappaMarketModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "130d154f5c8dd60e19decd2db3da42559d3f6ce7c34820a2d0ea54a0f0b2db8a",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:23:59.380Z",
+      "updated_at": "2026-11-28T09:24:18.430Z"
+    },
     {
       "id": "1-2-2-3-mod-wvjjcw",
       "title": "适配1.2.2.3_至亲羁绊MOD",
