@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T15:53:29.193Z",
+  "updated_at": "2026-11-28T16:03:03.629Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-aqkaia",
+      "title": "东方沙盒_剧情杀豁免",
+      "version": "v1.1",
+      "author": "OverWatcher",
+      "category": "gameplay",
+      "description": "AI 判定的死亡与各类即死结局（常见的幻想乡作死方法，想必大家都不由自主的回想起来了吧）都会被拦截（代码层面上，理论上修改规则可以阻止 AI 输出死亡结局，但 AI 不一定听话），游戏不会结束，角色也不会被送去三途河、如果你以未知方式（比如其他 MOD）进入了三途河审判流程那么这个 MOD 同样不拦截该种死亡方法；拦下来之后角色怎么继续由 AI 按角色设定自行演出，本 MOD 不写剧情、不改存档、不改数值。不拦\"主动回外界\"这个正结局。也拦不住背叛处决（说实话这不算剧情杀）——该结局一旦触发会直接结束游戏，同样不进三途河。使用时需要 MOD 加载器（或绘卷框架），不需要其他 MOD 或核心包；删掉 pck 就恢复原版死亡流程。",
+      "changelog": "",
+      "filename": "东方沙盒_剧情杀豁免_v1.1.pck",
+      "size": 6353,
+      "sha256": "d31feeea23acbc3eeeeaba469baa9de8ecc5730ff0497d08eab061afe8f7ce29",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-aqkaia-v1.1-ln7mk/mod-aqkaia.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-aqkaia-v1.1-ln7mk",
+      "release_tag": "mod-mod-aqkaia-v1.1-ln7mk",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "StoryDeathExempt.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "375091c046f4fc6050eef07f22ea25d2c7ff61b0de10beb6b6c88c5c69325635",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T15:32:37.324Z",
+      "updated_at": "2026-11-28T16:03:01.404Z"
+    },
     {
       "id": "04-re6p3a",
       "title": "Yuri小包",
@@ -66,39 +99,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:33:07.956Z",
       "updated_at": "2026-11-28T15:49:37.066Z"
-    },
-    {
-      "id": "mod-aqkaia",
-      "title": "东方沙盒_剧情杀豁免",
-      "version": "v1.1",
-      "author": "OverWatcher",
-      "category": "gameplay",
-      "description": "AI 判定的死亡与各类即死结局（常见的幻想乡作死方法，想必大家都不由自主的回想起来了吧）都会被拦截（代码层面上，理论上修改规则可以阻止 AI 输出死亡结局，但 AI 不一定听话），游戏不会结束，角色也不会被送去三途河、如果你以未知方式（比如其他 MOD）进入了三途河审判流程那么这个 MOD 同样不拦截该种死亡方法；拦下来之后角色怎么继续由 AI 按角色设定自行演出，本 MOD 不写剧情、不改存档、不改数值。不拦\"主动回外界\"这个正结局。也拦不住背叛处决（说实话这不算剧情杀）——该结局一旦触发会直接结束游戏，同样不进三途河。使用时需要 MOD 加载器（或绘卷框架），不需要其他 MOD 或核心包；删掉 pck 就恢复原版死亡流程。",
-      "changelog": "",
-      "filename": "东方沙盒_剧情杀豁免_v1.0.pck",
-      "size": 6353,
-      "sha256": "d31feeea23acbc3eeeeaba469baa9de8ecc5730ff0497d08eab061afe8f7ce29",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-aqkaia-v1.1-kkbfx/mod-aqkaia.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-aqkaia-v1.1-kkbfx",
-      "release_tag": "mod-mod-aqkaia-v1.1-kkbfx",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "StoryDeathExempt.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "375091c046f4fc6050eef07f22ea25d2c7ff61b0de10beb6b6c88c5c69325635",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T15:32:37.324Z",
-      "updated_at": "2026-11-28T15:32:46.796Z"
     },
     {
       "id": "mod-vymxmw",
