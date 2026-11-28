@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T16:14:50.774Z",
+  "updated_at": "2026-11-28T16:18:57.541Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-5d0rg",
+      "title": "角色召唤&遣返术",
+      "version": "v1.5",
+      "author": "咸鱼王",
+      "category": "gameplay",
+      "description": "v1.5更新：修复撤回或重发后召唤状态被重置的bug\n————————————————————\n可召唤未存在角色或遣返已存在角色。",
+      "changelog": "",
+      "filename": "角色召唤&遣返术_v1.5.pck",
+      "size": 62296,
+      "sha256": "3a4d44dce66c905927eba50e135582ba7169c8c4597e7c27343177d36a4159ea",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-5d0rg-v1.5-m7ncv/mod-5d0rg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-5d0rg-v1.5-m7ncv",
+      "release_tag": "mod-mod-5d0rg-v1.5-m7ncv",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "角色召唤&遣返术.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "e5a9e3377565783bf9659a1b64ed138f510305e1e853af55f207ea01b89f1558",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T12:45:44.784Z",
+      "updated_at": "2026-11-28T16:18:54.951Z"
+    },
     {
       "id": "04-re6p3a",
       "title": "Yuri小包",
@@ -672,40 +706,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:27:47.692Z",
       "updated_at": "2026-11-28T13:27:55.202Z"
-    },
-    {
-      "id": "mod-5d0rg",
-      "title": "角色召唤&遣返术",
-      "version": "v1.4",
-      "author": "咸鱼王",
-      "category": "gameplay",
-      "description": "可召唤未存在角色或遣返已存在角色。",
-      "changelog": "",
-      "filename": "角色召唤&遣返术_v1.4.pck",
-      "size": 59736,
-      "sha256": "8c8652e1cde757957d8626d889cf977c65e5c7a2fba706256e17240baf3ffdf5",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-5d0rg-v1.4-eluqu/mod-5d0rg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-5d0rg-v1.4-eluqu",
-      "release_tag": "mod-mod-5d0rg-v1.4-eluqu",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "角色召唤&遣返术.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "e5a9e3377565783bf9659a1b64ed138f510305e1e853af55f207ea01b89f1558",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T12:45:44.784Z",
-      "updated_at": "2026-11-28T12:46:00.783Z"
     },
     {
       "id": "04-o7i7q",
