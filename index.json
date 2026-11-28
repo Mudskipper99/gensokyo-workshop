@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:39:31.901Z",
+  "updated_at": "2026-11-28T13:41:22.267Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 1199047,
       "sha256": "fd36285d8d15f36948e7cb012b74a67fccf860f94841216b78f1e7cf758a59e6",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-10fuew-v1.0-gimoq/mod-10fuew.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-10fuew-v1.0-gimoq",
-      "release_tag": "mod-mod-10fuew-v1.0-gimoq",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-10fuew-v1.0-gkzw8/mod-10fuew.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-10fuew-v1.0-gkzw8",
+      "release_tag": "mod-mod-10fuew-v1.0-gkzw8",
       "godot_version": "4.7.2",
       "autoloads": [
         "FxModContentLoader.gd"
@@ -34,7 +34,7 @@
       "update_key_hash": "6ae852fa4151cd6c79d66ecbb00947b2e7692a2f4915f12ee4ca0de6642f2344",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:39:19.785Z",
-      "updated_at": "2026-11-28T13:39:29.606Z"
+      "updated_at": "2026-11-28T13:41:20.034Z"
     },
     {
       "id": "mod-40uyvg",
