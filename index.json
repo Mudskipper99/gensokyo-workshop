@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:33:42.196Z",
+  "updated_at": "2026-11-28T13:34:25.614Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-na1hlw",
+      "title": "东方沙盒_MOD增强包",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "如果你要是用mod人物或场景，十分强烈推荐这个mod",
+      "changelog": "",
+      "filename": "东方沙盒_MOD增强包.pck",
+      "size": 82986,
+      "sha256": "b30b7b36985552a529993bd8a097ea8b2494de5b94d35e6c3b316a1a43b0d7ce",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-na1hlw-v1.0-gc2ev/mod-na1hlw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-na1hlw-v1.0-gc2ev",
+      "release_tag": "mod-mod-na1hlw-v1.0-gc2ev",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "AffinityHelper.gd",
+        "DebugSummon.gd",
+        "RosterSpawner.gd",
+        "SceneDomain.gd",
+        "TravelPlus.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "fb13ff1b1ffae5dd9669b41899a415610ba317790d8eda0c313a14b6f70b78f0",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:34:15.988Z",
+      "updated_at": "2026-11-28T13:34:23.389Z"
+    },
     {
       "id": "token-mod-kn5s3w",
       "title": "东方沙盒_省Token档位MOD",
