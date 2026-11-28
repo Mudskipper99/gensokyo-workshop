@@ -1,8 +1,40 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T14:29:00.434Z",
+  "updated_at": "2026-11-28T14:29:51.091Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-b4kyq",
+      "title": "大地图移动",
+      "version": "v1.7",
+      "author": "yuri",
+      "category": "utility",
+      "description": "独立 MOD，不覆盖原版脚本。\n\n- 自己带一个「🗺️ 大地图移动」按钮和地图窗口\n- 普通模式：只能走相邻地点\n- 「⚡ 直接前往」开启后：全图任意地点直接飞，不用解锁、不用相邻\n- 耗时按地图距离估算",
+      "changelog": "",
+      "filename": "大地图移动_v1.7.pck",
+      "size": 11190,
+      "sha256": "869502f2e77da26a97fdbf56b43ddc30861472debe8e84ec3fc09849b8b3d1e4",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b4kyq-v1.7-ibc5v/mod-b4kyq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b4kyq-v1.7-ibc5v",
+      "release_tag": "mod-mod-b4kyq-v1.7-ibc5v",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "map_move_mod.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "d4ee3e4c593cdfeb26f04d7401015b3113d6381b945226bce80ddc1355817ed4",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T12:04:11.648Z",
+      "updated_at": "2026-11-28T14:29:48.584Z"
+    },
     {
       "id": "mod-og3a",
       "title": "东方沙盒_破甲词库MOD",
@@ -575,38 +607,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T12:04:44.862Z",
       "updated_at": "2026-11-28T12:04:52.200Z"
-    },
-    {
-      "id": "mod-b4kyq",
-      "title": "大地图移动",
-      "version": "v1.6",
-      "author": "yuri",
-      "category": "utility",
-      "description": "独立 MOD，不覆盖原版脚本。\n\n- 自己带一个「🗺️ 大地图移动」按钮和地图窗口\n- 普通模式：只能走相邻地点\n- 「⚡ 直接前往」开启后：全图任意地点直接飞，不用解锁、不用相邻\n- 耗时按地图距离估算",
-      "changelog": "",
-      "filename": "大地图移动_v1.6.pck",
-      "size": 10981,
-      "sha256": "000b87bf5266a8286acf9d9682be1b4f92c3d455d82d960531ce3caca57da559",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b4kyq-v1.6-d480r/mod-b4kyq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b4kyq-v1.6-d480r",
-      "release_tag": "mod-mod-b4kyq-v1.6-d480r",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "map_move_mod.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "d4ee3e4c593cdfeb26f04d7401015b3113d6381b945226bce80ddc1355817ed4",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T12:04:11.648Z",
-      "updated_at": "2026-11-28T12:04:18.595Z"
     },
     {
       "id": "04-o7i7q",
