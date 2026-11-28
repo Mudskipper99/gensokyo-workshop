@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:34:25.614Z",
+  "updated_at": "2026-11-28T13:36:58.304Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-gz3suw",
+      "title": "东方沙盒_雨幕背景MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "可以让你在下雨时有雨天效果",
+      "changelog": "",
+      "filename": "东方沙盒_雨幕背景MOD.pck",
+      "size": 494599,
+      "sha256": "0ba224e251cde51aeb4f44f2a3ede8a265dec6a6d347c5c97018d4f6a5dd7515",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-gz3suw-v1.0-gfbh4/mod-gz3suw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-gz3suw-v1.0-gfbh4",
+      "release_tag": "mod-mod-gz3suw-v1.0-gfbh4",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd",
+        "SceneVideo_rain.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 67 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "fffaf63caf24877b75ab0d3698322616118879293efc99cb519dd4c3f087ff5b",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:36:44.711Z",
+      "updated_at": "2026-11-28T13:36:54.648Z"
+    },
     {
       "id": "mod-na1hlw",
       "title": "东方沙盒_MOD增强包",
