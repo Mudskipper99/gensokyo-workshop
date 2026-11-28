@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:43:20.313Z",
+  "updated_at": "2026-11-28T13:45:54.247Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-llkqoq",
+      "title": "魔虚罗MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "增加魔虚罗，召唤词为:「布瑠部，由良由良，八握剑·异戒神将·魔虚罗」",
+      "changelog": "",
+      "filename": "魔虚罗MOD.pck",
+      "size": 990884,
+      "sha256": "75de468a141dd75bc9caff008193ce44c3cef0d690b713739c5d4182606655e6",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-llkqoq-v1.0-gqt81/mod-llkqoq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-llkqoq-v1.0-gqt81",
+      "release_tag": "mod-mod-llkqoq-v1.0-gqt81",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "34604a8e4b4388e26b16429063ba414d7d1683da4f450d13379db86433b4b42d",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:45:38.312Z",
+      "updated_at": "2026-11-28T13:45:51.290Z"
+    },
     {
       "id": "mod-hysyq",
       "title": "东方沙盒_两面宿傩MOD",
