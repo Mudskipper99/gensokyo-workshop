@@ -167,6 +167,9 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
         if (!newEntry.update_key_hash && old.update_key_hash) {
           newEntry.update_key_hash = old.update_key_hash;
         }
+        if (!newEntry.description && old.description) {
+          newEntry.description = String(old.description).trim().slice(0, 600);
+        }
         list.splice(existingIdx, 1);
       }
       list.unshift(newEntry);

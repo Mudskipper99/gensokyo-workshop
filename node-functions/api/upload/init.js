@@ -53,7 +53,7 @@ export async function onRequestPost(context) {
   const author = String(body.author || "").trim() || "匿名作者";
   const categoryRaw = String(body.category || "gameplay").trim().toLowerCase();
   const category = VALID_CATEGORIES.has(categoryRaw) ? categoryRaw : "other";
-  const description = String(body.description || "").trim().slice(0, 600);
+  let description = String(body.description || "").trim().slice(0, 600);
   const changelog = String(body.changelog || "").trim().slice(0, 600);
   const mode = String(body.mode || "direct").trim().toLowerCase() === "external" ? "external" : "direct";
   const filename = sanitizeFilename(body.filename || `${title}.pck`);
@@ -117,6 +117,9 @@ export async function onRequestPost(context) {
     }
     if (!existing.update_key_hash || sha256Hex(providedUpdateKey) !== existing.update_key_hash) {
       return jsonResponse({ ok: false, error: "创作者更新码校验失败，无法覆盖更新他人 MOD" }, 403);
+    }
+    if (!description && existing.description) {
+      description = String(existing.description).trim().slice(0, 600);
     }
     updateKeyHash = existing.update_key_hash;
   } else {
