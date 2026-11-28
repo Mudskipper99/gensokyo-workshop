@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:36:58.304Z",
+  "updated_at": "2026-11-28T13:37:46.289Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-40uyvg",
+      "title": "博丽神社·审讯间MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "在神社加一个牢房，OO君狂喜",
+      "changelog": "",
+      "filename": "博丽神社·审讯间MOD.pck",
+      "size": 459085,
+      "sha256": "2034fcef481d61d4d1f490533cfde0a7901920d93268c9aeb0d49816587072f2",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-40uyvg-v1.0-ggd7q/mod-40uyvg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-40uyvg-v1.0-ggd7q",
+      "release_tag": "mod-mod-40uyvg-v1.0-ggd7q",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 8 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "ad3d0b4c3448d71b8c50cb2fb676500f4821aa26bc2a0ebc66f269e9bec77384",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:37:36.470Z",
+      "updated_at": "2026-11-28T13:37:44.025Z"
+    },
     {
       "id": "mod-gz3suw",
       "title": "东方沙盒_雨幕背景MOD",
