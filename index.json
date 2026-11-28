@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T12:46:11.513Z",
+  "updated_at": "2026-11-28T13:27:57.455Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-z8mska",
+      "title": "东方沙盒_天气管理器MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "让你掌握天气之力",
+      "changelog": "",
+      "filename": "东方沙盒_天气管理器MOD.pck",
+      "size": 12556,
+      "sha256": "789e60ab6be826889eaccf7942b45c7a97c4f7c7f67e569a75fc1dc4768a4ae6",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-z8mska-v1.0-g3qxu/mod-z8mska.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-z8mska-v1.0-g3qxu",
+      "release_tag": "mod-mod-z8mska-v1.0-g3qxu",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "WeatherManager.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "35dbd62bb20ba5b40218ec9512891296065aacaf5f9a63eac82db3077f9ee9c3",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:27:47.692Z",
+      "updated_at": "2026-11-28T13:27:55.202Z"
+    },
     {
       "id": "04-re6p3a",
       "title": "Yuri小包",
