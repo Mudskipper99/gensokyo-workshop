@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:27:57.455Z",
+  "updated_at": "2026-11-28T13:29:33.509Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-gygba",
+      "title": "东方沙盒_属性雷达MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "方便你查看属性，包含可以找谁突破",
+      "changelog": "",
+      "filename": "东方沙盒_属性雷达MOD.pck",
+      "size": 16330,
+      "sha256": "75c94187eff428a6852feca1515ceb8d2915bd8f88a8ee2f8f52b2f31ee1a15d",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-gygba-v1.0-g5sgq/mod-gygba.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-gygba-v1.0-g5sgq",
+      "release_tag": "mod-mod-gygba-v1.0-g5sgq",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "AttrRadar.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "a5f8f546494a1979bb1c686c953174a34a13d36e9342a6d3af7791986858793a",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:29:21.919Z",
+      "updated_at": "2026-11-28T13:29:30.561Z"
+    },
     {
       "id": "mod-z8mska",
       "title": "东方沙盒_天气管理器MOD",
