@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:45:54.247Z",
+  "updated_at": "2026-11-28T13:46:46.584Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-sjl1ka",
+      "title": "无量空处MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "增加无量空处，召唤词为[领域展开·无量空处]",
+      "changelog": "",
+      "filename": "无量空处MOD.pck",
+      "size": 347699,
+      "sha256": "77193add4dee98b40b76362bcc4c33bd7e4d44f88c24a592f0997ed544b47f68",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-sjl1ka-v1.0-gry4g/mod-sjl1ka.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-sjl1ka-v1.0-gry4g",
+      "release_tag": "mod-mod-sjl1ka-v1.0-gry4g",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "Domain_wuliang.gd",
+        "FxModContentLoader.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "7a7540e25ca87a61213fde46e39b79826c503bb7f02b60e6cba84160958c4a9f",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:46:35.537Z",
+      "updated_at": "2026-11-28T13:46:44.300Z"
+    },
     {
       "id": "mod-llkqoq",
       "title": "魔虚罗MOD",
