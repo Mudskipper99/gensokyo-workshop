@@ -437,7 +437,19 @@
         box.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);">暂无已上架 MOD。</div>`;
         return;
       }
-      box.innerHTML = publishedList.map((m) => `
+      const catOpts = [
+        ["gameplay", "机制玩法"],
+        ["story", "剧情扩展"],
+        ["visual", "立绘界面"],
+        ["utility", "辅助节流"],
+        ["overhaul", "大型魔改"],
+        ["other", "其他"],
+      ];
+      box.innerHTML = publishedList.map((m) => {
+        const optHtml = catOpts.map(([val, lbl]) =>
+          `<option value="${val}"${(m.category || "gameplay") === val ? " selected" : ""}>${lbl}</option>`
+        ).join("");
+        return `
         <div class="sub-card">
           <div class="sub-head">
             <div>
@@ -445,14 +457,77 @@
               <div class="meta">
                 <span>ID：${esc(m.id)}</span>
                 <span>作者：${esc(m.author)}</span>
+                <span>分类：${esc(m.category || "gameplay")}</span>
                 <span>${esc(m.security_badge || "")}</span>
                 <span>${fmtSize(m.size)}</span>
               </div>
             </div>
-            <button class="btn-danger" onclick="takedownMod('${esc(m.id)}', '${esc(m.title)}')">⬇️ 下架</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-sec" onclick="toggleAdminEditMeta('${esc(m.id)}')">✏️ 编辑信息</button>
+              <button class="btn-danger" onclick="takedownMod('${esc(m.id)}', '${esc(m.title)}')">⬇️ 下架</button>
+            </div>
+          </div>
+          <div id="edit-box-${esc(m.id)}" class="findings-box hidden" style="margin-top:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px;">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;margin-bottom:3px;">MOD 标题 *</div>
+                <input type="text" id="edit-title-${esc(m.id)}" value="${esc(m.title)}" maxlength="60" style="width:100%;" />
+              </div>
+              <div>
+                <div style="font-size:11.5px;font-weight:700;margin-bottom:3px;">作者署名</div>
+                <input type="text" id="edit-author-${esc(m.id)}" value="${esc(m.author)}" maxlength="32" style="width:100%;" />
+              </div>
+              <div>
+                <div style="font-size:11.5px;font-weight:700;margin-bottom:3px;">分类</div>
+                <select id="edit-cat-${esc(m.id)}" style="width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-size:13px;">${optHtml}</select>
+              </div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <div style="font-size:11.5px;font-weight:700;margin-bottom:3px;">简介与注意事项</div>
+              <textarea id="edit-desc-${esc(m.id)}" rows="3" maxlength="600" style="width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-family:inherit;font-size:13px;">${esc(m.description || "")}</textarea>
+            </div>
+            <div class="actions" style="margin-top:4px;">
+              <button class="btn-ok" onclick="saveAdminEditMeta('${esc(m.id)}')">💾 保存修改</button>
+              <button class="btn-sec" onclick="toggleAdminEditMeta('${esc(m.id)}')">取消</button>
+            </div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
+    }
+
+    function toggleAdminEditMeta(modId) {
+      const box = document.getElementById("edit-box-" + modId);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    async function saveAdminEditMeta(modId) {
+      const title = (document.getElementById("edit-title-" + modId) || {}).value?.trim() || "";
+      const author = (document.getElementById("edit-author-" + modId) || {}).value?.trim() || "";
+      const category = (document.getElementById("edit-cat-" + modId) || {}).value || "gameplay";
+      const description = (document.getElementById("edit-desc-" + modId) || {}).value?.trim() ?? "";
+      if (title.length < 2 || title.length > 60) {
+        return toast("MOD 标题长度需在 2~60 字之间");
+      }
+      try {
+        toast("正在保存 MOD 信息...");
+        await apiAdmin("/api/admin/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "edit_meta",
+            mod_id: modId,
+            title,
+            author,
+            category,
+            description,
+          }),
+        });
+        toast("✅ MOD 信息已更新！");
+        await loadDashboard();
+      } catch (e) {
+        toast("❌ 保存失败：" + e.message);
+      }
     }
 
     async function inspectScript(releaseId, filePath) {

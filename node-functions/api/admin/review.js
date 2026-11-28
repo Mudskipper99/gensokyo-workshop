@@ -14,6 +14,8 @@ import {
   readSubmissionFromRelease,
 } from "../../../_lib/workshop_ops.js";
 
+const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
+
 export function onRequestOptions() {
   return optionsResponse();
 }
@@ -109,6 +111,70 @@ export async function onRequestPost(context) {
         }
       }
       return jsonResponse({ ok: true, action: "takedown", mod_id: modId, title: removed });
+    }
+
+    if (action === "edit_meta") {
+      const modId = String(body.mod_id || "").trim();
+      if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id" }, 400);
+
+      const hasTitle = Object.prototype.hasOwnProperty.call(body, "title");
+      const hasAuthor = Object.prototype.hasOwnProperty.call(body, "author");
+      const hasCategory = Object.prototype.hasOwnProperty.call(body, "category");
+      const hasDesc = Object.prototype.hasOwnProperty.call(body, "description");
+      if (!hasTitle && !hasAuthor && !hasCategory && !hasDesc) {
+        return jsonResponse({ ok: false, error: "缺少需要修改的字段" }, 400);
+      }
+
+      let nextTitle;
+      if (hasTitle) {
+        nextTitle = String(body.title || "").trim();
+        if (nextTitle.length < 2 || nextTitle.length > 60) {
+          return jsonResponse({ ok: false, error: "MOD 标题长度需在 2~60 字之间" }, 400);
+        }
+      }
+      let nextAuthor;
+      if (hasAuthor && String(body.author || "").trim() !== "") {
+        nextAuthor = String(body.author || "").trim();
+        if (nextAuthor.length > 32) {
+          return jsonResponse({ ok: false, error: "作者署名不能超过 32 字" }, 400);
+        }
+      }
+      let nextCategory;
+      if (hasCategory) {
+        const catRaw = String(body.category || "").trim().toLowerCase();
+        if (!VALID_CATEGORIES.has(catRaw)) {
+          return jsonResponse({ ok: false, error: "MOD 分类不合法" }, 400);
+        }
+        nextCategory = catRaw;
+      }
+      let nextDesc;
+      if (hasDesc && typeof body.description === "string") {
+        nextDesc = body.description.trim().slice(0, 600);
+      }
+
+      let updated = null;
+      await putIndexJson(
+        repo,
+        token,
+        (idx) => {
+          const list = Array.isArray(idx.mods) ? idx.mods : [];
+          const target = list.find((m) => m.id === modId);
+          if (!target) return idx;
+          if (nextTitle !== undefined) target.title = nextTitle;
+          if (nextAuthor !== undefined) target.author = nextAuthor;
+          if (nextCategory !== undefined) target.category = nextCategory;
+          if (nextDesc !== undefined) target.description = nextDesc;
+          target.updated_at = new Date().toISOString();
+          updated = { ...target };
+          return idx;
+        },
+        `Admin edit MOD metadata ${modId}`
+      );
+      if (!updated) {
+        return jsonResponse({ ok: false, error: `未找到已上架 MOD: ${modId}` }, 404);
+      }
+      delete updated.update_key_hash;
+      return jsonResponse({ ok: true, action: "edit_meta", mod: updated });
     }
 
     if (action === "get_source") {
