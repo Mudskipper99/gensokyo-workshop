@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T11:55:00.149Z",
+  "updated_at": "2026-11-28T12:03:27.159Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "04-o7i7q",
+      "title": "04外界",
+      "version": "v1.18",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "依赖 Yuri小包，内容是外界。\n\n地点：\n- 外界·自己家：客厅、卧室、厨房、浴室、储物间\n- 街区、旧巷、麦德鸡、菠菜交易所、守矢神社、通往幻想乡的裂隙\n\n玩法：\n- 外界货币「門」，10門=3文\n- 麦德鸡打工、点单\n- 菠菜交易所：500門/票，每天3张，3天一期，18:00开奖\n- 守矢神社参拜、早苗聊天、好感45进房间\n- 早苗线/正史线自选：第一次进外界选「是否扰乱时间线」\n- 外界规则：普通人不能看见/知道超自然能力；对普通人暴露会被警察盯上\n- 时间线：早苗线2004起，30天后切2007；正史线直接2007\n- 客厅和卧室有「📅 查看日历」",
+      "changelog": "",
+      "filename": "04外界_v1.18.pck",
+      "size": 3886487,
+      "sha256": "6ed12bb87f120badd04f49803773f959300ef048f3e9badaf63bc68d346454dd",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-04-o7i7q-v1.18-d32f3/04-o7i7q.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-04-o7i7q-v1.18-d32f3",
+      "release_tag": "mod-04-o7i7q-v1.18-d32f3",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "mod_api.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 55 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "ae27a94c866da214414d6218f820b7bc5933d6b9fb5c5342f8187d20d579a1b0",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T12:03:07.343Z",
+      "updated_at": "2026-11-28T12:03:24.534Z"
+    },
     {
       "id": "mod-vymxmw",
       "title": "东方沙盒_幻想乡随机安科与好感骰MOD_正式版",
