@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T00:50:55.186Z",
+  "updated_at": "2026-11-28T02:58:14.541Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "v0-2-qe24za",
+      "title": "东方枯蚀渊（枯蚀异变）V0.2测试版",
+      "version": "v0.2",
+      "author": "Sensei_AUTO",
+      "category": "story",
+      "description": "霜月二十七日，子时前后。雾之湖上空没有雷声，天空却从中间裂开了一条细长的白缝。缝隙里没有星光，只有密密麻麻的黑色晶影，像一片从世界之外倒灌进来的森林。\n第一根枯蚀晶柱坠入湖畔时，湖水向四周退开，露出一圈尚未干涸的黑色水痕。第二根、第三根紧跟着落地，晶体的根系刺入泥土，沿着地脉迅速分叉。没有人操纵它们，然而它们仿佛知道哪里有魔力，正朝着妖精聚居地、魔法森林与红魔馆的方向缓慢转身。\n晶柱内部传出低沉的共鸣。那声音不像某个人的说话，更像无数裂缝一起呼吸。有人把它称作“黑水的意志”，有人称它为外界生态的本能，也有人认为那只是晶体在吞噬魔力时留下的回声。真相尚未被任何一方掌握。",
+      "changelog": "",
+      "filename": "东方枯蚀渊MOD_v0.2_群友版.pck",
+      "size": 55344,
+      "sha256": "33a0ca6bb2268ab6e242bccd2857d3b608eb9e8edcac54bc71cdbe216ebd3a6a",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-v0-2-qe24za-v0.2-tlxh0/v0-2-qe24za.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-v0-2-qe24za-v0.2-tlxh0",
+      "release_tag": "mod-v0-2-qe24za-v0.2-tlxh0",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "WitheredAbyssUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 6 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "220017aea007bc4bbaa04f85222d1f7b0a1b1ccc467a9d642c55abbff258ff78",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T02:58:04.318Z",
+      "updated_at": "2026-11-28T02:58:12.382Z"
+    },
     {
       "id": "mod-hysyq",
       "title": "东方沙盒_宿傩MOD",
