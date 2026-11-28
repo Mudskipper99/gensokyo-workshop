@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T00:36:54.281Z",
+  "updated_at": "2026-11-28T00:37:39.270Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-zilug",
+      "title": "东方沙盒_五条悟MOD",
+      "version": "v1.3",
+      "author": "吓哭了",
+      "category": "story",
+      "description": "在幻想乡加入五条悟，默认位置在人里",
+      "changelog": "",
+      "filename": "东方沙盒_五条悟MOD_v1.3.pck",
+      "size": 1452590,
+      "sha256": "caf97f0de6af197528961277ffc0979d9cd36fb30796e7568f6576e51fde9387",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-zilug-v1.3-ol4re/mod-zilug.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-zilug-v1.3-ol4re",
+      "release_tag": "mod-mod-zilug-v1.3-ol4re",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "82a10380f5eac8d4eacc13258661f114123a31627593f33a09f0e1b83b48aef9",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T00:37:28.806Z",
+      "updated_at": "2026-11-28T00:37:37.122Z"
+    },
     {
       "id": "mod-odvbq",
       "title": "东方沙盒_两面宿傩MOD",
