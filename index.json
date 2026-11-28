@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T03:41:17.250Z",
+  "updated_at": "2026-11-28T04:38:44.367Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-jflnq",
+      "title": "多角色窥视mod",
+      "version": "v1.0",
+      "author": "咸鱼王",
+      "category": "gameplay",
+      "description": "可勾选数个此刻不在场的角色，之后每回合，正文末尾会附带一小段「与此同时，她在别处做什么」。",
+      "changelog": "",
+      "filename": "多角色窥视mod_v1.0.pck",
+      "size": 48244,
+      "sha256": "51c2bd1ab1c272503a6ca6416326f68443154615d6cb7f43cb795a9fc7915afa",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jflnq-v1.0-x7631/mod-jflnq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jflnq-v1.0-x7631",
+      "release_tag": "mod-mod-jflnq-v1.0-x7631",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "多角色窥视mod.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "ec1e3b1ab8097bc7696817343ae29e869b42ccb21d9a0beb3632ee7e5d1c9140",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T04:38:26.149Z",
+      "updated_at": "2026-11-28T04:38:42.129Z"
+    },
     {
       "id": "mod-16xdga",
       "title": "东方沙盒_畅行无阻_交谈自动道别移动",
