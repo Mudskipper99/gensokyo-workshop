@@ -1,8 +1,40 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T16:03:03.629Z",
+  "updated_at": "2026-11-28T16:12:18.214Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-8hw99w",
+      "title": "作弊菜单",
+      "version": "v1.3",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "独立 MOD，不覆盖原版脚本。\n\n- 游戏内按 Esc 打开/关闭\n- 改钱、属性、体力、好感、时间等\n- 角色还没创建时不会弹出",
+      "changelog": "",
+      "filename": "作弊菜单_v1.3.pck",
+      "size": 14976,
+      "sha256": "b3502600f0f8c78a55be99a2ea6f367c1f9e350cd7c27bcfc7f4c6eca375e284",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8hw99w-v1.3-lz2y0/mod-8hw99w.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-8hw99w-v1.3-lz2y0",
+      "release_tag": "mod-mod-8hw99w-v1.3-lz2y0",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "cheat_menu.gd"
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "e1e5441d57757f0b8693a26bc7e25fa0964572ecb655e6e578037e36cc920908",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T12:04:44.862Z",
+      "updated_at": "2026-11-28T16:12:15.204Z"
+    },
     {
       "id": "mod-aqkaia",
       "title": "东方沙盒_剧情杀豁免",
@@ -674,38 +706,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T12:45:44.784Z",
       "updated_at": "2026-11-28T12:46:00.783Z"
-    },
-    {
-      "id": "mod-8hw99w",
-      "title": "作弊菜单",
-      "version": "v1.0",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "独立 MOD，不覆盖原版脚本。\n\n- 游戏内按 Esc 打开/关闭\n- 改钱、属性、体力、好感、时间等\n- 角色还没创建时不会弹出",
-      "changelog": "",
-      "filename": "作弊菜单_v1.0.pck",
-      "size": 13423,
-      "sha256": "206fd68e81acaec988f644bfeed7cd303b93e9fbc6e6ebff69dc81d8778e1ce3",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8hw99w-v1.0-d4xz6/mod-8hw99w.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-8hw99w-v1.0-d4xz6",
-      "release_tag": "mod-mod-8hw99w-v1.0-d4xz6",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "cheat_menu.gd"
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "e1e5441d57757f0b8693a26bc7e25fa0964572ecb655e6e578037e36cc920908",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T12:04:44.862Z",
-      "updated_at": "2026-11-28T12:04:52.200Z"
     },
     {
       "id": "04-o7i7q",
