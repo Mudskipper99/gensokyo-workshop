@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T08:57:26.856Z",
+  "updated_at": "2026-11-28T09:05:34.894Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 160229,
       "sha256": "ed305904577c81a78df3fb02edf1f5a1749d1559d45d8b645bbf00d8f87a9ea7",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-neebzq-v0.3-6fvd1/1-2-2-3-mod-neebzq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-neebzq-v0.3-6fvd1",
-      "release_tag": "mod-1-2-2-3-mod-neebzq-v0.3-6fvd1",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-neebzq-v0.3-6qbrs/1-2-2-3-mod-neebzq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-neebzq-v0.3-6qbrs",
+      "release_tag": "mod-1-2-2-3-mod-neebzq-v0.3-6qbrs",
       "godot_version": "4.7.2",
       "autoloads": [
         "IncidentModUI.gd"
@@ -35,7 +35,7 @@
       "update_key_hash": "9c674ef7322a7cd504d0d8a1150afa88f945b28b8e3a02d848b68821fd5cd482",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:57:07.794Z",
-      "updated_at": "2026-11-28T08:57:24.745Z"
+      "updated_at": "2026-11-28T09:05:32.397Z"
     },
     {
       "id": "1-2-2-3-mod-7ounya",
