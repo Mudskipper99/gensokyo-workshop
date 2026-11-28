@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:29:33.509Z",
+  "updated_at": "2026-11-28T13:31:06.124Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "bgm-mod-qlljgq",
+      "title": "东方沙盒_BGM规则MOD",
+      "version": "v1.0",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "按照条件播放歌曲，灵感源自半血aizo残血雨爱（）",
+      "changelog": "",
+      "filename": "东方沙盒_BGM规则MOD.pck",
+      "size": 61834,
+      "sha256": "d97b36ba91a231ab757a479672478783461a3ad963068b0e9d0b7c0aabde891c",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-bgm-mod-qlljgq-v1.0-g7s82/bgm-mod-qlljgq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-bgm-mod-qlljgq-v1.0-g7s82",
+      "release_tag": "mod-bgm-mod-qlljgq-v1.0-g7s82",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "BgmRuleEngine.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "004f7916861c820ad69093dcce67ac25fbf86e7fa0b741b1ac2215fe82491f10",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T13:30:55.426Z",
+      "updated_at": "2026-11-28T13:31:03.503Z"
+    },
     {
       "id": "mod-gygba",
       "title": "东方沙盒_属性雷达MOD",
