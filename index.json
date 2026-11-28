@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27T19:04:59.887Z",
+  "updated_at": "2026-11-28T00:36:54.281Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-odvbq",
+      "title": "东方沙盒_两面宿傩MOD",
+      "version": "v2.1",
+      "author": "吓哭了",
+      "category": "story",
+      "description": "在幻想乡加入宿傩，默认位置在人里",
+      "changelog": "",
+      "filename": "东方沙盒_两面宿傩MOD_v2.1.pck",
+      "size": 18977557,
+      "sha256": "f9b8a7596e425818eb1673439077a8477174db2fdca193d56f8e6b2b40a4df2b",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-odvbq-v2.1-ok626/mod-odvbq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-odvbq-v2.1-ok626",
+      "release_tag": "mod-mod-odvbq-v2.1-ok626",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 17 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "ac08bacb2698f8e15b9b3b08cf5f17bb31ac5d6a6e82efb29b5ff23c25dd4a75",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T00:36:18.131Z",
+      "updated_at": "2026-11-28T00:36:52.114Z"
+    },
     {
       "id": "mod-ugcyrq",
       "title": "东方沙盒_剧情杀豁免",
