@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T08:55:25.128Z",
+  "updated_at": "2026-11-28T08:57:26.856Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-neebzq",
+      "title": "适配1.2.2.3 幻想乡动态异变录MOD_测试版",
+      "version": "v0.3",
+      "author": "A",
+      "category": "gameplay",
+      "description": "与原作异变机制共存的另一套异变，目前版本内置8套原生剧本，也附带了自创异变机制。",
+      "changelog": "",
+      "filename": "东方沙盒_幻想乡动态异变录MOD_v0.3测试版.pck",
+      "size": 160229,
+      "sha256": "ed305904577c81a78df3fb02edf1f5a1749d1559d45d8b645bbf00d8f87a9ea7",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-neebzq-v0.3-6fvd1/1-2-2-3-mod-neebzq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-neebzq-v0.3-6fvd1",
+      "release_tag": "mod-1-2-2-3-mod-neebzq-v0.3-6fvd1",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "IncidentModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "9c674ef7322a7cd504d0d8a1150afa88f945b28b8e3a02d848b68821fd5cd482",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T08:57:07.794Z",
+      "updated_at": "2026-11-28T08:57:24.745Z"
+    },
     {
       "id": "1-2-2-3-mod-7ounya",
       "title": "适配1.2.2.3 伴侣思慕与逆推MOD",
