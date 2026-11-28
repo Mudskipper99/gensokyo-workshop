@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T16:18:57.541Z",
+  "updated_at": "2026-11-28T17:00:57.053Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-odjbaq",
+      "title": "东方沙盒_上下文压缩工具MOD",
+      "version": "v1.0",
+      "author": "弹涂",
+      "category": "utility",
+      "description": "上下文精修",
+      "changelog": "",
+      "filename": "东方沙盒_上下文压缩工具MOD_v1.0.pck",
+      "size": 66614,
+      "sha256": "b6f98bced6b5e3e9bc01799c1c9eeadbb4b3875129bb98d1fc7fc2cf58f277ff",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-odjbaq-v1.0-npn8u/mod-odjbaq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-odjbaq-v1.0-npn8u",
+      "release_tag": "mod-mod-odjbaq-v1.0-npn8u",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ContextCompressModUI.gd"
+      ],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 3 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "965b2320355b7c1e8e4fa06a9db1d7ef180c891ad94cc7a344c8ae6d9332a16f",
+      "reviewer_note": "",
+      "created_at": "2026-11-28T17:00:03.261Z",
+      "updated_at": "2026-11-28T17:00:54.217Z"
+    },
     {
       "id": "mod-5d0rg",
       "title": "角色召唤&遣返术",
