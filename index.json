@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T00:48:54.522Z",
+  "updated_at": "2026-11-28T00:49:28.957Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-odvbq",
-      "title": "东方沙盒_两面宿傩MOD",
-      "version": "v2.3",
+      "title": "东方沙盒_五条悟MOD",
+      "version": "v1.4",
       "author": "吓哭了",
       "category": "story",
-      "description": "在幻想乡加入宿傩，神人作者的力作之一",
+      "description": "在幻想乡加入五条悟，神人作者的力作之一",
       "changelog": "",
-      "filename": "东方沙盒_两面宿傩MOD_v2.3.pck",
-      "size": 1364875,
-      "sha256": "0274b5d99d3393fa2cd254e2d577ba7a14fc8457245b95099a8b8fb0a76629a4",
+      "filename": "东方沙盒_五条悟MOD_v1.4.pck",
+      "size": 1452358,
+      "sha256": "043878693cd9a4b0e05c87de95dcfd8bce912041782b9acaeacef2e1be6e0667",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-odvbq-v2.3-ozlhn/mod-odvbq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-odvbq-v2.3-ozlhn",
-      "release_tag": "mod-mod-odvbq-v2.3-ozlhn",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-odvbq-v1.4-p0ccl/mod-odvbq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-odvbq-v1.4-p0ccl",
+      "release_tag": "mod-mod-odvbq-v1.4-p0ccl",
       "godot_version": "4.7.2",
       "autoloads": [
         "FxModContentLoader.gd"
@@ -34,7 +34,7 @@
       "update_key_hash": "ac08bacb2698f8e15b9b3b08cf5f17bb31ac5d6a6e82efb29b5ff23c25dd4a75",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T00:36:18.131Z",
-      "updated_at": "2026-11-28T00:48:51.884Z"
+      "updated_at": "2026-11-28T00:49:26.759Z"
     },
     {
       "id": "mod-zilug",
