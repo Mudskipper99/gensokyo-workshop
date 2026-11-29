@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:47:08.606Z",
+  "updated_at": "2026-11-29T11:47:23.324Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -641,10 +641,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "检出 3 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "12ea78ada2d260f8723f1ed0556229dd8e5809bd5e88088908d1a9a671fb7c59",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "",
       "created_at": "2026-11-28T13:28:25.150Z",
-      "updated_at": "2026-11-28T14:28:58.070Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-sjl1ka",
@@ -676,10 +678,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "7a7540e25ca87a61213fde46e39b79826c503bb7f02b60e6cba84160958c4a9f",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:46:35.537Z",
-      "updated_at": "2026-11-28T13:46:44.300Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-llkqoq",
@@ -710,10 +714,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "34604a8e4b4388e26b16429063ba414d7d1683da4f450d13379db86433b4b42d",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:45:38.312Z",
-      "updated_at": "2026-11-28T13:45:51.290Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-hysyq",
@@ -743,10 +749,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "9a33d09264a431e424ccb60d8e00c8185a875cd7ecbafe56f177abdea8933052",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T00:50:43.635Z",
-      "updated_at": "2026-11-28T13:43:17.700Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-ebqn8g",
@@ -776,10 +784,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "23d5199665c2747704bde1e322e71a20fc37cee3504eadb9ecd1d98e8a3e4979",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:42:20.566Z",
-      "updated_at": "2026-11-28T13:42:29.150Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-10fuew",
@@ -809,10 +819,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "6ae852fa4151cd6c79d66ecbb00947b2e7692a2f4915f12ee4ca0de6642f2344",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:39:19.785Z",
-      "updated_at": "2026-11-28T13:41:20.034Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-40uyvg",
@@ -843,10 +855,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 8 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "ad3d0b4c3448d71b8c50cb2fb676500f4821aa26bc2a0ebc66f269e9bec77384",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:37:36.470Z",
-      "updated_at": "2026-11-28T13:37:44.025Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-gz3suw",
@@ -877,10 +891,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 67 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "fffaf63caf24877b75ab0d3698322616118879293efc99cb519dd4c3f087ff5b",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:36:44.711Z",
-      "updated_at": "2026-11-28T13:36:54.648Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-na1hlw",
@@ -914,10 +930,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "fb13ff1b1ffae5dd9669b41899a415610ba317790d8eda0c313a14b6f70b78f0",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:34:15.988Z",
-      "updated_at": "2026-11-28T13:34:23.389Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "token-mod-kn5s3w",
@@ -948,10 +966,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "babfcd3b8fc24e231bcdc24a9c6bfdf275520f73a92ab669b50e0b9e7e5c2d68",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:33:31.712Z",
-      "updated_at": "2026-11-28T13:33:39.305Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-nxkyla",
@@ -982,10 +1002,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "55d67276b86822161d4a0771468a8369e3a6a042df1e1605d8c34c13e7bafbed",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:31:49.431Z",
-      "updated_at": "2026-11-28T13:31:56.455Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "bgm-mod-qlljgq",
@@ -1016,10 +1038,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "004f7916861c820ad69093dcce67ac25fbf86e7fa0b741b1ac2215fe82491f10",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:30:55.426Z",
-      "updated_at": "2026-11-28T13:31:03.503Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-gygba",
@@ -1050,10 +1074,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "a5f8f546494a1979bb1c686c953174a34a13d36e9342a6d3af7791986858793a",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:29:21.919Z",
-      "updated_at": "2026-11-28T13:29:30.561Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "mod-z8mska",
@@ -1083,10 +1109,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "35dbd62bb20ba5b40218ec9512891296065aacaf5f9a63eac82db3077f9ee9c3",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T13:27:47.692Z",
-      "updated_at": "2026-11-28T13:27:55.202Z"
+      "updated_at": "2026-11-29T11:47:22.661Z",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了"
     },
     {
       "id": "1-2-2-3-mod-ajbfdq",
