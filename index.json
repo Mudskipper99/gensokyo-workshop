@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T12:16:57.414Z",
+  "updated_at": "2026-11-29T12:18:00.517Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-lgqoha",
+      "title": "幻想魅力",
+      "version": "v1.1",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "幻想魅力_v1.1.pck",
+      "size": 7317,
+      "sha256": "d66dad61b9ecf01c8c136515efac11b66fc47ef6c6f32e4519b7c29ca260ff69",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-lgqoha-v1.1-t1n0i/mod-lgqoha.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-lgqoha-v1.1-t1n0i",
+      "release_tag": "mod-mod-lgqoha-v1.1-t1n0i",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "fantasy_charm.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T12:17:51.328Z",
+      "updated_at": "2026-11-29T12:17:58.062Z"
+    },
     {
       "id": "mod-ks21ea",
       "title": "外界",
