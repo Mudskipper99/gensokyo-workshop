@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T14:29:55.349Z",
+  "updated_at": "2026-11-29T14:39:07.254Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-khdujg",
+      "title": "悬浮修改器",
+      "version": "v1.0",
+      "author": "小特",
+      "category": "utility",
+      "description": "",
+      "changelog": "",
+      "filename": "东方沙盒_悬浮修改器MOD_v1.0.pck",
+      "size": 194972,
+      "sha256": "823d01c70b51d1c9806e5dd05a03d43657b81bc4611770f796b42e653ca4c010",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-khdujg-v1.0-y33ux/mod-khdujg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-khdujg-v1.0-y33ux",
+      "release_tag": "mod-mod-khdujg-v1.0-y33ux",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FantasyModifierUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 8 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "f66eefbbf34464b5838ad3186c74c6c7613e21a9fa5a670c849fb5f8a28d7f46",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T14:38:56.758Z",
+      "updated_at": "2026-11-29T14:39:04.567Z"
+    },
     {
       "id": "mod-pfryq",
       "title": "更合理的经验加成",
