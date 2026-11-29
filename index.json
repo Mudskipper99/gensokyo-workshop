@@ -1,41 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T12:21:06.211Z",
+  "updated_at": "2026-11-29T12:22:13.425Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "yuri-bc27hq",
       "title": "Yuri大无敌",
-      "version": "v1.0",
+      "version": "v1.2",
       "author": "yuri",
       "category": "gameplay",
       "description": "",
       "changelog": "",
-      "filename": "Yuri大无敌_v1.0.pck",
-      "size": 3312,
-      "sha256": "1090564e6dfd70508e2348f84691f6b6f65b34a4dd73498c4486c4917d7f52fa",
+      "filename": "Yuri前置_v1.2.pck",
+      "size": 833679,
+      "sha256": "f5a4c0d182d62d6d4d4f1e31f39d8bcc2fb0db4f0b12b157c80b598e3d71c973",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-bc27hq-v1.0-t5md3/yuri-bc27hq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-bc27hq-v1.0-t5md3",
-      "release_tag": "mod-yuri-bc27hq-v1.0-t5md3",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-bc27hq-v1.2-t7282/yuri-bc27hq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-bc27hq-v1.2-t7282",
+      "release_tag": "mod-yuri-bc27hq-v1.2-t7282",
       "godot_version": "4.7.2",
       "autoloads": [
-        "yuri_dawudi.gd"
+        "mod_api.gd"
       ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
       "capabilities": [
         "纯明文源码",
-        "零联网"
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
       ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "audit_summary": "检出 8 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
       "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
       "key_scheme": "author_v2",
       "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
+      "reviewer_note": "",
       "created_at": "2026-11-29T12:20:55.188Z",
-      "updated_at": "2026-11-29T12:21:03.832Z"
+      "updated_at": "2026-11-29T12:22:11.081Z"
     },
     {
       "id": "mod-n29hpq",
