@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T12:00:46.843Z",
+  "updated_at": "2026-11-29T12:16:57.414Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-ks21ea",
+      "title": "外界",
+      "version": "v1.22",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "04外界_v1.22.pck",
+      "size": 3881929,
+      "sha256": "3098e57b1c3dc2c3e7fd3ee1b5f1c7d7706b2a19fb7e8ae36b8d0a3a6b65bb21",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ks21ea-v1.22-t09xw/mod-ks21ea.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ks21ea-v1.22-t09xw",
+      "release_tag": "mod-mod-ks21ea-v1.22-t09xw",
+      "godot_version": "4.7.2",
+      "autoloads": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 54 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T12:16:32.186Z",
+      "updated_at": "2026-11-29T12:16:54.460Z"
+    },
     {
       "id": "mod-vvu92a",
       "title": "东方沙盒_游戏内存档编辑器",
