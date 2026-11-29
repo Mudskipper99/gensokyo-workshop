@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:44:54.587Z",
+  "updated_at": "2026-11-29T11:46:59.156Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -177,39 +177,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T06:53:20.439Z",
       "updated_at": "2026-11-29T06:53:32.381Z"
-    },
-    {
-      "id": "mod-ohqhgg",
-      "title": "不死轮回",
-      "version": "v1.7",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "【一句话】\n让设定里有复活/不死能力的角色死亡时不直接被押去四季映姬那里，而是进入由玩家亲笔决定结局的「死亡状态」：要么自己写活过来的过程，要么接受长眠。\n1. 对话框出现红字「永生不灭，轮回不止」，角色进入死亡状态。\n2. 状态还原到死前：回到死前地点，体力、同伴、状态全部还回来；时间不动、体力不扣。\n3. 右侧菜单顶部多一个「🕯️ 面对它」按钮，点它才放行原版三途河 → 是非曲直厅 → 结局。\n4. 不点的话，直接在输入框写怎么回来、为什么能回来、付出了什么代价；\n   AI 判断合理就复活（正文开头写【复活成功】），不合理就拒绝、继续留在死亡状态。\n5. 有复活/不死设定默认合理；没有设定也能临时获得/觉醒能力，但要给出合理来由。\n6. 想彻底结束这个角色，就点「面对它」走原版结局。\n- 人物设定：背景或种族里写了复活、重生、不死、不灭、永生、转生、轮回、蓬莱人、吸血鬼、亡灵、妖精等；\n- 剧情获得：游戏过程中通过对话/事件获得、学会、觉醒、喝下、被赐予、契约、血脉了这类能力，MOD 会扫描对话自动记录。\n- 关键词自动识别，很偏的写法可能认不出；可以在人物背景里补一句，或告诉我加词。\n- 「合理」由 AI 判断，偏松偏严都正常；觉得不对就找我要规则文本改。\n- 只接管「死亡之后」，不改战斗难度、伤害和死亡判定。",
-      "changelog": "",
-      "filename": "不死轮回_v1.7.pck",
-      "size": 18185,
-      "sha256": "f06ae260b44f83ab715c70091ff75e53c6165d7ebae64b1b849d7c82896c595c",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ohqhgg-v1.7-gmm67/mod-ohqhgg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ohqhgg-v1.7-gmm67",
-      "release_tag": "mod-mod-ohqhgg-v1.7-gmm67",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "undying_cycle.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "bc19ab354d904fe12577a9192f5f4f0de782180c21db0787174b0951dffe305a",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:24:23.004Z",
-      "updated_at": "2026-11-29T06:31:27.537Z"
     },
     {
       "id": "mod-b4kyq",
