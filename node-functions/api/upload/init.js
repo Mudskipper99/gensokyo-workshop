@@ -1,4 +1,5 @@
 import {
+  deriveAuthorKeyHash,
   getEnv,
   isWhitelistedKey,
   jsonResponse,
@@ -6,8 +7,11 @@ import {
   randomTokenStr,
   sha256Hex,
   signUploadToken,
+  validateAuthorCredentials,
+  verifyModCredential,
 } from "../../../_lib/auth.js";
 import { createDraftRelease, getIndexJson, uploadReleaseAsset } from "../../../_lib/github.js";
+import { publishSubmissionRelease } from "../../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
 const MAX_DIRECT_BYTES = 25 * 1024 * 1024;
@@ -53,7 +57,7 @@ export async function onRequestPost(context) {
   const author = String(body.author || "").trim() || "匿名作者";
   const categoryRaw = String(body.category || "gameplay").trim().toLowerCase();
   const category = VALID_CATEGORIES.has(categoryRaw) ? categoryRaw : "other";
-  let description = String(body.description || "").trim().slice(0, 600);
+  let description = String(body.description || "").trim().slice(0, 4000);
   const changelog = String(body.changelog || "").trim().slice(0, 600);
   const mode = String(body.mode || "direct").trim().toLowerCase() === "external" ? "external" : "direct";
   const filename = sanitizeFilename(body.filename || `${title}.pck`);
@@ -62,6 +66,8 @@ export async function onRequestPost(context) {
   const externalUrl = String(body.external_url || "").trim();
   const reqModId = String(body.mod_id || "").trim();
   const providedUpdateKey = String(body.update_key || "").trim();
+  const authorId = String(body.author_id || "").trim();
+  const masterKey = String(body.master_key || "").trim();
   const whitelistKey = String(body.whitelist_key || "").trim();
   const clientAudit = body.client_audit && typeof body.client_audit === "object" ? body.client_audit : null;
 
@@ -108,6 +114,8 @@ export async function onRequestPost(context) {
   let modId = reqModId;
   let updateKeyToReturn = "";
   let updateKeyHash = "";
+  let keyScheme = "legacy";
+  let boundAuthorId = "";
 
   if (modId) {
     const { index } = await getIndexJson(repo, token);
@@ -115,22 +123,92 @@ export async function onRequestPost(context) {
     if (!existing) {
       return jsonResponse({ ok: false, error: `未找到要更新的 MOD ID: ${modId}` }, 404);
     }
-    if (!existing.update_key_hash || sha256Hex(providedUpdateKey) !== existing.update_key_hash) {
-      return jsonResponse({ ok: false, error: "创作者更新码校验失败，无法覆盖更新他人 MOD" }, 403);
+    if (!verifyModCredential(existing, { updateKey: providedUpdateKey, authorId, masterKey })) {
+      return jsonResponse({ ok: false, error: "创作者更新码（或通用更新码）校验失败，无法覆盖更新他人 MOD" }, 403);
     }
     if (!description && existing.description) {
-      description = String(existing.description).trim().slice(0, 600);
+      description = String(existing.description).trim().slice(0, 4000);
     }
     updateKeyHash = existing.update_key_hash;
+    keyScheme = existing.key_scheme || "legacy";
+    boundAuthorId = existing.author_id || "";
   } else {
     modId = makeModSlug(title, filename);
-    updateKeyToReturn = randomTokenStr(18);
-    updateKeyHash = sha256Hex(updateKeyToReturn);
+    if (authorId || masterKey) {
+      const cred = validateAuthorCredentials(authorId, masterKey);
+      if (!cred.ok) {
+        return jsonResponse({ ok: false, error: cred.error }, 400);
+      }
+      updateKeyHash = deriveAuthorKeyHash(cred.authorId, cred.masterKey);
+      keyScheme = "author_v2";
+      boundAuthorId = cred.authorId;
+      updateKeyToReturn = "";
+    } else {
+      updateKeyToReturn = randomTokenStr(18);
+      updateKeyHash = sha256Hex(updateKeyToReturn);
+      keyScheme = "legacy";
+      boundAuthorId = "";
+    }
   }
 
   const whitelisted = isWhitelistedKey(context, whitelistKey);
+  if (whitelistKey && !whitelisted) {
+    return jsonResponse(
+      { ok: false, error: "白名单口令不正确，请核对后再试（或留空走普通审核通道）" },
+      403
+    );
+  }
   const subId = `sub_${Date.now().toString(36)}_${randomTokenStr(4).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6)}`;
   const createdAt = new Date().toISOString();
+
+  if (mode === "external" && whitelisted) {
+    const extSubmissionObj = {
+      submission_id: subId,
+      mod_id: modId,
+      is_update: Boolean(reqModId),
+      title,
+      version,
+      author,
+      category,
+      description,
+      changelog,
+      mode,
+      filename,
+      size,
+      sha256,
+      external_url: externalUrl,
+      total_parts: 0,
+      whitelisted: true,
+      update_key_hash: updateKeyHash,
+      key_scheme: keyScheme,
+      author_id: boundAuthorId,
+      client_audit: clientAudit,
+      server_audit: clientAudit || {
+        level: "warn",
+        badge: "🟡 外链包·白名单直通",
+        zero_network: false,
+        summary: "白名单直通外链投稿，已免审直接上架。",
+        findings: [],
+      },
+      status: "published",
+      created_at: createdAt,
+      release_id: 0,
+    };
+    const published = await publishSubmissionRelease(repo, token, null, extSubmissionObj, "whitelist-auto");
+    return jsonResponse({
+      ok: true,
+      completed: true,
+      mode: "external",
+      status: "published",
+      submission_id: subId,
+      mod_id: modId,
+      update_key: updateKeyToReturn,
+      key_scheme: keyScheme,
+      author_id: boundAuthorId,
+      published,
+      message: "白名单口令验证通过！外链 MOD 已免审直接上架幻想工坊！",
+    });
+  }
 
   const draftRelease = await createDraftRelease(repo, token, {
     tagName: `pending-${subId}`,
@@ -156,6 +234,8 @@ export async function onRequestPost(context) {
     total_parts: mode === "direct" ? totalParts : 0,
     whitelisted,
     update_key_hash: updateKeyHash,
+    key_scheme: keyScheme,
+    author_id: boundAuthorId,
     client_audit: clientAudit,
     server_audit:
       mode === "external"
@@ -190,7 +270,11 @@ export async function onRequestPost(context) {
       mod_id: modId,
       release_id: draftRelease.id,
       update_key: updateKeyToReturn,
-      message: "外链投稿已提交待审队列，请妥善保管您的创作者更新码！",
+      key_scheme: keyScheme,
+      author_id: boundAuthorId,
+      message: updateKeyToReturn
+        ? "外链投稿已提交待审队列，请妥善保管您的创作者更新码！"
+        : "外链投稿已提交待审队列，已绑定您的作者通用更新码！",
     });
   }
 
@@ -215,5 +299,7 @@ export async function onRequestPost(context) {
     total_parts: totalParts,
     chunk_bytes: CHUNK_BYTES,
     update_key: updateKeyToReturn,
+    key_scheme: keyScheme,
+    author_id: boundAuthorId,
   });
 }

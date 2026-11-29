@@ -84,9 +84,11 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     if (!downloadUrl.startsWith("https://")) {
       throw new Error("外链投稿下载地址必须为 https://");
     }
-    await deleteRelease(repo, token, release.id);
-    if (release.tag_name) {
-      await deleteGitTag(repo, token, release.tag_name).catch(() => {});
+    if (release && release.id) {
+      await deleteRelease(repo, token, release.id);
+      if (release.tag_name) {
+        await deleteGitTag(repo, token, release.tag_name).catch(() => {});
+      }
     }
   } else {
     const assets = Array.isArray(release.assets) ? release.assets : [];
@@ -150,6 +152,8 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     capabilities: Array.isArray(audit.capabilities) ? audit.capabilities : [],
     audit_summary: audit.summary || "",
     update_key_hash: submissionObj.update_key_hash || "",
+    key_scheme: submissionObj.key_scheme || "legacy",
+    author_id: submissionObj.author_id || "",
     reviewer_note: reviewerNote || "",
     created_at: submissionObj.created_at || nowIso,
     updated_at: nowIso,
@@ -167,8 +171,14 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
         if (!newEntry.update_key_hash && old.update_key_hash) {
           newEntry.update_key_hash = old.update_key_hash;
         }
+        if ((!submissionObj.key_scheme || submissionObj.key_scheme === "legacy") && old.key_scheme) {
+          newEntry.key_scheme = old.key_scheme;
+        }
+        if (!newEntry.author_id && old.author_id) {
+          newEntry.author_id = old.author_id;
+        }
         if (!newEntry.description && old.description) {
-          newEntry.description = String(old.description).trim().slice(0, 600);
+          newEntry.description = String(old.description).trim().slice(0, 4000);
         }
         list.splice(existingIdx, 1);
       }

@@ -32,6 +32,66 @@ export function sha256Hex(input) {
   return hash.digest("hex").toLowerCase();
 }
 
+export const MAX_DESC_LEN = 4000;
+
+export const WEAK_MASTER_KEYS = new Set([
+  "12345678",
+  "123456789",
+  "1234567890",
+  "88888888",
+  "00000000",
+  "password",
+  "qwertyui",
+  "abcdefgh",
+  "touhou123",
+]);
+
+export function normalizeAuthorId(raw) {
+  return String(raw || "").trim();
+}
+
+export function validateAuthorCredentials(authorId, masterKey) {
+  const aid = normalizeAuthorId(authorId);
+  if (aid.length < 2 || aid.length > 32) {
+    return { ok: false, error: "作者代号长度需在 2~32 字之间" };
+  }
+  if (/[\x00-\x1f:]/.test(aid)) {
+    return { ok: false, error: "作者代号不能包含冒号(:)或控制字符" };
+  }
+  const mk = String(masterKey || "").trim();
+  if (mk.length < 8 || mk.length > 64) {
+    return { ok: false, error: "通用更新码长度需在 8~64 位之间" };
+  }
+  if (WEAK_MASTER_KEYS.has(mk.toLowerCase()) || /^(.)\1+$/.test(mk)) {
+    return { ok: false, error: "通用更新码过于简单，请设置更安全的组合（至少 8 位且非纯重复/连续弱口令）" };
+  }
+  return { ok: true, authorId: aid, masterKey: mk };
+}
+
+export function deriveAuthorKeyHash(authorId, masterKey) {
+  const aid = normalizeAuthorId(authorId).toLowerCase();
+  const mk = String(masterKey || "").trim();
+  if (!aid || !mk) return "";
+  return sha256Hex(`gsk_author_v2:${aid}:${mk}`);
+}
+
+export function verifyModCredential(existingMod, { updateKey = "", authorId = "", masterKey = "" } = {}) {
+  if (!existingMod || !existingMod.update_key_hash) return false;
+  const legacy = String(updateKey || "").trim();
+  if (legacy && timingSafeEqualStr(sha256Hex(legacy), existingMod.update_key_hash)) {
+    return true;
+  }
+  const aid = normalizeAuthorId(authorId);
+  const mk = String(masterKey || "").trim();
+  if (aid && mk) {
+    const h = deriveAuthorKeyHash(aid, mk);
+    if (h && timingSafeEqualStr(h, existingMod.update_key_hash)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function randomTokenStr(bytesLen = 18) {
   return crypto.randomBytes(bytesLen).toString("base64url");
 }
@@ -99,12 +159,17 @@ export function isWhitelistedKey(context, key) {
 
 export function shouldAutoApprove(context, auditLevel, whitelisted = false) {
   const lvl = String(auditLevel || "").toLowerCase();
-  // 含违禁文件(blocked)或高危窃密风险(danger)永远禁止免审，必须人工复核
-  if (lvl === "blocked" || lvl === "danger") {
+  // 含违禁二进制/加密包(blocked)永远禁止接收
+  if (lvl === "blocked") {
     return false;
   }
-  if (whitelisted && lvl === "safe") {
+  // 白名单口令校验通过：熟人信任通道，safe / warn / danger 全部免审直接上架
+  if (whitelisted) {
     return true;
+  }
+  // 非白名单通道：高危风险(danger)一律进人工复核
+  if (lvl === "danger") {
+    return false;
   }
   const policy = getEnv(context, "AUTO_APPROVE_LEVEL", "none").toLowerCase();
   if (policy === "warn") {

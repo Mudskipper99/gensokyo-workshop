@@ -2,8 +2,7 @@ import {
   getEnv,
   jsonResponse,
   optionsResponse,
-  sha256Hex,
-  timingSafeEqualStr,
+  verifyModCredential,
 } from "../../_lib/auth.js";
 import { getIndexJson, putIndexJson } from "../../_lib/github.js";
 
@@ -30,11 +29,13 @@ export async function onRequestPost(context) {
 
     const modId = String(body.mod_id || "").trim();
     const updateKey = String(body.update_key || "").trim();
+    const authorId = String(body.author_id || "").trim();
+    const masterKey = String(body.master_key || "").trim();
     if (!modId) {
       return jsonResponse({ ok: false, error: "缺少目标 MOD ID" }, 400);
     }
-    if (!updateKey) {
-      return jsonResponse({ ok: false, error: "缺少创作者更新码" }, 400);
+    if (!updateKey && !(authorId && masterKey)) {
+      return jsonResponse({ ok: false, error: "请提供创作者更新码，或作者代号 + 通用更新码" }, 400);
     }
 
     const hasTitle = Object.prototype.hasOwnProperty.call(body, "title");
@@ -72,7 +73,7 @@ export async function onRequestPost(context) {
 
     let nextDesc;
     if (hasDesc && typeof body.description === "string") {
-      nextDesc = body.description.trim().slice(0, 600);
+      nextDesc = body.description.trim().slice(0, 4000);
     }
 
     const { index } = await getIndexJson(repo, token);
@@ -81,9 +82,8 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: `未找到已上架的 MOD ID: ${modId}` }, 404);
     }
 
-    const providedHash = sha256Hex(updateKey);
-    if (!existing.update_key_hash || !timingSafeEqualStr(providedHash, existing.update_key_hash)) {
-      return jsonResponse({ ok: false, error: "创作者更新码校验失败，无权编辑他人 MOD" }, 403);
+    if (!verifyModCredential(existing, { updateKey, authorId, masterKey })) {
+      return jsonResponse({ ok: false, error: "创作者更新码（或通用更新码）校验失败，无权编辑他人 MOD" }, 403);
     }
 
     let updatedEntry = null;

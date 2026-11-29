@@ -128,7 +128,9 @@ export async function onRequestPost(context) {
         mod_id: tok.mod_id,
         server_audit: serverAudit,
         published,
-        message: "已通过云端防偷 API Key 安检闸机并自动上架幻想工坊！",
+        message: tok.whitelisted
+          ? "白名单口令验证通过！已免审直接上架幻想工坊！"
+          : "已通过云端防偷 API Key 安检闸机并自动上架幻想工坊！",
       });
     }
 
