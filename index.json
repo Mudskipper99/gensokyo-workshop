@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:20:09.473Z",
+  "updated_at": "2026-11-29T11:29:08.926Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-vvu92a",
+      "title": "东方沙盒_游戏内存档编辑器",
+      "version": "v1.0",
+      "author": "freezefrog",
+      "category": "utility",
+      "description": "修改器",
+      "changelog": "",
+      "filename": "东方沙盒_游戏内存档编辑器_纯净版.pck",
+      "size": 76465,
+      "sha256": "6b13f0dbcff1022229a2d81cf18eaedc942e4adef6fe1382070778ddbdd75de8",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-vvu92a-v1.0-rassh/mod-vvu92a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-vvu92a-v1.0-rassh",
+      "release_tag": "mod-mod-vvu92a-v1.0-rassh",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "SaveEditorMod.gd"
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 6 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "a86264a04eeb99a3ea99c0cac901ae228cf8d4927001f57893238d4438404cf2",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T11:28:50.587Z",
+      "updated_at": "2026-11-29T11:29:06.214Z"
+    },
     {
       "id": "mod-vymxmw",
       "title": "东方沙盒_幻想乡随机安科与好感骰MOD",
