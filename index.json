@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T07:09:15.397Z",
+  "updated_at": "2026-11-29T07:09:46.842Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -498,10 +498,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "检出 3 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "965b2320355b7c1e8e4fa06a9db1d7ef180c891ad94cc7a344c8ae6d9332a16f",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
       "reviewer_note": "",
       "created_at": "2026-11-28T17:00:03.261Z",
-      "updated_at": "2026-11-28T17:00:54.217Z"
+      "updated_at": "2026-11-29T07:09:45.986Z",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂"
     },
     {
       "id": "mod-8hw99w",
@@ -597,10 +599,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "检出 8 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "69f455241879039ae678ba88a221007e07404688e03e0812bc449b02b088cfb3",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T03:34:15.366Z",
-      "updated_at": "2026-11-28T15:15:44.191Z"
+      "updated_at": "2026-11-29T07:09:45.986Z",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂"
     },
     {
       "id": "mod-og3a",
@@ -1310,10 +1314,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 6 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "9193d32c97957c85acd7931b091313e2778bf3f69a19cf57f262ce942b97027d",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T03:41:03.257Z",
-      "updated_at": "2026-11-28T03:41:14.906Z"
+      "updated_at": "2026-11-29T07:09:45.986Z",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂"
     },
     {
       "id": "v0-2-qe24za",
