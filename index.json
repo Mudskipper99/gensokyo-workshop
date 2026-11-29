@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T23:04:39.206Z",
+  "updated_at": "2026-11-29T23:04:56.281Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-kvwetq",
-      "title": "人物关系调整",
+      "title": "人物关系管理",
       "version": "v1.0",
       "author": "阿科:33",
-      "category": "gameplay",
+      "category": "utility",
       "description": "及时修改好感度并调整关系，追加专属称谓\n如果安装了yuri前置并启用的话，为了正常运行请下载主界面兼容補丁\n可与多数mod共存，如果无法的话请在QQ联系我",
       "changelog": "",
       "filename": "人物关系管理MOD_v1.0.pck",
@@ -36,7 +36,7 @@
       "author_id": "阿科",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T23:04:29.036Z",
-      "updated_at": "2026-11-29T23:04:36.874Z"
+      "updated_at": "2026-11-29T23:04:56.281Z"
     },
     {
       "id": "mod-jsjq2q",
