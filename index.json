@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:58:45.480Z",
+  "updated_at": "2026-11-29T11:58:52.876Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -177,39 +177,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T06:53:20.439Z",
       "updated_at": "2026-11-29T06:53:32.381Z"
-    },
-    {
-      "id": "mod-b4kyq",
-      "title": "大地图移动",
-      "version": "v2.0",
-      "author": "yuri",
-      "category": "utility",
-      "description": "独立 MOD，不覆盖原版脚本。\n\n- 自己带一个「🗺️ 大地图移动」按钮和地图窗口\n- 普通模式：只能走相邻地点\n- 「⚡ 直接前往」开启后：全图任意地点直接飞，不用解锁、不用相邻\n- 耗时按地图距离估算",
-      "changelog": "",
-      "filename": "大地图移动_v2.0.pck",
-      "size": 6823,
-      "sha256": "43f6c0665e48aa6c42b37878a02583615f57461f1a2718fab8e63a1436ee7c32",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b4kyq-v2.0-glyze/mod-b4kyq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b4kyq-v2.0-glyze",
-      "release_tag": "mod-mod-b4kyq-v2.0-glyze",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "map_move_mod.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "d4ee3e4c593cdfeb26f04d7401015b3113d6381b945226bce80ddc1355817ed4",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T12:04:11.648Z",
-      "updated_at": "2026-11-29T06:29:51.696Z"
     },
     {
       "id": "token-mod-psqgow",
