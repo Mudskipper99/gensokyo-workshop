@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T06:31:27.537Z",
+  "updated_at": "2026-11-29T06:53:34.808Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-spsyrw",
+      "title": "东方沙盒_背包物品介绍",
+      "version": "v1.00",
+      "author": "盈盈星尘",
+      "category": "gameplay",
+      "description": "为《东方幻想沙盒》的背包加装「物品图鉴」：行囊里每获得一件新物品，点开就能看到它的简单介绍。",
+      "changelog": "",
+      "filename": "东方沙盒_背包物品介绍_v1.00.pck",
+      "size": 35094,
+      "sha256": "ba09d6ef7032b52cfa5625d28d92afbc05dcd9808bf14918f538495844b824af",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-spsyrw-v1.00-hgf95/mod-spsyrw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-spsyrw-v1.00-hgf95",
+      "release_tag": "mod-mod-spsyrw-v1.00-hgf95",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ItemIntroModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "370ddf7245259be068ae9a0619112def128b54d2a9bb7e65434b7c8184fdfb91",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T06:53:20.439Z",
+      "updated_at": "2026-11-29T06:53:32.381Z"
+    },
     {
       "id": "mod-ohqhgg",
       "title": "不死轮回",
