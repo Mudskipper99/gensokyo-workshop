@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T03:37:26.327Z",
+  "updated_at": "2026-11-29T04:16:16.872Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-tvkl5w",
-      "title": "弹幕残留修复",
+      "title": "角色跟随bug修复",
       "version": "v1.1.0",
       "author": "Chen_yi",
       "category": "other",
@@ -33,7 +33,7 @@
       "update_key_hash": "7a1377a21a93500ef4eb8066e4791f6542bee3db8f41e37b6a25f54d8d46091f",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T03:37:16.418Z",
-      "updated_at": "2026-11-29T03:37:23.675Z"
+      "updated_at": "2026-11-29T04:16:16.872Z"
     },
     {
       "id": "mod-pcjxjg",
