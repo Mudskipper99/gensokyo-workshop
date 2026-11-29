@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T06:53:34.808Z",
+  "updated_at": "2026-11-29T06:56:00.399Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-4lkqya",
+      "title": "东方沙盒_祸灵梦MOD",
+      "version": "v1.2",
+      "author": "灵梦",
+      "category": "gameplay",
+      "description": "与符卡战，异变mod进行联动，有一个小彩蛋结局和一个战败结局，以及战胜后会获得一个妙妙道具",
+      "changelog": "",
+      "filename": "东方沙盒_祸灵梦MOD_v1.2.pck",
+      "size": 1162464,
+      "sha256": "6042b0875afebd1f5eeda6fa9c0c23430c610b06b9c0731bccb05870fac8517f",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-4lkqya-v1.2-hjjlq/mod-4lkqya.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-4lkqya-v1.2-hjjlq",
+      "release_tag": "mod-mod-4lkqya-v1.2-hjjlq",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "KahureimuGate.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "f0ca94e07cce90a088f5108be6c857b199149576b2db6c60b353d1c30ea9016e",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T06:55:48.680Z",
+      "updated_at": "2026-11-29T06:55:58.047Z"
+    },
     {
       "id": "mod-spsyrw",
       "title": "东方沙盒_背包物品介绍",
