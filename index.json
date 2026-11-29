@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T04:16:16.872Z",
+  "updated_at": "2026-11-29T05:14:22.999Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-tycsg",
+      "title": "创作接口更新_烈幻入符卡对决MOD_测试版",
+      "version": "v0.3",
+      "author": "A",
+      "category": "utility",
+      "description": "非口胡流的战斗爱好者强推。\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。详细介绍在QQ群压缩文件或游戏内的机制指南页。",
+      "changelog": "",
+      "filename": "创作接口更新_烈幻入符卡对决MOD_v0.3测试版.pck",
+      "size": 459358,
+      "sha256": "1b11461656cea943f1e786fb30689f1eb7930d38d8dbf27f5cc89ad9143a2475",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.3-dwukq/1-2-2-3-mod-tycsg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.3-dwukq",
+      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.3-dwukq",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TacticalSpellModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:29:50.701Z",
+      "updated_at": "2026-11-29T05:14:20.312Z"
+    },
     {
       "id": "mod-tvkl5w",
       "title": "角色跟随bug修复",
@@ -907,40 +941,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T10:14:54.247Z",
       "updated_at": "2026-11-28T10:15:01.385Z"
-    },
-    {
-      "id": "1-2-2-3-mod-tycsg",
-      "title": "适配1.2.2.3_烈幻入符卡对决MOD_测试版",
-      "version": "v0.2",
-      "author": "A",
-      "category": "utility",
-      "description": "非口胡流的战斗爱好者强推。\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。详细介绍在QQ群压缩文件或游戏内的机制指南页。",
-      "changelog": "",
-      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.2测试版.pck",
-      "size": 422902,
-      "sha256": "6d42e254a85f00faaf234938de9fc6d74cfe84665937e231dcaaaec665db9112",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.2-7m64w/1-2-2-3-mod-tycsg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.2-7m64w",
-      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.2-7m64w",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "TacticalSpellModUI.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:29:50.701Z",
-      "updated_at": "2026-11-28T09:30:18.232Z"
     },
     {
       "id": "mod-ohqhgg",
