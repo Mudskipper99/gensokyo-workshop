@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T01:34:38.986Z",
+  "updated_at": "2026-11-29T02:12:26.903Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-nzrmnw",
+      "title": "东方沙盒_病娇拘禁MOD_测试版",
+      "version": "v0.22",
+      "author": "A",
+      "category": "gameplay",
+      "description": "不可说……\n你能想象到的一切颠婆的恶毒行径……已于至亲羁绊联动，二者同装可保命",
+      "changelog": "",
+      "filename": "东方沙盒_病娇拘禁MOD_v0.2测试版.pck",
+      "size": 164773,
+      "sha256": "c12148147210ddfd0ff96857756221af293aa5efbf1d584d5284995d12134246",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.22-7evlm/mod-nzrmnw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-nzrmnw-v0.22-7evlm",
+      "release_tag": "mod-mod-nzrmnw-v0.22-7evlm",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "YandereModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "5ddb26b655aac20917494de7000d27664965a40fd06ed7c89dbbae0a3018cb3e",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:19:47.231Z",
+      "updated_at": "2026-11-29T02:12:24.101Z"
+    },
     {
       "id": "mod-pcjxjg",
       "title": "多用途车万小帮手",
@@ -1010,40 +1044,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:21:51.207Z",
       "updated_at": "2026-11-28T09:22:05.191Z"
-    },
-    {
-      "id": "mod-nzrmnw",
-      "title": "东方沙盒_病娇拘禁MOD_测试版",
-      "version": "v0.2",
-      "author": "A",
-      "category": "gameplay",
-      "description": "不可说……\n你能想象到的一切颠婆的恶毒行径……已于至亲羁绊联动，二者同装可保命",
-      "changelog": "",
-      "filename": "东方沙盒_病娇拘禁MOD_v0.2测试版.pck",
-      "size": 140136,
-      "sha256": "f6665904dab3713bbdf5957b7f80dfe0e6035de873e88dd4f53dcb31e4a38381",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.2-792fb/mod-nzrmnw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-nzrmnw-v0.2-792fb",
-      "release_tag": "mod-mod-nzrmnw-v0.2-792fb",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "YandereModUI.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "5ddb26b655aac20917494de7000d27664965a40fd06ed7c89dbbae0a3018cb3e",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:19:47.231Z",
-      "updated_at": "2026-11-28T09:20:06.655Z"
     },
     {
       "id": "1-2-2-3-mod-neebzq",
