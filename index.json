@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T05:14:22.999Z",
+  "updated_at": "2026-11-29T05:15:03.019Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-m53a",
+      "title": "创作接口更新_幻想乡动态异变录MOD_测试版",
+      "version": "v0.4",
+      "author": "A",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "创作接口更新_幻想乡动态异变录MOD_v0.4测试版.pck",
+      "size": 178147,
+      "sha256": "8ba0638a633672d074b1bf557e579f1d4542522b5dac8180a90d7eb2beec36c3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-m53a-v0.4-dxpko/mod-m53a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-m53a-v0.4-dxpko",
+      "release_tag": "mod-mod-m53a-v0.4-dxpko",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "IncidentModUI.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "e52b57d52b10e3f9703434adc1024886a64a7248e6b6ca58ee3cb34649c02a94",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T05:14:46.739Z",
+      "updated_at": "2026-11-29T05:15:00.475Z"
+    },
     {
       "id": "1-2-2-3-mod-tycsg",
       "title": "创作接口更新_烈幻入符卡对决MOD_测试版",
