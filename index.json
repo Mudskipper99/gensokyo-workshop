@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:29:08.926Z",
+  "updated_at": "2026-11-29T11:44:54.587Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -514,7 +514,7 @@
     },
     {
       "id": "04-o7i7q",
-      "title": "04外界",
+      "title": "外界",
       "version": "v1.19",
       "author": "yuri",
       "category": "gameplay",
@@ -543,7 +543,7 @@
       "update_key_hash": "ae27a94c866da214414d6218f820b7bc5933d6b9fb5c5342f8187d20d579a1b0",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T12:03:07.343Z",
-      "updated_at": "2026-11-28T18:02:12.970Z"
+      "updated_at": "2026-11-29T11:44:54.587Z"
     },
     {
       "id": "ai-hiffiq",
