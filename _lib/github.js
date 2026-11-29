@@ -13,11 +13,23 @@ function ghHeaders(token, extra = {}) {
   return h;
 }
 
-async function ghJson(url, token, options = {}) {
-  const resp = await fetch(url, {
+function _buildTimeoutSignal(timeoutMs, existingSignal) {
+  if (existingSignal) return existingSignal;
+  const ms = Number(timeoutMs || 0);
+  if (ms > 0 && typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    return AbortSignal.timeout(ms);
+  }
+  return undefined;
+}
+
+async function ghJson(url, token, options = {}, timeoutMs = 10000) {
+  const signal = _buildTimeoutSignal(timeoutMs, options.signal);
+  const fetchOpts = {
     ...options,
     headers: ghHeaders(token, options.headers || {}),
-  });
+  };
+  if (signal) fetchOpts.signal = signal;
+  const resp = await fetch(url, fetchOpts);
   const text = await resp.text();
   let data = null;
   try {
@@ -92,8 +104,8 @@ export async function putIndexJson(repo, token, mutateFn, commitMessage = "Updat
   throw new Error("更新 index.json 时发生并发冲突");
 }
 
-export async function listReleases(repo, token, perPage = 60) {
-  return await ghJson(`${API_BASE}/repos/${repo}/releases?per_page=${perPage}&_t=${Date.now()}`, token);
+export async function listReleases(repo, token, perPage = 30, timeoutMs = 8000) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases?per_page=${perPage}&_t=${Date.now()}`, token, {}, timeoutMs);
 }
 
 export async function getReleaseById(repo, token, releaseId) {
@@ -179,12 +191,14 @@ export async function deleteReleaseAsset(repo, token, assetId) {
   return resp.ok || resp.status === 404;
 }
 
-export async function downloadReleaseAsset(repo, token, assetId) {
+export async function downloadReleaseAsset(repo, token, assetId, timeoutMs = 8000) {
   const apiUrl = `${API_BASE}/repos/${repo}/releases/assets/${assetId}`;
+  const sig1 = _buildTimeoutSignal(timeoutMs);
   const resp = await fetch(apiUrl, {
     method: "GET",
     headers: ghHeaders(token, { Accept: "application/octet-stream" }),
     redirect: "manual",
+    ...(sig1 ? { signal: sig1 } : {}),
   });
   if ([301, 302, 303, 307, 308].includes(resp.status)) {
     const location = resp.headers.get("location");
@@ -192,7 +206,11 @@ export async function downloadReleaseAsset(repo, token, assetId) {
       throw new Error(`GitHub 资产重定向缺少 Location (${assetId})`);
     }
     // 跳转到 AWS S3 签名链接时绝不能携带 Authorization 头，否则 S3 会返回 400
-    const s3Resp = await fetch(location, { method: "GET" });
+    const sig2 = _buildTimeoutSignal(timeoutMs);
+    const s3Resp = await fetch(location, {
+      method: "GET",
+      ...(sig2 ? { signal: sig2 } : {}),
+    });
     if (!s3Resp.ok) {
       throw new Error(`拉取资产内容失败: HTTP ${s3Resp.status}`);
     }

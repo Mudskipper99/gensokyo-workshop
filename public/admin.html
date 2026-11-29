@@ -266,11 +266,15 @@
       if (!val) return toast("请输入 ADMIN_SECRET");
       adminSecret = val;
       try {
-        await loadDashboard();
+        await apiAdmin("/api/admin/pending?light=1");
         sessionStorage.setItem("gsk_admin_secret", adminSecret);
         document.getElementById("loginPanel").classList.add("hidden");
         document.getElementById("adminApp").classList.remove("hidden");
         document.getElementById("btnLogout").classList.remove("hidden");
+        toast("✅ 口令验证通过！正在异步加载工坊队列...");
+        loadDashboard().catch((err) => {
+          toast("⚠️ 队列加载偏慢：" + ((err && err.message) || err));
+        });
       } catch (e) {
         adminSecret = "";
         sessionStorage.removeItem("gsk_admin_secret");
@@ -376,6 +380,9 @@
       document.getElementById("publishedCount").textContent = publishedList.length;
       renderPending();
       renderPublished();
+      if (data.pending_warning || data.published_warning) {
+        toast("⚠️ " + (data.pending_warning || data.published_warning));
+      }
     }
 
     function renderDepsChips(deps) {
