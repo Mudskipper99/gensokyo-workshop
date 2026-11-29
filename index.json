@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T17:38:31.679Z",
+  "updated_at": "2026-11-29T17:42:48.119Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 8291701,
       "sha256": "d74edc778eabadfd3aaa402ea6ae6db564b47437e63d239c761378a7ffaee252",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jsjq2q-v1.2-4htrl/mod-jsjq2q.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jsjq2q-v1.2-4htrl",
-      "release_tag": "mod-mod-jsjq2q-v1.2-4htrl",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jsjq2q-v1.2-4nbwi/mod-jsjq2q.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jsjq2q-v1.2-4nbwi",
+      "release_tag": "mod-mod-jsjq2q-v1.2-4nbwi",
       "godot_version": "4.7.2",
       "autoloads": [
         "PorchRoomModUI.gd"
@@ -37,7 +37,7 @@
       "author_id": "志喜屋梦子",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T17:38:09.935Z",
-      "updated_at": "2026-11-29T17:38:28.932Z"
+      "updated_at": "2026-11-29T17:42:45.858Z"
     },
     {
       "id": "mod-pcjxjg",
