@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T01:31:22.203Z",
+  "updated_at": "2026-11-29T01:32:45.840Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1119,7 +1119,7 @@
       "version": "v1.0",
       "author": "咸鱼王",
       "category": "gameplay",
-      "description": "可勾选数个此刻不在场的角色，之后每回合，正文末尾会附带一小段「与此同时，她在别处做什么」。",
+      "description": "⚠️⚠️⚠️此mod不再维护，后续更新只会在车万小帮手上进行⚠️⚠️⚠️\n可勾选数个此刻不在场的角色，之后每回合，正文末尾会附带一小段「与此同时，她在别处做什么」。",
       "changelog": "",
       "filename": "多角色窥视mod_v1.0.pck",
       "size": 48244,
@@ -1145,7 +1145,7 @@
       "update_key_hash": "ec1e3b1ab8097bc7696817343ae29e869b42ccb21d9a0beb3632ee7e5d1c9140",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T04:38:26.149Z",
-      "updated_at": "2026-11-28T04:38:42.129Z"
+      "updated_at": "2026-11-29T01:32:45.840Z"
     },
     {
       "id": "mod-16xdga",
