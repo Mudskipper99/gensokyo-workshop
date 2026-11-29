@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T11:58:59.332Z",
+  "updated_at": "2026-11-29T11:59:19.205Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "04-wrdd4q",
+      "title": "04外界",
+      "version": "v1.19",
+      "author": "吓哭了",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "04外界_v1.19.pck",
+      "size": 3886901,
+      "sha256": "d037e81047e5dc37fff53cf59798cb1b336aec2ad069ba86f70e47fd796a8cd8",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-04-wrdd4q-v1.19-sdlrs/04-wrdd4q.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-04-wrdd4q-v1.19-sdlrs",
+      "release_tag": "mod-04-wrdd4q-v1.19-sdlrs",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "mod_api.gd"
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 55 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "4fb9c53379d441f35d34542cdffcf3737f36359af419662b79b857ad379719ca",
+      "key_scheme": "author_v2",
+      "author_id": "吓哭了",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T11:58:44.995Z",
+      "updated_at": "2026-11-29T11:59:16.752Z"
+    },
     {
       "id": "mod-vvu92a",
       "title": "东方沙盒_游戏内存档编辑器",
