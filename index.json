@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T06:30:24.427Z",
+  "updated_at": "2026-11-29T06:31:27.537Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-ohqhgg",
-      "title": "大地图移动",
+      "title": "不死轮回",
       "version": "v1.7",
       "author": "yuri",
       "category": "gameplay",
@@ -34,7 +34,7 @@
       "update_key_hash": "bc19ab354d904fe12577a9192f5f4f0de782180c21db0787174b0951dffe305a",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:24:23.004Z",
-      "updated_at": "2026-11-29T06:30:21.765Z"
+      "updated_at": "2026-11-29T06:31:27.537Z"
     },
     {
       "id": "mod-b4kyq",
