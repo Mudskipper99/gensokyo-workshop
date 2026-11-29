@@ -10,6 +10,7 @@ import {
 import { extractScriptFromPck } from "../../../_lib/pck_audit.js";
 import {
   findPckAsset,
+  normalizeDependencies,
   publishSubmissionRelease,
   readSubmissionFromRelease,
 } from "../../../_lib/workshop_ops.js";
@@ -121,8 +122,12 @@ export async function onRequestPost(context) {
       const hasAuthor = Object.prototype.hasOwnProperty.call(body, "author");
       const hasCategory = Object.prototype.hasOwnProperty.call(body, "category");
       const hasDesc = Object.prototype.hasOwnProperty.call(body, "description");
-      if (!hasTitle && !hasAuthor && !hasCategory && !hasDesc) {
+      const hasDeps = Object.prototype.hasOwnProperty.call(body, "dependencies");
+      if (!hasTitle && !hasAuthor && !hasCategory && !hasDesc && !hasDeps) {
         return jsonResponse({ ok: false, error: "缺少需要修改的字段" }, 400);
+      }
+      if (hasDeps && !Array.isArray(body.dependencies)) {
+        return jsonResponse({ ok: false, error: "dependencies 必须为数组" }, 400);
       }
 
       let nextTitle;
@@ -149,7 +154,7 @@ export async function onRequestPost(context) {
       }
       let nextDesc;
       if (hasDesc && typeof body.description === "string") {
-        nextDesc = body.description.trim().slice(0, 600);
+        nextDesc = body.description.trim().slice(0, 4000);
       }
 
       let updated = null;
@@ -164,6 +169,7 @@ export async function onRequestPost(context) {
           if (nextAuthor !== undefined) target.author = nextAuthor;
           if (nextCategory !== undefined) target.category = nextCategory;
           if (nextDesc !== undefined) target.description = nextDesc;
+          if (hasDeps) target.dependencies = normalizeDependencies(body.dependencies, list, modId);
           target.updated_at = new Date().toISOString();
           updated = { ...target };
           return idx;

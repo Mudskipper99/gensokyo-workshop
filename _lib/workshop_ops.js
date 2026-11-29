@@ -15,6 +15,82 @@ function sanitizeTagPart(str) {
     .slice(0, 32) || "v1";
 }
 
+export function normalizeDependencies(rawList, indexMods = [], selfModId = "") {
+  if (!Array.isArray(rawList)) return [];
+  const modsById = new Map();
+  if (Array.isArray(indexMods)) {
+    for (const m of indexMods) {
+      if (m && m.id) modsById.set(String(m.id).trim(), m);
+    }
+  }
+  const cleanSelf = String(selfModId || "").trim();
+  const out = [];
+  const wsSeen = new Map();
+  const extSeen = new Map();
+
+  for (const item of rawList) {
+    if (!item || typeof item !== "object") continue;
+    const rawModId = String(item.mod_id || "").trim();
+    const isExternal = Boolean(item.external) || !rawModId;
+    const required = item.required === undefined ? true : Boolean(item.required);
+    const note = String(item.note || "").trim().slice(0, 120);
+    const rawAutoloads = Array.isArray(item.autoloads)
+      ? item.autoloads.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 8)
+      : [];
+
+    if (!isExternal) {
+      if (cleanSelf && rawModId === cleanSelf) continue;
+      const matched = modsById.get(rawModId);
+      const title = String((matched && matched.title) || item.title || "").trim().slice(0, 60);
+      if (title.length < 1) continue;
+      const autoloads = (matched && Array.isArray(matched.autoloads) && matched.autoloads.length)
+        ? matched.autoloads.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 8)
+        : rawAutoloads;
+      if (wsSeen.has(rawModId)) {
+        const prev = wsSeen.get(rawModId);
+        prev.required = Boolean(prev.required || required);
+        if (!prev.autoloads.length && autoloads.length) prev.autoloads = autoloads;
+        if (!prev.note && note) prev.note = note;
+        continue;
+      }
+      if (out.length >= 20) break;
+      const obj = {
+        mod_id: rawModId,
+        title,
+        autoloads,
+        required,
+        external: false,
+        note,
+      };
+      wsSeen.set(rawModId, obj);
+      out.push(obj);
+    } else {
+      const title = String(item.title || "").trim().slice(0, 60);
+      if (title.length < 2) continue;
+      const key = title.toLowerCase();
+      if (extSeen.has(key)) {
+        const prev = extSeen.get(key);
+        prev.required = Boolean(prev.required || required);
+        if (!prev.autoloads.length && rawAutoloads.length) prev.autoloads = rawAutoloads;
+        if (!prev.note && note) prev.note = note;
+        continue;
+      }
+      if (out.length >= 20) break;
+      const obj = {
+        mod_id: "",
+        title,
+        autoloads: rawAutoloads,
+        required,
+        external: true,
+        note,
+      };
+      extSeen.set(key, obj);
+      out.push(obj);
+    }
+  }
+  return out;
+}
+
 export async function readSubmissionFromRelease(repo, token, release) {
   const assets = Array.isArray(release.assets) ? release.assets : [];
   const subAsset = assets.find((a) => a.name === "submission.json");
@@ -104,16 +180,25 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     );
     const shortTs = Date.now().toString(36).slice(-5);
     releaseTag = `mod-${sanitizeTagPart(modId)}-${sanitizeTagPart(submissionObj.version)}-${shortTs}`;
+    const previewDeps = normalizeDependencies(submissionObj.dependencies, [], modId);
+    const depsLine = previewDeps.length
+      ? `- 前置依赖：${previewDeps
+          .map((d) => `${d.title}[${d.required ? "必需" : "联动"}${d.external ? "/外部" : ""}]`)
+          .join("、")}`
+      : "";
     const bodyText = [
       `## ${submissionObj.title} (${submissionObj.version})`,
       `- 作者：${submissionObj.author}`,
       `- 分类：${submissionObj.category}`,
       `- 安全评级：${(submissionObj.server_audit && submissionObj.server_audit.badge) || "已审核"}`,
       `- SHA-256：\`${submissionObj.sha256}\``,
+      depsLine,
       "",
       submissionObj.description || "",
       submissionObj.changelog ? `\n### 更新说明\n${submissionObj.changelog}` : "",
-    ].join("\n");
+    ]
+      .filter((x, i, arr) => !(x === "" && i > 0 && arr[i - 1] === ""))
+      .join("\n");
 
     const publishedRel = await updateRelease(repo, token, release.id, {
       tag_name: releaseTag,
@@ -129,6 +214,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
   }
 
   const audit = submissionObj.server_audit || {};
+  const depsProvided = submissionObj.dependencies_provided === true || Array.isArray(submissionObj.dependencies);
   const newEntry = {
     id: modId,
     title: submissionObj.title,
@@ -146,6 +232,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     release_tag: releaseTag,
     godot_version: audit.godot_version || "",
     autoloads: Array.isArray(audit.autoloads) ? audit.autoloads : [],
+    dependencies: normalizeDependencies(submissionObj.dependencies, [], modId),
     security_level: audit.level || "warn",
     security_badge: audit.badge || "🟡 待复核",
     zero_network: Boolean(audit.zero_network),
@@ -180,7 +267,14 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
         if (!newEntry.description && old.description) {
           newEntry.description = String(old.description).trim().slice(0, 4000);
         }
+        if (!depsProvided && Array.isArray(old.dependencies)) {
+          newEntry.dependencies = normalizeDependencies(old.dependencies, list, modId);
+        } else {
+          newEntry.dependencies = normalizeDependencies(newEntry.dependencies, list, modId);
+        }
         list.splice(existingIdx, 1);
+      } else {
+        newEntry.dependencies = normalizeDependencies(newEntry.dependencies, list, modId);
       }
       list.unshift(newEntry);
       idx.mods = list;

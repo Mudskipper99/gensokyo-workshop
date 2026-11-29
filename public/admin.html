@@ -378,6 +378,24 @@
       renderPublished();
     }
 
+    function renderDepsChips(deps) {
+      if (!Array.isArray(deps) || !deps.length) return "";
+      const items = deps.map((d) => {
+        if (!d) return "";
+        const title = esc(d.title || d.mod_id || "未知前置");
+        const note = d.note ? `（${esc(d.note)}）` : "";
+        if (d.external) {
+          const cls = d.required === false ? "warn" : "danger";
+          return `<span class="badge ${cls}" style="font-weight:600;">🌐 外部${d.required === false ? "联动" : "必需"}：${title}${note}</span>`;
+        }
+        const cls = d.required === false ? "warn" : "danger";
+        const icon = d.required === false ? "🟡 联动" : "🔴 必需前置";
+        return `<span class="badge ${cls}" style="font-weight:600;">${icon}：${title}</span>`;
+      }).filter(Boolean);
+      if (!items.length) return "";
+      return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;">${items.join("")}</div>`;
+    }
+
     function renderPending() {
       const box = document.getElementById("pendingView");
       if (!pendingList.length) {
@@ -417,6 +435,7 @@
               <span class="badge ${lvl}">${esc(audit.badge || "待审")}</span>
             </div>
             <p style="font-size:13px;margin:6px 0;white-space:pre-wrap;">${esc(s.description || "无简介")}</p>
+            ${renderDepsChips(s.dependencies)}
             ${s.external_url ? `<div style="font-size:12.5px;color:#8b1e1b;">🔗 外链地址：${esc(s.external_url)}</div>` : ""}
             <div class="findings-box">${fHtml}</div>
             ${chips ? `<div style="font-size:12px;color:var(--muted);">点击脚本文件名在线查看全文源码：</div><div class="files-strip">${chips}</div>` : ""}
@@ -461,6 +480,7 @@
                 <span>${esc(m.security_badge || "")}</span>
                 <span>${fmtSize(m.size)}</span>
               </div>
+              ${renderDepsChips(m.dependencies)}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn-sec" onclick="toggleAdminEditMeta('${esc(m.id)}')">✏️ 编辑信息</button>
@@ -483,8 +503,8 @@
               </div>
             </div>
             <div style="margin-bottom:8px;">
-              <div style="font-size:11.5px;font-weight:700;margin-bottom:3px;">简介与注意事项</div>
-              <textarea id="edit-desc-${esc(m.id)}" rows="3" maxlength="600" style="width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-family:inherit;font-size:13px;">${esc(m.description || "")}</textarea>
+              <div style="font-size:11.5px;font-weight:700;margin-bottom:3px;">简介与注意事项（上限 4000 字）</div>
+              <textarea id="edit-desc-${esc(m.id)}" rows="3" maxlength="4000" style="width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-family:inherit;font-size:13px;">${esc(m.description || "")}</textarea>
             </div>
             <div class="actions" style="margin-top:4px;">
               <button class="btn-ok" onclick="saveAdminEditMeta('${esc(m.id)}')">💾 保存修改</button>

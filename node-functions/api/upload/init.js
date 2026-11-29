@@ -11,7 +11,7 @@ import {
   verifyModCredential,
 } from "../../../_lib/auth.js";
 import { createDraftRelease, getIndexJson, uploadReleaseAsset } from "../../../_lib/github.js";
-import { publishSubmissionRelease } from "../../../_lib/workshop_ops.js";
+import { normalizeDependencies, publishSubmissionRelease } from "../../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
 const MAX_DIRECT_BYTES = 25 * 1024 * 1024;
@@ -70,6 +70,11 @@ export async function onRequestPost(context) {
   const masterKey = String(body.master_key || "").trim();
   const whitelistKey = String(body.whitelist_key || "").trim();
   const clientAudit = body.client_audit && typeof body.client_audit === "object" ? body.client_audit : null;
+  const hasDeps = Object.prototype.hasOwnProperty.call(body, "dependencies");
+  if (hasDeps && !Array.isArray(body.dependencies)) {
+    return jsonResponse({ ok: false, error: "dependencies 必须为数组" }, 400);
+  }
+  const rawDependencies = hasDeps ? body.dependencies : [];
 
   if (title.length < 2 || title.length > 60) {
     return jsonResponse({ ok: false, error: "MOD 标题长度需在 2~60 字之间" }, 400);
@@ -116,9 +121,11 @@ export async function onRequestPost(context) {
   let updateKeyHash = "";
   let keyScheme = "legacy";
   let boundAuthorId = "";
+  let cachedIndex = null;
 
   if (modId) {
     const { index } = await getIndexJson(repo, token);
+    cachedIndex = index;
     const existing = (index.mods || []).find((m) => m.id === modId);
     if (!existing) {
       return jsonResponse({ ok: false, error: `未找到要更新的 MOD ID: ${modId}` }, 404);
@@ -151,6 +158,17 @@ export async function onRequestPost(context) {
     }
   }
 
+  if (!cachedIndex && hasDeps && rawDependencies.length > 0) {
+    try {
+      const { index } = await getIndexJson(repo, token);
+      cachedIndex = index;
+    } catch {
+      cachedIndex = null;
+    }
+  }
+  const cachedMods = Array.isArray(cachedIndex && cachedIndex.mods) ? cachedIndex.mods : [];
+  const dependencies = normalizeDependencies(rawDependencies, cachedMods, modId);
+
   const whitelisted = isWhitelistedKey(context, whitelistKey);
   if (whitelistKey && !whitelisted) {
     return jsonResponse(
@@ -182,6 +200,8 @@ export async function onRequestPost(context) {
       update_key_hash: updateKeyHash,
       key_scheme: keyScheme,
       author_id: boundAuthorId,
+      dependencies,
+      dependencies_provided: hasDeps,
       client_audit: clientAudit,
       server_audit: clientAudit || {
         level: "warn",
@@ -236,6 +256,8 @@ export async function onRequestPost(context) {
     update_key_hash: updateKeyHash,
     key_scheme: keyScheme,
     author_id: boundAuthorId,
+    dependencies,
+    dependencies_provided: hasDeps,
     client_audit: clientAudit,
     server_audit:
       mode === "external"

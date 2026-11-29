@@ -5,6 +5,7 @@ import {
   verifyModCredential,
 } from "../../_lib/auth.js";
 import { getIndexJson, putIndexJson } from "../../_lib/github.js";
+import { normalizeDependencies } from "../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
 
@@ -42,8 +43,12 @@ export async function onRequestPost(context) {
     const hasAuthor = Object.prototype.hasOwnProperty.call(body, "author");
     const hasCategory = Object.prototype.hasOwnProperty.call(body, "category");
     const hasDesc = Object.prototype.hasOwnProperty.call(body, "description");
-    if (!hasTitle && !hasAuthor && !hasCategory && !hasDesc) {
-      return jsonResponse({ ok: false, error: "至少需修改标题、作者署名、分类或简介中的一项" }, 400);
+    const hasDeps = Object.prototype.hasOwnProperty.call(body, "dependencies");
+    if (!hasTitle && !hasAuthor && !hasCategory && !hasDesc && !hasDeps) {
+      return jsonResponse({ ok: false, error: "至少需修改标题、作者署名、分类、简介或前置依赖中的一项" }, 400);
+    }
+    if (hasDeps && !Array.isArray(body.dependencies)) {
+      return jsonResponse({ ok: false, error: "前置依赖列表必须为数组" }, 400);
     }
 
     let nextTitle;
@@ -102,6 +107,7 @@ export async function onRequestPost(context) {
         if (nextAuthor !== undefined) target.author = nextAuthor;
         if (nextCategory !== undefined) target.category = nextCategory;
         if (nextDesc !== undefined) target.description = nextDesc;
+        if (hasDeps) target.dependencies = normalizeDependencies(body.dependencies, list, modId);
         target.updated_at = new Date().toISOString();
         updatedEntry = { ...target };
         return idx;
