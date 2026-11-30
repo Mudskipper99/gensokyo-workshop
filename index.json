@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:52:44.435Z",
+  "updated_at": "2026-11-30T15:02:10.014Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -636,7 +636,7 @@
       "version": "v1.4",
       "author": "盈盈星尘",
       "category": "gameplay",
-      "description": "为《东方幻想沙盒》的背包加装「物品图鉴」：行囊里每获得一件新物品，点开就能看到它的简单介绍。",
+      "description": "为《东方幻想沙盒》的背包加装「物品图鉴」：新物品批量调用 AI、结合获得上下文生成一句游戏文风的简单介绍，点开即看。",
       "changelog": "",
       "filename": "东方沙盒_背包物品介绍_v1.4.pck",
       "size": 50260,
@@ -664,7 +664,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T06:53:20.439Z",
-      "updated_at": "2026-11-30T06:13:57.949Z"
+      "updated_at": "2026-11-30T15:02:10.014Z"
     },
     {
       "id": "mod-8muesq",
