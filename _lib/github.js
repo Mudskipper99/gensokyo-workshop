@@ -22,7 +22,7 @@ function _buildTimeoutSignal(timeoutMs, existingSignal) {
   return undefined;
 }
 
-async function ghJson(url, token, options = {}, timeoutMs = 10000) {
+async function ghJson(url, token, options = {}, timeoutMs = 15000) {
   const signal = _buildTimeoutSignal(timeoutMs, options.signal);
   const fetchOpts = {
     ...options,
@@ -155,13 +155,14 @@ export async function deleteGitTag(repo, token, tagName) {
   return resp.ok || resp.status === 404;
 }
 
-export async function uploadReleaseAsset(repo, token, uploadUrlTemplate, filename, bytes, contentType = "application/octet-stream") {
+export async function uploadReleaseAsset(repo, token, uploadUrlTemplate, filename, bytes, contentType = "application/octet-stream", timeoutMs = 30000) {
   let baseUpload = String(uploadUrlTemplate || "").replace(/\{[^}]*\}/g, "");
   if (!baseUpload) {
     throw new Error("缺少 GitHub Release upload_url");
   }
   const url = `${baseUpload}?name=${encodeURIComponent(filename)}`;
   const bodyData = typeof bytes === "string" ? Buffer.from(bytes, "utf8") : bytes;
+  const sig = _buildTimeoutSignal(timeoutMs);
   const resp = await fetch(url, {
     method: "POST",
     headers: ghHeaders(token, {
@@ -169,6 +170,7 @@ export async function uploadReleaseAsset(repo, token, uploadUrlTemplate, filenam
       "Content-Length": String(bodyData.byteLength),
     }),
     body: bodyData,
+    ...(sig ? { signal: sig } : {}),
   });
   const text = await resp.text();
   let data = null;
@@ -191,7 +193,7 @@ export async function deleteReleaseAsset(repo, token, assetId) {
   return resp.ok || resp.status === 404;
 }
 
-export async function downloadReleaseAsset(repo, token, assetId, timeoutMs = 8000) {
+async function _fetchReleaseAssetResponse(repo, token, assetId, timeoutMs = 25000) {
   const apiUrl = `${API_BASE}/repos/${repo}/releases/assets/${assetId}`;
   const sig1 = _buildTimeoutSignal(timeoutMs);
   const resp = await fetch(apiUrl, {
@@ -214,10 +216,21 @@ export async function downloadReleaseAsset(repo, token, assetId, timeoutMs = 800
     if (!s3Resp.ok) {
       throw new Error(`拉取资产内容失败: HTTP ${s3Resp.status}`);
     }
-    return Buffer.from(await s3Resp.arrayBuffer());
+    return s3Resp;
   }
   if (!resp.ok) {
     throw new Error(`下载 GitHub 资产失败: HTTP ${resp.status}`);
   }
-  return Buffer.from(await resp.arrayBuffer());
+  return resp;
+}
+
+export async function downloadReleaseAssetStream(repo, token, assetId, timeoutMs = 25000) {
+  const res = await _fetchReleaseAssetResponse(repo, token, assetId, timeoutMs);
+  const size = Number(res.headers.get("content-length") || 0);
+  return { response: res, size };
+}
+
+export async function downloadReleaseAsset(repo, token, assetId, timeoutMs = 25000) {
+  const res = await _fetchReleaseAssetResponse(repo, token, assetId, timeoutMs);
+  return Buffer.from(await res.arrayBuffer());
 }

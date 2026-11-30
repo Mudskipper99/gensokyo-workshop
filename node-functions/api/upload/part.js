@@ -88,16 +88,19 @@ export async function onRequestPost(context) {
       }
 
       const safeAssetName = makeSafeReleaseAssetName(tok.mod_id, tok.filename);
-      const pckAsset = await uploadReleaseAsset(
-        repo,
-        ghToken,
-        release.upload_url,
-        safeAssetName,
-        chunkBuf,
-        "application/octet-stream"
-      );
+      const [pckAsset, fetchedSubObj] = await Promise.all([
+        uploadReleaseAsset(
+          repo,
+          ghToken,
+          release.upload_url,
+          safeAssetName,
+          chunkBuf,
+          "application/octet-stream"
+        ),
+        readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null),
+      ]);
 
-      const subObj = (await readSubmissionFromRelease(repo, ghToken, release)) || {
+      const subObj = fetchedSubObj || {
         submission_id: tok.sub_id,
         mod_id: tok.mod_id,
         filename: tok.filename,
@@ -109,12 +112,13 @@ export async function onRequestPost(context) {
       subObj.pck_asset_id = pckAsset.id;
       subObj.status = "pending_review";
 
-      await saveSubmissionToRelease(repo, ghToken, release, subObj);
-
       if (shouldAutoApprove(context, serverAudit.level, tok.whitelisted)) {
-        const freshRelease = await getReleaseById(repo, ghToken, tok.release_id);
         const noteTag = tok.whitelisted ? "whitelist-auto" : "auto-security-pass";
-        const published = await publishSubmissionRelease(repo, ghToken, freshRelease, subObj, noteTag);
+        const releaseForPublish = {
+          ...release,
+          assets: [...(Array.isArray(release.assets) ? release.assets : []), pckAsset],
+        };
+        const published = await publishSubmissionRelease(repo, ghToken, releaseForPublish, subObj, noteTag);
         return jsonResponse({
           ok: true,
           completed: true,
@@ -128,6 +132,8 @@ export async function onRequestPost(context) {
             : "已通过云端防偷 API Key 安检闸机并自动上架幻想工坊！",
         });
       }
+
+      await saveSubmissionToRelease(repo, ghToken, release, subObj);
 
       return jsonResponse({
         ok: true,

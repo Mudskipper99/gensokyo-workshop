@@ -54,7 +54,7 @@ export async function onRequestGet(context) {
         drafts.map(async (rel) => {
           try {
             const sub = await withTimeout(
-              readSubmissionFromRelease(repo, token, rel),
+              readSubmissionFromRelease(repo, token, rel, 4500),
               4500,
               "读取待审元数据超时"
             );

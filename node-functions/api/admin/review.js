@@ -1,8 +1,9 @@
-import { checkAdminSecret, getEnv, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
+import { checkAdminSecret, corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
 import {
   deleteGitTag,
   deleteRelease,
   downloadReleaseAsset,
+  downloadReleaseAssetStream,
   getReleaseById,
   listReleases,
   putIndexJson,
@@ -193,9 +194,39 @@ export async function onRequestPost(context) {
       if (!pckAsset) {
         return jsonResponse({ ok: false, error: "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
       }
-      const pckBuf = await downloadReleaseAsset(repo, token, pckAsset.id);
+      const pckBuf = await downloadReleaseAsset(repo, token, pckAsset.id, 25000);
       const extracted = extractScriptFromPck(pckBuf, filePath);
       return jsonResponse(extracted, extracted.ok ? 200 : 400);
+    }
+
+    if (action === "download_pck") {
+      const releaseId = body.release_id;
+      if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
+      const release = await getReleaseById(repo, token, releaseId);
+      let subObj = null;
+      try {
+        subObj = await readSubmissionFromRelease(repo, token, release);
+      } catch {
+        subObj = null;
+      }
+      const pckAsset = findPckAsset(release.assets, subObj || {});
+      if (!pckAsset) {
+        return jsonResponse({ ok: false, error: "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
+      }
+      const downloadName = String((subObj && subObj.filename) || pckAsset.name || "mod.pck")
+        .replace(/[\\/:*?"<>|\r\n]+/g, "_")
+        .trim() || "mod.pck";
+      const encName = encodeURIComponent(downloadName);
+      const streamRes = await downloadReleaseAssetStream(repo, token, pckAsset.id, 25000);
+      return new Response(streamRes.response.body, {
+        status: 200,
+        headers: corsHeaders({
+          "Content-Type": "application/octet-stream",
+          "Content-Disposition": `attachment; filename="mod.pck"; filename*=UTF-8''${encName}`,
+          "X-Download-Filename": encName,
+          "Cache-Control": "no-store",
+        }),
+      });
     }
 
     return jsonResponse({ ok: false, error: `不支持的 action: ${action}` }, 400);

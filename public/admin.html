@@ -450,7 +450,8 @@
             <div class="actions">
               <button class="btn-ok" onclick="reviewAction('approve', '${esc(s.release_id)}')">✅ 批准上架</button>
               <button class="btn-danger" onclick="reviewAction('reject', '${esc(s.release_id)}')">🗑️ 驳回并删除</button>
-              ${s.mode !== "external" ? `<button class="btn-sec" onclick="copyAllSourceForAi('${esc(s.release_id)}', '${esc(s.title)}')">📋 一键复制全部源码给 AI 审毒</button>` : ""}
+              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadPendingPck('${esc(s.release_id)}', '${esc(s.filename || 'mod.pck')}')">📥 下载 .pck</button>` : (s.external_url ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="${esc(s.external_url)}" target="_blank" rel="noopener">🔗 打开外链 .pck</a>` : "")}
+              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadAllSourceTxt('${esc(s.release_id)}', '${esc(s.title)}', '${esc(s.filename || '')}')">📄 下载源码审毒 TXT</button>` : ""}
             </div>
           </div>
         `;
@@ -490,6 +491,9 @@
               ${renderDepsChips(m.dependencies)}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${m.mode === "external" && m.download_url
+                ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="${esc(m.download_url)}" target="_blank" rel="noopener">🔗 外链 .pck</a>`
+                : `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="/api/download?id=${encodeURIComponent(m.id)}" download="${esc(m.filename || 'mod.pck')}">📥 下载 .pck</a>`}
               <button class="btn-sec" onclick="toggleAdminEditMeta('${esc(m.id)}')">✏️ 编辑信息</button>
               <button class="btn-danger" onclick="takedownMod('${esc(m.id)}', '${esc(m.title)}')">⬇️ 下架</button>
             </div>
@@ -573,20 +577,77 @@
       }
     }
 
-    async function copyAllSourceForAi(releaseId, title) {
-      toast("正在打包该 MOD 的脚本源码...");
+    function triggerBrowserDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 1500);
+    }
+
+    async function downloadPendingPck(releaseId, filename = "") {
+      toast("正在通过安全通道拉取待审 .pck 文件...");
+      try {
+        const r = await fetch("/api/admin/review", {
+          method: "POST",
+          headers: {
+            "X-Admin-Secret": adminSecret,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ action: "download_pck", release_id: releaseId }),
+        });
+        if (!r.ok) {
+          const rawText = await r.text();
+          let errMsg = `HTTP ${r.status}`;
+          try {
+            const j = JSON.parse(rawText);
+            if (j && j.error) errMsg = j.error;
+          } catch {
+            const plain = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+            if (plain) errMsg = `HTTP ${r.status}: ${plain}`;
+          }
+          throw new Error(errMsg);
+        }
+        const blob = await r.blob();
+        const hdrName = r.headers.get("X-Download-Filename");
+        let saveName = filename || "mod.pck";
+        if (hdrName) {
+          try { saveName = decodeURIComponent(hdrName); } catch {}
+        }
+        triggerBrowserDownload(blob, saveName);
+        toast(`📥 已开始下载：${saveName}`);
+      } catch (e) {
+        toast("❌ 下载 .pck 失败：" + e.message);
+      }
+    }
+
+    async function downloadAllSourceTxt(releaseId, title, filename = "") {
+      toast("正在提取全部源码并生成审毒 TXT...");
       try {
         const res = await apiAdmin("/api/admin/review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "get_source", release_id: releaseId }),
         });
-        const chunks = (res.scripts || []).map((sc) => `\n--- FILE: ${sc.path} ---\n${sc.content}`).join("\n");
+        const scripts = res.scripts || [];
+        if (!scripts.length) {
+          throw new Error("未在 .pck 中发现可读脚本源码 (.gd / .remap / .cfg)");
+        }
+        const chunks = scripts
+          .map((sc) => `\n--- FILE: ${sc.path} (${sc.size} bytes${sc.truncated ? ", 已截断" : ""}) ---\n${sc.content}`)
+          .join("\n");
         const prompt = `请帮我审计以下《东方幻想沙盒》Godot MOD（名称：${title}）的全部明文源码，重点检查是否存在：\n1. 读取或外传 api_config.json / framework_config.json / api_key / 环境变量；\n2. 隐藏恶意网络请求、OS.execute 执行命令、或劫持 AIClient。\n如果安全请说明主要功能；若有风险请精确到文件名和行号。\n${chunks}`;
-        await navigator.clipboard.writeText(prompt);
-        toast("📋 已将全量源码 + 审毒提示词复制到剪贴板！");
+        const rawBase = String(filename || title || "mod").replace(/\.pck$/i, "").replace(/[\\/:*?"<>|\r\n]+/g, "_").trim() || "mod";
+        const blob = new Blob(["\uFEFF" + prompt.replace(/\r?\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
+        triggerBrowserDownload(blob, `${rawBase}_源码审毒.txt`);
+        toast(`📄 已导出 ${scripts.length} 个脚本源码（${rawBase}_源码审毒.txt）`);
       } catch (e) {
-        toast("❌ 提取或复制失败：" + e.message);
+        toast("❌ 导出源码 TXT 失败：" + e.message);
       }
     }
 

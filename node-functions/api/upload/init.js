@@ -10,7 +10,7 @@ import {
   validateAuthorCredentials,
   verifyModCredential,
 } from "../../../_lib/auth.js";
-import { createDraftRelease, getIndexJson, uploadReleaseAsset } from "../../../_lib/github.js";
+import { createDraftRelease, deleteGitTag, deleteRelease, getIndexJson, uploadReleaseAsset } from "../../../_lib/github.js";
 import { normalizeDependencies, publishSubmissionRelease } from "../../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
@@ -41,16 +41,18 @@ export function onRequestOptions() {
 export async function onRequestPost(context) {
   const token = getEnv(context, "GITHUB_TOKEN", "");
   const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-  if (!token) {
-    return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
-  }
-
-  let body;
+  let draftRelease = null;
   try {
-    body = await context.request.json();
-  } catch {
-    return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400);
-  }
+    if (!token) {
+      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
+    }
+
+    let body;
+    try {
+      body = await context.request.json();
+    } catch {
+      return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400);
+    }
 
   const title = String(body.title || "").trim();
   const version = String(body.version || "").trim();
@@ -230,7 +232,7 @@ export async function onRequestPost(context) {
     });
   }
 
-  const draftRelease = await createDraftRelease(repo, token, {
+  draftRelease = await createDraftRelease(repo, token, {
     tagName: `pending-${subId}`,
     name: `[待审] ${title} ${version} (${modId})`,
     body: `submission_id=${subId}\nauthor=${author}\nmode=${mode}\nsha256=${sha256}`,
@@ -274,14 +276,22 @@ export async function onRequestPost(context) {
     release_id: draftRelease.id,
   };
 
-  await uploadReleaseAsset(
-    repo,
-    token,
-    draftRelease.upload_url,
-    "submission.json",
-    JSON.stringify(submissionObj, null, 2),
-    "application/json"
-  );
+  try {
+    await uploadReleaseAsset(
+      repo,
+      token,
+      draftRelease.upload_url,
+      "submission.json",
+      JSON.stringify(submissionObj, null, 2),
+      "application/json"
+    );
+  } catch (assetErr) {
+    await deleteRelease(repo, token, draftRelease.id).catch(() => {});
+    if (draftRelease.tag_name) {
+      await deleteGitTag(repo, token, draftRelease.tag_name).catch(() => {});
+    }
+    throw assetErr;
+  }
 
   if (mode === "external") {
     return jsonResponse({
@@ -324,4 +334,8 @@ export async function onRequestPost(context) {
     key_scheme: keyScheme,
     author_id: boundAuthorId,
   });
+  } catch (err) {
+    const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
+    return jsonResponse({ ok: false, error: (err && err.message) || String(err) }, status);
+  }
 }

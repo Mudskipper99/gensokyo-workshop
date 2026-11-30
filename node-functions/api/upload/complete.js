@@ -50,7 +50,7 @@ export async function onRequestPost(context) {
     const assets = Array.isArray(release.assets) ? release.assets : [];
 
     const totalParts = Number(tok.total_parts || 1);
-    const partBufs = [];
+    const partAssets = [];
     const tempAssetIds = [];
 
     for (let i = 0; i < totalParts; i++) {
@@ -60,9 +60,13 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: `缺少上传分片 ${partName}` }, 400);
       }
       tempAssetIds.push(asset.id);
-      const buf = await downloadReleaseAsset(repo, ghToken, asset.id);
-      partBufs.push(buf);
+      partAssets.push(asset);
     }
+
+    const [partBufs, fetchedSubObj] = await Promise.all([
+      Promise.all(partAssets.map((asset) => downloadReleaseAsset(repo, ghToken, asset.id, 25000))),
+      readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null),
+    ]);
 
     const fullBuf = Buffer.concat(partBufs);
     if (fullBuf.byteLength !== Number(tok.expected_size)) {
@@ -99,11 +103,7 @@ export async function onRequestPost(context) {
       "application/octet-stream"
     );
 
-    await Promise.all(
-      tempAssetIds.map((tid) => deleteReleaseAsset(repo, ghToken, tid).catch(() => false))
-    );
-
-    const subObj = (await readSubmissionFromRelease(repo, ghToken, release)) || {
+    const subObj = fetchedSubObj || {
       submission_id: tok.sub_id,
       mod_id: tok.mod_id,
       filename: tok.filename,
@@ -114,12 +114,17 @@ export async function onRequestPost(context) {
     subObj.server_audit = serverAudit;
     subObj.pck_asset_id = pckAsset.id;
     subObj.status = "pending_review";
-    await saveSubmissionToRelease(repo, ghToken, release, subObj);
 
     if (shouldAutoApprove(context, serverAudit.level, tok.whitelisted)) {
-      const freshRelease = await getReleaseById(repo, ghToken, tok.release_id);
       const noteTag = tok.whitelisted ? "whitelist-auto" : "auto-security-pass";
-      const published = await publishSubmissionRelease(repo, ghToken, freshRelease, subObj, noteTag);
+      const releaseForPublish = {
+        ...release,
+        assets: [...assets.filter((a) => !tempAssetIds.includes(a.id)), pckAsset],
+      };
+      const [published] = await Promise.all([
+        publishSubmissionRelease(repo, ghToken, releaseForPublish, subObj, noteTag),
+        Promise.all(tempAssetIds.map((tid) => deleteReleaseAsset(repo, ghToken, tid).catch(() => false))),
+      ]);
       return jsonResponse({
         ok: true,
         completed: true,
@@ -133,6 +138,11 @@ export async function onRequestPost(context) {
           : "已通过云端防偷 API Key 安检闸机并自动上架幻想工坊！",
       });
     }
+
+    await Promise.all([
+      saveSubmissionToRelease(repo, ghToken, release, subObj),
+      Promise.all(tempAssetIds.map((tid) => deleteReleaseAsset(repo, ghToken, tid).catch(() => false))),
+    ]);
 
     return jsonResponse({
       ok: true,
