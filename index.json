@@ -1,8 +1,53 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T17:24:33.416Z",
+  "updated_at": "2026-11-30T17:25:32.116Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-amtuaa",
+      "title": "AI洞察",
+      "version": "v1.1",
+      "author": "引梦归",
+      "category": "utility",
+      "description": "辅助模组，装上之后会提供一个按钮，用于打开AI洞察窗口面板，可以看API调用的时间、token消耗，缓存命中等。同时附带输入文本的结构分析，目前只兼容1.2以上版本，电脑手机通用。费用计算功能还在测试，不一定准确抓取。由于提供辅助信息，需要抓取分析API接口信息，因此有风险预警，但不存在记录并外传的情况，只会进行一次读取价格的尝试，但是读取API 信息的情况存在，这是需要提前声明的",
+      "changelog": "",
+      "filename": "AI洞察.pck",
+      "size": 48123,
+      "sha256": "e5b120aba76c09d5606661593c72a337045b32c61441dedc0d8f467bd8775e1e",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-amtuaa-v1.1-jgytz/ai-amtuaa.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-amtuaa-v1.1-jgytz",
+      "release_tag": "mod-ai-amtuaa-v1.1-jgytz",
+      "godot_version": "4.7.2",
+      "autoloads": [],
+      "dependencies": [
+        {
+          "mod_id": "ai-dyb1mw",
+          "title": "AI输入语义",
+          "autoloads": [
+            "input_semantics.gd"
+          ],
+          "required": true,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 3 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "dbc48add35349ef0c1b4970ed8773a56bc4fb12babd581b3575a64a0d03772e2",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "",
+      "created_at": "2026-11-30T16:55:45.061Z",
+      "updated_at": "2026-11-30T17:25:29.329Z"
+    },
     {
       "id": "ai-mod-nxjafg",
       "title": "东方沙盒_AI流式代理净化MOD_测试版",
