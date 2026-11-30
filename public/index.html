@@ -77,19 +77,40 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 14px;
+      align-items: start;
     }
     .card {
       background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px;
+      height: 320px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 4px 16px rgba(64, 38, 16, 0.08);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      border-color: rgba(186, 144, 78, 0.85);
+      box-shadow: 0 6px 20px rgba(64, 38, 16, 0.12);
+    }
+    .card.is-expanded {
+      height: auto;
+      min-height: 320px;
+      max-height: 580px;
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-title { font-size: 16px; font-weight: 700; color: #361e16; }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #361e16;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
     .ver-tag {
       font-size: 11.5px;
       padding: 2px 8px;
@@ -97,6 +118,7 @@
       background: #f3e4c7;
       color: #6b451a;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .meta-row { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
     .badge {
@@ -109,7 +131,64 @@
     .badge.safe { background: #e6f6ec; color: #166534; border: 1px solid #86efac; }
     .badge.warn { background: #fff4e5; color: #9a3412; border: 1px solid #fdba74; }
     .badge.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .desc { font-size: 13px; line-height: 1.55; color: #3d2d22; flex: 1; white-space: pre-wrap; }
+    .dep-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .dep-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid rgba(186, 144, 78, 0.45);
+      background: #fdf8eb;
+      color: #5b4229;
+    }
+    .dep-chip.is-req { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .dep-chip.is-opt { background: #fefce8; border-color: #fde047; color: #854d0e; }
+    .dep-chip.is-ext { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+    .desc-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #3d2d22;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(246, 237, 217, 0.42);
+      border: 1px solid rgba(196, 155, 92, 0.24);
+    }
+    .desc::-webkit-scrollbar { width: 6px; }
+    .desc::-webkit-scrollbar-track { background: rgba(196, 155, 92, 0.12); border-radius: 99px; }
+    .desc::-webkit-scrollbar-thumb { background: rgba(184, 134, 62, 0.52); border-radius: 99px; }
+    .desc::-webkit-scrollbar-thumb:hover { background: rgba(184, 134, 62, 0.8); }
+    .desc-toggle-btn {
+      align-self: flex-end;
+      border: none;
+      background: transparent;
+      color: #9b3d20;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 4px;
+      flex-shrink: 0;
+    }
+    .desc-toggle-btn:hover { text-decoration: underline; }
     .caps { display: flex; flex-wrap: wrap; gap: 5px; }
     .cap-pill {
       font-size: 11px;
@@ -125,6 +204,15 @@
       padding-top: 8px;
       border-top: 1px dashed rgba(186, 144, 78, 0.35);
       gap: 8px;
+      flex-shrink: 0;
+    }
+    .card-filename {
+      font-size: 11.5px;
+      color: #7a6552;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .dl-btn {
       padding: 6px 13px;
@@ -134,6 +222,8 @@
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .empty {
       grid-column: 1 / -1;
@@ -239,12 +329,29 @@
       }
       grid.innerHTML = list.map((m) => {
         const lvl = m.security_level === "safe" ? "safe" : m.security_level === "danger" ? "danger" : "warn";
-        const caps = (m.capabilities || []).map((c) => `<span class="cap-pill">${esc(c)}</span>`).join("");
+        const caps = (m.capabilities || []).slice(0, 4).map((c) => `<span class="cap-pill">${esc(c)}</span>`).join("");
         const dlHref = `/api/download?id=${encodeURIComponent(m.id)}`;
+        const rawDesc = String(m.description || "暂无简介");
+        const isLongDesc = rawDesc.length > 110 || rawDesc.split("\n").length >= 5;
+        const descToggleHtml = isLongDesc
+          ? `<button type="button" class="desc-toggle-btn" onclick="toggleCardDesc(this)">📖 展开完整简介 ▾</button>`
+          : "";
+        const deps = Array.isArray(m.dependencies) ? m.dependencies : [];
+        const depsHtml = deps.length
+          ? `<div class="dep-strip">${deps.slice(0, 3).map((d) => {
+              const dt = esc(d.title || d.mod_id || "未知前置");
+              if (d.external) {
+                return `<span class="dep-chip is-ext" title="${esc(d.note || "外部前置")}">🌐 ${d.required === false ? "外部联动" : "外部前置"}：${dt}</span>`;
+              }
+              return d.required === false
+                ? `<span class="dep-chip is-opt">🤝 联动：${dt}</span>`
+                : `<span class="dep-chip is-req">🔗 前置：${dt}</span>`;
+            }).join("")}${deps.length > 3 ? `<span class="dep-chip">+${deps.length - 3}</span>` : ""}</div>`
+          : "";
         return `
           <article class="card">
             <div class="card-top">
-              <div class="card-title">${esc(m.title)}</div>
+              <div class="card-title" title="${esc(m.title)}">${esc(m.title)}</div>
               <span class="ver-tag">${esc(m.version)}</span>
             </div>
             <div class="meta-row">
@@ -253,15 +360,27 @@
               <span>${fmtSize(m.size)}</span>
             </div>
             <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span></div>
-            <div class="desc">${esc(m.description || "暂无简介")}</div>
+            ${depsHtml}
+            <div class="desc-wrap">
+              <div class="desc">${esc(rawDesc)}</div>
+              ${descToggleHtml}
+            </div>
             <div class="caps">${caps}</div>
             <div class="card-foot">
-              <span style="font-size:11.5px;color:#7a6552;word-break:break-all;">${esc(m.filename)}</span>
+              <span class="card-filename" title="${esc(m.filename)}">${esc(m.filename)}</span>
               <a class="dl-btn" href="${dlHref}">📥 下载 .pck</a>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    function toggleCardDesc(btn) {
+      if (!btn || typeof btn.closest !== "function") return;
+      const card = btn.closest(".card");
+      if (!card) return;
+      const expanded = card.classList.toggle("is-expanded");
+      btn.textContent = expanded ? "🔼 收起简介" : "📖 展开完整简介 ▾";
     }
 
     loadMods(true);

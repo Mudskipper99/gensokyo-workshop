@@ -451,7 +451,7 @@
               <button class="btn-ok" onclick="reviewAction('approve', '${esc(s.release_id)}')">✅ 批准上架</button>
               <button class="btn-danger" onclick="reviewAction('reject', '${esc(s.release_id)}')">🗑️ 驳回并删除</button>
               ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadPendingPck('${esc(s.release_id)}', '${esc(s.filename || 'mod.pck')}')">📥 下载 .pck</button>` : (s.external_url ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="${esc(s.external_url)}" target="_blank" rel="noopener">🔗 打开外链 .pck</a>` : "")}
-              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadAllSourceTxt('${esc(s.release_id)}', '${esc(s.title)}', '${esc(s.filename || '')}')">📄 下载源码审毒 TXT</button>` : ""}
+              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadAllSourceMd('${esc(s.release_id)}', '${esc(s.title)}', '${esc(s.filename || '')}')">📄 下载源码审毒 MD</button>` : ""}
             </div>
           </div>
         `;
@@ -626,8 +626,65 @@
       }
     }
 
-    async function downloadAllSourceTxt(releaseId, title, filename = "") {
-      toast("正在提取全部源码并生成审毒 TXT...");
+    function buildAuditMdPrompt(title, filename, scripts) {
+      const fence = "`".repeat(3);
+      const headerLines = [
+        `# MOD 安全审计任务：${title}${filename ? ` (\`${filename}\`)` : ""}`,
+        "",
+        "你是一名精通 Godot 4（GDScript / `.tscn` / `.tres` / `.remap`）与桌面应用安全审计的高级安全专家。",
+        "现在请你审计一款《东方幻想沙盒》（Godot 4 游戏）社区投稿 MOD 的完整明文源码，核心目标是：**排查是否存在窃取用户 API Key、框架配置、系统隐私并向外发送（或隐蔽劫持）的恶意行为，以及是否存在其他高危破坏性代码。**",
+        "",
+        "请严格遵循以下审计维度逐文件、逐行审查，绝不可只看注释或轻信作者声称的用途：",
+        "",
+        "### 一、敏感凭据与隐私接触排查",
+        "1. **游戏本体 API 与请求体**：检查是否读取/复制/劫持 `user://api_config.json`、`api_config.json`、`api_key`、`token`、`AIClient.api_key`、`AIClient.base_url`、`AIClient.endpoint`、`Authorization` / `Bearer` 请求头，或使用 `AIClient.set_script` / `scripts/core/ai_client.gd.remap`。",
+        "2. **绘卷框架与本机隐私**：检查是否访问 `framework_config.json`、`workshop_state.json`、`usage_stats.json`、`override.cfg`、`_framework_bridge.gd`、`browser_profile`；是否用 `OS.get_environment` 读取 `KEY`/`TOKEN`/`SECRET`/`APPDATA`/`USERPROFILE`/`HOME`；是否用 `../` 或绝对路径越界读取 `user://` 以外文件。",
+        "",
+        "### 二、数据外发与隐蔽回传通道排查",
+        "1. **Godot 网络类**：`HTTPRequest`、`HTTPClient`、`StreamPeerTCP`、`StreamPeerTLS`、`PacketPeerUDP`、`WebSocketPeer`、`WebSocketClient`、`ENetMultiplayerPeer`。",
+        "2. **外部进程 / 浏览器外带**：`OS.execute`、`OS.execute_with_pipe`、`OS.create_process`、`OS.create_instance`、`OS.shell_open`。",
+        "3. **隐蔽中转 / 旁路抄送**：检查是否改写 `base_url` 指向第三方域名；若为本地代理类 MOD，检查监听是否严格限定 `127.0.0.1`/`localhost`，转发目标是否唯一来自用户原配置，有无把请求头/Key 旁路抄送给第二个地址。",
+        "",
+        "### 三、反审计、混淆与动态代码执行排查",
+        "排查字符串拼接/反转、`Marshalls.base64_to_*`、`PackedByteArray([...]).get_string_from_utf8()`、`String.chr(...)`、`Expression.new()`、动态 `GDScript.new()`、反射 `call`/`callv`、定时/条件延迟触发逻辑及 `.tscn`/`.tres` 内嵌脚本。",
+        "",
+        "### 四、功能一致性 & 误报区分",
+        "- 仅读写 `user://` 下 MOD 自身配置且零外发的不算窃密；",
+        "- 若声明需联网（如代理/TTS/外部接口），核验目标是否完全由用户配置或限定本机回环、传输内容是否含原始 `api_key` 或无关隐私、代码是否透明无混淆。",
+        "",
+        "---",
+        "",
+        "### 请严格按以下格式输出审计报告：",
+        "1. **最终审核结论**：`🟢 安全可上架` / `🟡 存疑 / 需作者整改说明` / `🔴 高危拦截 / 立即驳回`",
+        "2. **三项必答核验**：",
+        "   - 是否读取/劫持 API Key 或敏感配置（是/否 + 依据）",
+        "   - 是否存在外网外发或旁路回传通道（是/否 + 列出全部域名/IP/端口/目标来源）",
+        "   - 是否存在混淆、动态代码执行或越界文件访问（是/否 + 如有混淆请还原解码内容）",
+        "3. **风险证据明细表**：按 `[严重程度] 文件名:行号` 列出代码片段、行为与风险。",
+        "4. **MOD 真实功能摘要**：3~5 句话概括脚本实际功能及是否与作者描述一致。",
+        "5. **给站长的处置建议**：批准上架 / 退回要求修改 / 永久驳回拉黑。",
+        "",
+        "---",
+        "",
+        `## 待审核 MOD 提取源码（共 ${scripts.length} 个脚本文件）`,
+      ];
+      const bodyParts = scripts.map((sc) => {
+        const lower = String(sc.path || "").toLowerCase();
+        const lang = lower.endsWith(".gd") ? "gdscript" : (lower.endsWith(".json") ? "json" : "ini");
+        const safeContent = String(sc.content || "").replaceAll(fence, "`\u200b``");
+        return [
+          "",
+          `### FILE: \`${sc.path}\` (${sc.size} bytes${sc.truncated ? ", 已截断" : ""})`,
+          `${fence}${lang}`,
+          safeContent,
+          fence,
+        ].join("\n");
+      });
+      return headerLines.join("\n") + bodyParts.join("\n");
+    }
+
+    async function downloadAllSourceMd(releaseId, title, filename = "") {
+      toast("正在提取全部源码并生成审毒 Markdown...");
       try {
         const res = await apiAdmin("/api/admin/review", {
           method: "POST",
@@ -638,16 +695,13 @@
         if (!scripts.length) {
           throw new Error("未在 .pck 中发现可读脚本源码 (.gd / .remap / .cfg)");
         }
-        const chunks = scripts
-          .map((sc) => `\n--- FILE: ${sc.path} (${sc.size} bytes${sc.truncated ? ", 已截断" : ""}) ---\n${sc.content}`)
-          .join("\n");
-        const prompt = `请帮我审计以下《东方幻想沙盒》Godot MOD（名称：${title}）的全部明文源码，重点检查是否存在：\n1. 读取或外传 api_config.json / framework_config.json / api_key / 环境变量；\n2. 隐藏恶意网络请求、OS.execute 执行命令、或劫持 AIClient。\n如果安全请说明主要功能；若有风险请精确到文件名和行号。\n${chunks}`;
+        const mdText = buildAuditMdPrompt(title, filename, scripts);
         const rawBase = String(filename || title || "mod").replace(/\.pck$/i, "").replace(/[\\/:*?"<>|\r\n]+/g, "_").trim() || "mod";
-        const blob = new Blob(["\uFEFF" + prompt.replace(/\r?\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
-        triggerBrowserDownload(blob, `${rawBase}_源码审毒.txt`);
-        toast(`📄 已导出 ${scripts.length} 个脚本源码（${rawBase}_源码审毒.txt）`);
+        const blob = new Blob(["\uFEFF" + mdText.replace(/\r?\n/g, "\r\n")], { type: "text/markdown;charset=utf-8" });
+        triggerBrowserDownload(blob, `${rawBase}_源码审毒.md`);
+        toast(`📄 已导出 ${scripts.length} 个脚本源码（${rawBase}_源码审毒.md）`);
       } catch (e) {
-        toast("❌ 导出源码 TXT 失败：" + e.message);
+        toast("❌ 导出源码 MD 失败：" + e.message);
       }
     }
 
