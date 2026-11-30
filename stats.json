@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:29:26.621Z",
+  "updated_at": "2026-11-30T15:29:28.661Z",
   "likes": {
     "mod-vymxmw": {
       "count": 2,
@@ -17,9 +17,10 @@
       ]
     },
     "mod-nzrmnw": {
-      "count": 1,
+      "count": 2,
       "voters": [
-        "4ff5885d414adaa6"
+        "4ff5885d414adaa6",
+        "851ac65c983812f6"
       ]
     },
     "1-2-2-3-mod-7ounya": {
