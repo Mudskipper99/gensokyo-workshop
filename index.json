@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T16:48:24.770Z",
+  "updated_at": "2026-11-30T16:50:30.393Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,7 +9,7 @@
       "version": "v1.1",
       "author": "盈盈星尘",
       "category": "gameplay",
-      "description": "按 F2 呼出符卡自定义面板：自由添加、删除符卡，每张符卡都带一段可随时编辑的介绍，介绍还会注入本体 AI 用于回答符卡问题。",
+      "description": "按 F2 呼出符卡自定义面板：自由添加、删除符卡，每张符卡都带一段可随时编辑的介绍，本体 AI还会通过符卡介绍用于回答符卡问题。",
       "changelog": "",
       "filename": "东方沙盒_符卡自定义_v1.1.pck",
       "size": 29158,
@@ -37,7 +37,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T14:52:32.694Z",
-      "updated_at": "2026-11-30T16:48:22.039Z"
+      "updated_at": "2026-11-30T16:50:30.393Z"
     },
     {
       "id": "mod-f9j7tg",
