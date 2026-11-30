@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T20:54:29.875Z",
+  "updated_at": "2026-11-30T22:13:52.884Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-mlinjg",
+      "title": "幻想魅力调整MOD",
+      "version": "v1.0",
+      "author": "阿科:33",
+      "category": "utility",
+      "description": "可以自己调整幻想魅力mod的ai评价\n增加写入样貌印记的功能",
+      "changelog": "",
+      "filename": "幻想魅力调整MOD_v1.0.pck",
+      "size": 26998,
+      "sha256": "da36a9317ec7d9f50fccefe026677b0c8292aa5a3ef3e80b6b10a3482cccf3da",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-mlinjg-v1.0-trs7s/mod-mlinjg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-mlinjg-v1.0-trs7s",
+      "release_tag": "mod-mod-mlinjg-v1.0-trs7s",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "CharmTunerModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "39f5c71b781c7b12c1cba9577e34cb902a736014b6b984ab7e9ac765e5343e1a",
+      "key_scheme": "author_v2",
+      "author_id": "阿科",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T06:04:37.422Z",
+      "updated_at": "2026-11-30T22:13:50.139Z"
+    },
     {
       "id": "mod-jh6o4q",
       "title": "东方沙盒_萃香禁用MOD",
@@ -770,41 +805,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T06:39:29.167Z",
       "updated_at": "2026-11-30T13:03:07.811Z"
-    },
-    {
-      "id": "mod-mlinjg",
-      "title": "幻想魅力调整MOD",
-      "version": "v1.0",
-      "author": "阿科:33",
-      "category": "utility",
-      "description": "可以自己调整幻想魅力mod的ai评价",
-      "changelog": "",
-      "filename": "幻想魅力调整MOD_v1.0.pck",
-      "size": 19816,
-      "sha256": "89c27ced10b7c4730224edf6cdb20e8519a38761374699b859e5e8d9005e7525",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-mlinjg-v1.0-wd6dd/mod-mlinjg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-mlinjg-v1.0-wd6dd",
-      "release_tag": "mod-mod-mlinjg-v1.0-wd6dd",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "CharmTunerModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "39f5c71b781c7b12c1cba9577e34cb902a736014b6b984ab7e9ac765e5343e1a",
-      "key_scheme": "author_v2",
-      "author_id": "阿科",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-30T06:04:37.422Z",
-      "updated_at": "2026-11-30T06:38:41.383Z"
     },
     {
       "id": "mod-8muesq",
