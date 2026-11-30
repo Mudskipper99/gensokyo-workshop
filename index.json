@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T06:43:22.660Z",
+  "updated_at": "2026-11-30T07:57:09.661Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-lgqoha",
+      "title": "幻想魅力",
+      "version": "v2.4",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "幻想魅力_v2.4\n\n定位：容貌评级与社交魅力 MOD，依赖 Yuri前置的捏人/数值钩子。\n\n作用：\n- 捏人界面新增「容貌评级」\n- 默认 AI 自评，也可手动选 11 档（男女各一套称呼）\n- 每个档位都有实际效果：\n  - 交易价格：+5 约 8.2 折，+4 约 8.8 折，+3 约 9.4 折；负档位会加价\n  - 初次见面正向好感：+5 额外 +3，+4 +2，+3 +1；负档位会扣\n  - 对话中 NPC 会按档位给外貌反馈，初见/换装/展示时不能完全无视\n- 人格魅力（言胆）：\n  - 言胆越高，谈吐/说服/交涉/威慑越强\n  - 言胆 ≥85：初见正向好感额外 +1\n  - 言胆 ≥150：额外 +2\n  - 言胆偏低：表现拘谨、容易被忽视\n  - 安装本 MOD 时言胆上限解锁到 300\n- 倾心追随者：\n  - 解锁条件：容貌 +5，或言胆 ≥110（气场逼人）\n  - 好感必须 >65，最多 5 名\n  - 言胆 ≥110 时邀请门槛降低 5 点，≥150 时降低 10 点\n  - 侍从/女仆/随从/护卫/弟子/庭师/门卫类会主动追随\n  - 其他性格需要玩家邀请，按性格/好感判定是否接受\n  - 接受或拒绝的回应由 AI 按 NPC 人设生成\n  - 追随者自己不会吃醋，也不会让其他 NPC 因她们吃醋\n\n依赖：Yuri前置 v1.11\n加载位置：Yuri大无敌之前",
+      "changelog": "",
+      "filename": "幻想魅力_v2.4.pck",
+      "size": 24798,
+      "sha256": "5817a72c201a0b2c4e372fe227f4d068a909c4127d3dfc2771a7fa852829a7c5",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-lgqoha-v2.4-z616r/mod-lgqoha.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-lgqoha-v2.4-z616r",
+      "release_tag": "mod-mod-lgqoha-v2.4-z616r",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "fantasy_charm.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T12:17:51.328Z",
+      "updated_at": "2026-11-30T07:57:06.782Z"
+    },
     {
       "id": "mod-f9j7tg",
       "title": "东方沙盒_行囊自定义",
@@ -727,41 +763,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T12:18:17.520Z",
       "updated_at": "2026-11-29T12:18:25.793Z"
-    },
-    {
-      "id": "mod-lgqoha",
-      "title": "幻想魅力",
-      "version": "v1.1",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "",
-      "changelog": "",
-      "filename": "幻想魅力_v1.1.pck",
-      "size": 7317,
-      "sha256": "d66dad61b9ecf01c8c136515efac11b66fc47ef6c6f32e4519b7c29ca260ff69",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-lgqoha-v1.1-t1n0i/mod-lgqoha.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-lgqoha-v1.1-t1n0i",
-      "release_tag": "mod-mod-lgqoha-v1.1-t1n0i",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "fantasy_charm.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T12:17:51.328Z",
-      "updated_at": "2026-11-29T12:17:58.062Z"
     },
     {
       "id": "mod-ks21ea",
