@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:45:56.038Z",
+  "updated_at": "2026-11-30T15:47:50.233Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1854,7 +1854,7 @@
       "version": "v1.0",
       "author": "A",
       "category": "gameplay",
-      "description": "优化原版宴会功能",
+      "description": "优化原版宴会功能。提供在各处原版地点和个人私宅开宴会的功能。\n可随时调出MOD菜单，选择宴会规格与是否亲自下厨。\n一键飞鸽传书邀请参加者，不用四处跑动。\n赴宴者开场结算好感增加。",
       "changelog": "",
       "filename": "东方沙盒_幻想乡宴会总管MOD_v1.0.pck",
       "size": 77728,
@@ -1880,7 +1880,8 @@
       "update_key_hash": "9c674ef7322a7cd504d0d8a1150afa88f945b28b8e3a02d848b68821fd5cd482",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:57:07.794Z",
-      "updated_at": "2026-11-28T09:15:27.913Z"
+      "updated_at": "2026-11-30T15:47:50.233Z",
+      "dependencies": []
     },
     {
       "id": "1-2-2-3-mod-7ounya",
