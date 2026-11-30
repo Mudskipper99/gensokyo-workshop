@@ -74,7 +74,7 @@ export async function onRequestGet(context) {
               "Content-Type": "application/octet-stream",
               "Content-Disposition": `attachment; filename="mod.pck"; filename*=UTF-8''${dispName}`,
               "X-Mod-Sha256": mod.sha256 || "",
-              "Cache-Control": "public, max-age=3600",
+              "Cache-Control": "no-store",
             }),
           });
         }

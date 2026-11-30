@@ -1,8 +1,15 @@
 import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { getIndexJson } from "../../_lib/github.js";
+import { getReleaseDownloadCounts, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
 
 export function onRequestOptions() {
   return optionsResponse();
+}
+
+function parseModTimeMs(m) {
+  const raw = String((m && (m.updated_at || m.created_at)) || "").trim();
+  const ts = raw ? Date.parse(raw) : 0;
+  return Number.isFinite(ts) ? ts : 0;
 }
 
 export async function onRequestGet(context) {
@@ -12,46 +19,56 @@ export async function onRequestGet(context) {
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const nocache = reqUrl.searchParams.get("nocache") === "1";
 
-    let data = null;
-    if (token) {
-      try {
-        const res = await getIndexJson(repo, token);
-        data = res.index;
-      } catch {
-        data = null;
-      }
-    }
-
-    if (!data) {
-      try {
-        const rawUrl = `https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`;
-        const resp = await fetch(rawUrl, {
-          headers: {
-            "User-Agent": "gensokyo-workshop-node/1.0",
-            "Cache-Control": "no-cache",
-          },
-        });
-        if (resp.ok) {
-          data = await resp.json();
+    const loadIndex = async () => {
+      let idx = null;
+      if (token) {
+        try {
+          const res = await getIndexJson(repo, token);
+          idx = res.index;
+        } catch {
+          idx = null;
         }
-      } catch {
-        data = null;
       }
-    }
+      if (!idx) {
+        try {
+          const rawUrl = `https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`;
+          const resp = await fetch(rawUrl, {
+            headers: {
+              "User-Agent": "gensokyo-workshop-node/1.0",
+              "Cache-Control": "no-cache",
+            },
+          });
+          if (resp.ok) idx = await resp.json();
+        } catch {
+          idx = null;
+        }
+      }
+      if (!idx || !Array.isArray(idx.mods)) {
+        return { schema_version: 1, updated_at: "", repo, mods: [] };
+      }
+      return idx;
+    };
 
-    if (!data || !Array.isArray(data.mods)) {
-      data = { schema_version: 1, updated_at: "", repo, mods: [] };
-    }
+    const [data, releaseDownloads, statsRes] = await Promise.all([
+      loadIndex(),
+      getReleaseDownloadCounts(repo, token, { forceRefresh: nocache }),
+      getStatsJson(repo, token, { forceRefresh: nocache }),
+    ]);
 
     const q = (reqUrl.searchParams.get("q") || "").trim().toLowerCase();
     const category = (reqUrl.searchParams.get("category") || "").trim().toLowerCase();
     const safety = (reqUrl.searchParams.get("safety") || "").trim().toLowerCase();
+    const sortBy = (reqUrl.searchParams.get("sort") || "").trim().toLowerCase();
 
-    let mods = data.mods.map((m) => {
-      const copy = { ...m };
-      delete copy.update_key_hash;
-      return copy;
-    });
+    let mods = mergeStatsIntoMods(
+      data.mods.map((m) => {
+        const copy = { ...m };
+        delete copy.update_key_hash;
+        return copy;
+      }),
+      releaseDownloads,
+      statsRes && statsRes.stats
+    );
 
     if (q) {
       mods = mods.filter((m) => {
@@ -66,6 +83,14 @@ export async function onRequestGet(context) {
     }
     if (safety === "safe" || safety === "zero_network") {
       mods = mods.filter((m) => m.security_level === "safe" || m.zero_network === true);
+    }
+
+    if (sortBy === "downloads") {
+      mods.sort((a, b) => (b.downloads - a.downloads) || (b.likes - a.likes) || (parseModTimeMs(b) - parseModTimeMs(a)));
+    } else if (sortBy === "likes") {
+      mods.sort((a, b) => (b.likes - a.likes) || (b.downloads - a.downloads) || (parseModTimeMs(b) - parseModTimeMs(a)));
+    } else if (sortBy === "newest") {
+      mods.sort((a, b) => parseModTimeMs(b) - parseModTimeMs(a));
     }
 
     return new Response(

@@ -209,9 +209,63 @@
     .card-filename {
       font-size: 11.5px;
       color: #7a6552;
+      flex: 1;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid rgba(186, 144, 78, 0.48);
+      background: rgba(255, 252, 245, 0.85);
+      color: #6b5848;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .like-btn:hover {
+      border-color: rgba(225, 29, 72, 0.55);
+      color: #e11d48;
+      background: #fff1f2;
+    }
+    .like-btn.is-liked {
+      border-color: rgba(225, 29, 72, 0.55);
+      background: #ffe4e6;
+      color: #be123c;
+    }
+    .like-btn svg, .dl-stat svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .like-btn.is-liked .heart-icon {
+      animation: heartPop 0.28s ease;
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .dl-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #7a624a;
       white-space: nowrap;
     }
     .dl-btn {
@@ -259,6 +313,11 @@
         <option value="overhaul">大型魔改</option>
         <option value="other">其他</option>
       </select>
+      <select id="sortFilter" onchange="renderList()">
+        <option value="newest">🕒 从新到旧</option>
+        <option value="downloads">⬇️ 按下载量排序</option>
+        <option value="likes">❤️ 按点赞量排序</option>
+      </select>
       <label class="chk-safe">
         <input type="checkbox" id="safeOnlyChk" onchange="renderList()" />
         <span>仅看 🟢 零联网绿标</span>
@@ -286,6 +345,57 @@
       other: "其他",
     };
 
+    function getClientId() {
+      try {
+        let cid = localStorage.getItem("gsk_ws_client_id");
+        if (!cid) {
+          cid = "web_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+          localStorage.setItem("gsk_ws_client_id", cid);
+        }
+        return cid;
+      } catch {
+        return "web_anon";
+      }
+    }
+
+    function getLikedMap() {
+      try {
+        const obj = JSON.parse(localStorage.getItem("gsk_ws_liked") || "{}");
+        return obj && typeof obj === "object" ? obj : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function setLikedLocal(modId, liked) {
+      try {
+        const m = getLikedMap();
+        if (liked) m[modId] = true;
+        else delete m[modId];
+        localStorage.setItem("gsk_ws_liked", JSON.stringify(m));
+      } catch {}
+    }
+
+    function fmtCount(n) {
+      const v = Math.max(0, Math.floor(Number(n || 0) || 0));
+      if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, "") + "万";
+      return String(v);
+    }
+
+    function heartSvg(liked) {
+      if (liked) {
+        return `<svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e11d48" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+      }
+      return `<svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+    }
+
+    const DL_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>`;
+
+    function modTimeMs(m) {
+      const t = Date.parse(String((m && (m.updated_at || m.created_at)) || ""));
+      return Number.isFinite(t) ? t : 0;
+    }
+
     function esc(s) {
       return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -312,7 +422,9 @@
     function renderList() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("catFilter").value;
+      const sortBy = (document.getElementById("sortFilter") || {}).value || "newest";
       const safeOnly = document.getElementById("safeOnlyChk").checked;
+      const likedMap = getLikedMap();
       const list = allMods.filter((m) => {
         if (cat !== "all" && String(m.category || "other") !== cat) return false;
         if (safeOnly && m.security_level !== "safe" && !m.zero_network) return false;
@@ -322,6 +434,13 @@
         }
         return true;
       });
+      if (sortBy === "downloads") {
+        list.sort((a, b) => (Number(b.downloads || 0) - Number(a.downloads || 0)) || (Number(b.likes || 0) - Number(a.likes || 0)) || (modTimeMs(b) - modTimeMs(a)));
+      } else if (sortBy === "likes") {
+        list.sort((a, b) => (Number(b.likes || 0) - Number(a.likes || 0)) || (Number(b.downloads || 0) - Number(a.downloads || 0)) || (modTimeMs(b) - modTimeMs(a)));
+      } else {
+        list.sort((a, b) => modTimeMs(b) - modTimeMs(a));
+      }
       const grid = document.getElementById("modsGrid");
       if (!list.length) {
         grid.innerHTML = `<div class="empty">暂无符合条件的 MOD 符卡，欢迎创作者在《东方幻想绘卷框架》内直接投稿分享！</div>`;
@@ -348,6 +467,9 @@
                 : `<span class="dep-chip is-req">🔗 前置：${dt}</span>`;
             }).join("")}${deps.length > 3 ? `<span class="dep-chip">+${deps.length - 3}</span>` : ""}</div>`
           : "";
+        const isLiked = Boolean(likedMap[m.id]);
+        const likes = Math.max(0, Math.floor(Number(m.likes || 0) || 0));
+        const downloads = Math.max(0, Math.floor(Number(m.downloads || 0) || 0));
         return `
           <article class="card">
             <div class="card-top">
@@ -368,11 +490,63 @@
             <div class="caps">${caps}</div>
             <div class="card-foot">
               <span class="card-filename" title="${esc(m.filename)}">${esc(m.filename)}</span>
+              <div class="card-stats">
+                <button type="button" class="like-btn${isLiked ? " is-liked" : ""}" onclick="toggleLike('${esc(m.id)}', this)" title="${isLiked ? "取消点赞" : "点赞"}">
+                  ${heartSvg(isLiked)}<span class="like-num">${fmtCount(likes)}</span>
+                </button>
+                <span class="dl-stat" title="累计下载 ${downloads} 次">${DL_ICON_SVG}<span>${fmtCount(downloads)}</span></span>
+              </div>
               <a class="dl-btn" href="${dlHref}">📥 下载 .pck</a>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    async function toggleLike(modId, btn) {
+      if (!btn || btn.dataset.busy === "1") return;
+      const mod = allMods.find((x) => x.id === modId);
+      if (!mod) return;
+      btn.dataset.busy = "1";
+      const prevLiked = Boolean(getLikedMap()[modId]);
+      const prevLikes = Math.max(0, Math.floor(Number(mod.likes || 0) || 0));
+      const nextLiked = !prevLiked;
+      const optimisticLikes = Math.max(0, prevLikes + (nextLiked ? 1 : -1));
+
+      const applyBtn = (liked, cnt) => {
+        btn.classList.toggle("is-liked", liked);
+        btn.title = liked ? "取消点赞" : "点赞";
+        btn.innerHTML = `${heartSvg(liked)}<span class="like-num">${fmtCount(cnt)}</span>`;
+      };
+
+      mod.likes = optimisticLikes;
+      setLikedLocal(modId, nextLiked);
+      applyBtn(nextLiked, optimisticLikes);
+
+      try {
+        const resp = await fetch("/api/mod_like", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mod_id: modId,
+            client_id: getClientId(),
+            action: nextLiked ? "like" : "unlike",
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || "点赞失败");
+        }
+        mod.likes = Math.max(0, Math.floor(Number(data.likes || 0) || 0));
+        setLikedLocal(modId, Boolean(data.liked));
+        applyBtn(Boolean(data.liked), mod.likes);
+      } catch {
+        mod.likes = prevLikes;
+        setLikedLocal(modId, prevLiked);
+        applyBtn(prevLiked, prevLikes);
+      } finally {
+        btn.dataset.busy = "0";
+      }
     }
 
     function toggleCardDesc(btn) {
