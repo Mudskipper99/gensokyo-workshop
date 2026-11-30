@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T05:01:06.397Z",
+  "updated_at": "2026-11-30T06:02:57.859Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-8muesq",
+      "title": "印记调整",
+      "version": "v1.0",
+      "author": "阿科:33",
+      "category": "utility",
+      "description": "自由调整印记和名声",
+      "changelog": "",
+      "filename": "印记调整MOD_v1.0.pck",
+      "size": 29799,
+      "sha256": "73f5ffe68310b16ae1f44cc134d212e1ae2007f24cb95d061aa900395bbd6d8b",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8muesq-v1.0-v366u/mod-8muesq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-8muesq-v1.0-v366u",
+      "release_tag": "mod-mod-8muesq-v1.0-v366u",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "MemoryHookModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "39f5c71b781c7b12c1cba9577e34cb902a736014b6b984ab7e9ac765e5343e1a",
+      "key_scheme": "author_v2",
+      "author_id": "阿科",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T06:02:46.447Z",
+      "updated_at": "2026-11-30T06:02:54.918Z"
+    },
     {
       "id": "mod-spsyrw",
       "title": "东方沙盒_背包物品介绍",
