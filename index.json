@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:26:31.075Z",
+  "updated_at": "2026-11-30T14:52:44.435Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-koalqg",
+      "title": "东方沙盒_符卡自定义",
+      "version": "v1.0",
+      "author": "盈盈星尘",
+      "category": "gameplay",
+      "description": "按 F2 呼出符卡自定义面板——自由添加、删除符卡，每张符卡都带一段可随时编辑的介绍。",
+      "changelog": "",
+      "filename": "东方沙盒_符卡自定义_v1.0.pck",
+      "size": 25567,
+      "sha256": "86a3bc0b5cb6401db9668e3739622895a9832ed815fb68287d93b0a598639408",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-koalqg-v1.0-e0h1n/mod-koalqg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-koalqg-v1.0-e0h1n",
+      "release_tag": "mod-mod-koalqg-v1.0-e0h1n",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "SpellCardEditorModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "af864e971b85896b19b4ac0889308bbd020b7f962113a2b3632a7c40f3347e07",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T14:52:32.694Z",
+      "updated_at": "2026-11-30T14:52:41.765Z"
+    },
     {
       "id": "mod-rxxuxg",
       "title": "后宫玩法多功能整合MOD",
