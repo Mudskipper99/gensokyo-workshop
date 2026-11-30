@@ -1,8 +1,56 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:51:57.698Z",
+  "updated_at": "2026-11-30T15:55:29.246Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-hxkzsq",
+      "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+      "version": "v0.2",
+      "author": "A",
+      "category": "gameplay",
+      "description": "增加了装备栏、自动检索存档包裹中的装备品、新的采集与锻造系统。\n共包含左右手武器槽位、两个法宝槽位与三个饰品槽位。\n装备可增加原版的五维属性。强烈建议同时下载烈幻入弹幕对决MOD与动态异变MOD，与两者皆有联动。\n不如说本MOD就是为了烈幻入弹幕对决而设计的补强MOD。",
+      "changelog": "",
+      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.2测试版.pck",
+      "size": 237317,
+      "sha256": "431694371e2daa4e6a5d2c9b1bbc8c690e0d2388d011fb5a87c7f74ac39fbf36",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.2-g95rz/mod-hxkzsq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.2-g95rz",
+      "release_tag": "mod-mod-hxkzsq-v0.2-g95rz",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "EquipOverhaulModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 20 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "2510845059f545532f3d24bbc2d485f0f2cac2f7d93902fe2068fb7cc440fc76",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T15:55:09.672Z",
+      "updated_at": "2026-11-30T15:55:26.316Z"
+    },
     {
       "id": "mod-f9j7tg",
       "title": "东方沙盒_行囊自定义",
