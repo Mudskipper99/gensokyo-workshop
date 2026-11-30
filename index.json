@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:33:39.391Z",
+  "updated_at": "2026-11-30T15:33:53.325Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-f9j7tg",
+      "title": "东方沙盒_行囊自定义",
+      "version": "v1.1",
+      "author": "盈盈星尘",
+      "category": "gameplay",
+      "description": "快捷键呼出行囊自定义面板：添加（可附物品简介）、改数、删除全部直接生效，删除不再需要经过 AI 回答，全程不调用任何 API。",
+      "changelog": "",
+      "filename": "东方沙盒_行囊自定义_v1.1.pck",
+      "size": 33699,
+      "sha256": "9400f1e81cc6f95e605da76f19183518d1c19ab24f57e5d6b45796d4b5d9c9fd",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-f9j7tg-v1.1-fhdr9/mod-f9j7tg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-f9j7tg-v1.1-fhdr9",
+      "release_tag": "mod-mod-f9j7tg-v1.1-fhdr9",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ItemEditorModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "c40a5503305090428567bbfc30ddd6311c41b4284253d0bd70a76b96672fd957",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T06:43:08.414Z",
+      "updated_at": "2026-11-30T15:33:50.102Z"
+    },
     {
       "id": "mod-koalqg",
       "title": "东方沙盒_符卡自定义",
@@ -522,42 +558,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T12:17:51.328Z",
       "updated_at": "2026-11-30T08:13:26.551Z"
-    },
-    {
-      "id": "mod-f9j7tg",
-      "title": "东方沙盒_行囊自定义",
-      "version": "v1.0",
-      "author": "盈盈星尘",
-      "category": "gameplay",
-      "description": "按 F1 呼出行囊自定义面板——添加、改数量、删除物品全部立即生效，删除不再需要经过 AI 回答。",
-      "changelog": "",
-      "filename": "东方沙盒_行囊自定义_v1.0.pck",
-      "size": 24644,
-      "sha256": "a0f48a8f8d30e39e772c60622480170edc6ef0b760b5cec68cb7db9d972587ea",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-f9j7tg-v1.0-wj5o1/mod-f9j7tg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-f9j7tg-v1.0-wj5o1",
-      "release_tag": "mod-mod-f9j7tg-v1.0-wj5o1",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "ItemEditorModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "c40a5503305090428567bbfc30ddd6311c41b4284253d0bd70a76b96672fd957",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-30T06:43:08.414Z",
-      "updated_at": "2026-11-30T06:43:20.414Z"
     },
     {
       "id": "mod-geohva",
