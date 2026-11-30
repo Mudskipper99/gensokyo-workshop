@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:03:07.811Z",
+  "updated_at": "2026-11-30T14:13:06.049Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-tycsg",
+      "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+      "version": "v0.5",
+      "author": "A",
+      "category": "utility",
+      "description": "非口胡流的战斗爱好者强推。\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。详细介绍在QQ群压缩文件或游戏内的机制指南页。",
+      "changelog": "",
+      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5测试版.pck",
+      "size": 488018,
+      "sha256": "6a864a44e32ffecf75a0cf93802b775c86bd568d8ce446bb4338d98b55cd26c0",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5-clhqb/1-2-2-3-mod-tycsg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.5-clhqb",
+      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.5-clhqb",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TacticalSpellModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:29:50.701Z",
+      "updated_at": "2026-11-30T14:13:03.084Z"
+    },
     {
       "id": "ai-mod-nxjafg",
       "title": "东方沙盒_AI流式代理净化MOD_测试版",
@@ -1066,40 +1103,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T05:14:46.739Z",
       "updated_at": "2026-11-29T05:15:00.475Z"
-    },
-    {
-      "id": "1-2-2-3-mod-tycsg",
-      "title": "创作接口更新_烈幻入符卡对决MOD_测试版",
-      "version": "v0.3",
-      "author": "A",
-      "category": "utility",
-      "description": "非口胡流的战斗爱好者强推。\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。详细介绍在QQ群压缩文件或游戏内的机制指南页。",
-      "changelog": "",
-      "filename": "创作接口更新_烈幻入符卡对决MOD_v0.3测试版.pck",
-      "size": 459358,
-      "sha256": "1b11461656cea943f1e786fb30689f1eb7930d38d8dbf27f5cc89ad9143a2475",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.3-dwukq/1-2-2-3-mod-tycsg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.3-dwukq",
-      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.3-dwukq",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "TacticalSpellModUI.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:29:50.701Z",
-      "updated_at": "2026-11-29T05:14:20.312Z"
     },
     {
       "id": "mod-tvkl5w",
