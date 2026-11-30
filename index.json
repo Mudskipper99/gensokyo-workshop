@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:47:50.233Z",
+  "updated_at": "2026-11-30T15:50:37.184Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1889,7 +1889,7 @@
       "version": "v1.1",
       "author": "A",
       "category": "gameplay",
-      "description": "增加伴侣的逆推机制",
+      "description": "增加伴侣的逆推机制。\n已将不同的角色按原版分类为不同精怪，欲望上升的速率不同。\n若不进行生命大和谐，第二日则会积攒欲望，随阶段不同，将会有不同演绎。\n直到……欲望爆条……请见证最疯狂的压抑。\n可能导致体力条变为负数，请放心，这是正常机制。",
       "changelog": "",
       "filename": "东方沙盒_伴侣思慕与逆推MOD_v1.1.pck",
       "size": 67111,
@@ -1915,7 +1915,8 @@
       "update_key_hash": "48ca64c4d80a1a652cd519f69b092d30f8839343239b3eab3ed361f0f8d0f2d7",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:55:08.855Z",
-      "updated_at": "2026-11-28T08:55:22.958Z"
+      "updated_at": "2026-11-30T15:50:37.184Z",
+      "dependencies": []
     },
     {
       "id": "mod-jflnq",
