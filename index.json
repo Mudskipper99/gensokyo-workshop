@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:55:29.246Z",
+  "updated_at": "2026-11-30T15:59:46.978Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1090,7 +1090,7 @@
       "version": "v0.5",
       "author": "A",
       "category": "utility",
-      "description": "实测节省五成以上的TOKEN消耗。提高三倍以上的响应速度。\n对演出的负面影响待观察。\n作者的体感为：没有影响。",
+      "description": "通过提供本地化的情绪总结、非重要过场的景色演出、以及各种各样作者也数不出来的节流措施。\n实测节省五成以上的TOKEN消耗。提高三倍以上的响应速度。\n对演出的负面影响待观察。\n作者的体感为：基本没有影响。如果你能感受到，每个角色立绘演出（黄昏绘版本）从一百余张以上的细腻立绘差分变成了二十张左右的没那么细腻的表情差分，其实也很细腻啦，信我，你试不出来的，不如省些真金白银。",
       "changelog": "",
       "filename": "东方沙盒_Token节流与缓存优化MOD_v0.5测试版.pck",
       "size": 194211,
@@ -1116,7 +1116,7 @@
       "update_key_hash": "b81b08544cec413f66e4e4e4e3dcd37bf9d59ff532652428f79e3e93b1eca1c2",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:26:35.420Z",
-      "updated_at": "2026-11-30T15:41:26.159Z",
+      "updated_at": "2026-11-30T15:59:46.978Z",
       "dependencies": []
     },
     {
