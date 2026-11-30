@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:34:38.696Z",
+  "updated_at": "2026-11-30T13:03:07.811Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -492,7 +492,7 @@
       "version": "v1.0",
       "author": "阿科:33",
       "category": "utility",
-      "description": "",
+      "description": "即时修改醋意与伴侣怀孕情况",
       "changelog": "",
       "filename": "醋意与伴侣怀孕MOD_v1.0.pck",
       "size": 54531,
@@ -520,7 +520,7 @@
       "author_id": "阿科",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T06:39:29.167Z",
-      "updated_at": "2026-11-30T06:39:37.014Z"
+      "updated_at": "2026-11-30T13:03:07.811Z"
     },
     {
       "id": "mod-mlinjg",
