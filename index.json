@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T09:46:01.748Z",
+  "updated_at": "2026-11-30T09:55:11.702Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -765,40 +765,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T12:19:59.447Z",
       "updated_at": "2026-11-29T12:20:07.645Z"
-    },
-    {
-      "id": "ai-54hliq",
-      "title": "AI输入语义",
-      "version": "v1.4",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "",
-      "changelog": "",
-      "filename": "AI输入语义_v1.4.pck",
-      "size": 6868,
-      "sha256": "d656dabb1f57962a53de7744fce3d521e58558be1a758560e199f27abc3b68dc",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-54hliq-v1.4-t28ku/ai-54hliq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-54hliq-v1.4-t28ku",
-      "release_tag": "mod-ai-54hliq-v1.4-t28ku",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "input_semantics.gd"
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T12:18:17.520Z",
-      "updated_at": "2026-11-29T12:18:25.793Z"
     },
     {
       "id": "mod-vvu92a",
