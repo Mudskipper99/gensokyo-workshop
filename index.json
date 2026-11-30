@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T09:55:11.702Z",
+  "updated_at": "2026-11-30T09:55:19.876Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -647,42 +647,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T14:29:43.951Z",
       "updated_at": "2026-11-29T14:29:53.113Z"
-    },
-    {
-      "id": "mod-a3l9qg",
-      "title": "大地图移动",
-      "version": "v2.1",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "",
-      "changelog": "",
-      "filename": "大地图移动_v2.1.pck",
-      "size": 6985,
-      "sha256": "e0d400805c007098c1d466b99c598b2a087f44a442a504987e5387d24e6417e1",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-a3l9qg-v2.1-wns6x/mod-a3l9qg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-a3l9qg-v2.1-wns6x",
-      "release_tag": "mod-mod-a3l9qg-v2.1-wns6x",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "map_move_mod.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T12:19:35.910Z",
-      "updated_at": "2026-11-29T13:59:09.941Z"
     },
     {
       "id": "mod-xbmwqq",
