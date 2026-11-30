@@ -1,8 +1,54 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T09:55:26.636Z",
+  "updated_at": "2026-11-30T09:56:25.504Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-dyb1mw",
+      "title": "AI输入语义",
+      "version": "v1.4",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "AI输入语义_v1.4\n\n定位：玩家输入分类 MOD，依赖 Yuri前置的 mod_api。\n\n作用：\n- 没括号 = 旁白 / 动作\n- 「」或『』内 = 说出口的台词\n- （）或 () 内 = 心里话，NPC 默认听不到\n- 发送前把输入拆成旁白 / 心里话 / 台词三类交给 AI\n- 本回合没有说话时，要求 NPC 不开口回应、不复述旁白词句\n- 历史记录保存玩家原文，不保存分类标注\n\n依赖：Yuri前置（mod_api）\n加载位置：最前",
+      "changelog": "",
+      "filename": "AI输入语义_v1.4.pck",
+      "size": 6868,
+      "sha256": "d656dabb1f57962a53de7744fce3d521e58558be1a758560e199f27abc3b68dc",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-dyb1mw-v1.4-3fepj/ai-dyb1mw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-dyb1mw-v1.4-3fepj",
+      "release_tag": "mod-ai-dyb1mw-v1.4-3fepj",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "input_semantics.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "yuri-dfggqg",
+          "title": "Yuri前置",
+          "autoloads": [
+            "mod_api.gd"
+          ],
+          "required": true,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T09:56:14.732Z",
+      "updated_at": "2026-11-30T09:56:22.798Z"
+    },
     {
       "id": "mod-rxxuxg",
       "title": "后宫玩法多功能整合MOD",
