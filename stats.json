@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T16:21:23.736Z",
+  "updated_at": "2026-11-30T16:21:34.586Z",
   "likes": {
     "mod-vymxmw": {
       "count": 2,
@@ -10,10 +10,11 @@
       ]
     },
     "token-mod-psqgow": {
-      "count": 2,
+      "count": 3,
       "voters": [
         "343de2fd8d44c282",
-        "6b815979d6cfb905"
+        "6b815979d6cfb905",
+        "edfcf84fa4353170"
       ]
     },
     "mod-nzrmnw": {
