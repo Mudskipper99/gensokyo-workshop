@@ -1,8 +1,46 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T01:11:49.164Z",
+  "updated_at": "2026-11-30T01:12:03.422Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-mq0b8a",
+      "title": "角色编辑修订版1.0",
+      "version": "v1.0",
+      "author": "风见幽香（守序善）",
+      "category": "gameplay",
+      "description": "增加游戏中直接编辑角色，快速返回创建角色页面",
+      "changelog": "",
+      "filename": "角色编辑修订版1.0.pck",
+      "size": 1405413,
+      "sha256": "dc1c89c7fbd624ae995eb65b2dc24c50f8059a97afa0da8bb16299d2d91c6052",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-mq0b8a-v1.0-kp2ff/mod-mq0b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-mq0b8a-v1.0-kp2ff",
+      "release_tag": "mod-mod-mq0b8a-v1.0-kp2ff",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "RecreateCharModUI.gd",
+        "AnkaModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 8 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "5a2a3d20cd26d7e630887f00749c2f071a407d0fc9175fe643d6c6aaeba6f432",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "",
+      "created_at": "2026-11-28T10:14:54.247Z",
+      "updated_at": "2026-11-30T01:12:00.758Z"
+    },
     {
       "id": "mod-kx8og",
       "title": "主界面兼容补丁",
@@ -650,43 +688,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T03:34:15.366Z",
       "updated_at": "2026-11-29T11:20:07.344Z"
-    },
-    {
-      "id": "mod-mq0b8a",
-      "title": "角色编辑修订版1.0",
-      "version": "v1.0",
-      "author": "风见幽香（守序善）",
-      "category": "gameplay",
-      "description": "增加游戏中直接编辑角色，快速返回创建角色页面",
-      "changelog": "",
-      "filename": "角色编辑修订版1.0.pck",
-      "size": 1382071,
-      "sha256": "b0f4a7d4c0c3ea4ad3bb7e62e334428e7a9195ad24ed5542d37f0f914f0c5d6b",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-mq0b8a-v1.0-prizn/mod-mq0b8a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-mq0b8a-v1.0-prizn",
-      "release_tag": "mod-mod-mq0b8a-v1.0-prizn",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "RecreateCharModUI.gd",
-        "AnkaModUI.gd"
-      ],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 7 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "5a2a3d20cd26d7e630887f00749c2f071a407d0fc9175fe643d6c6aaeba6f432",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "",
-      "created_at": "2026-11-28T10:14:54.247Z",
-      "updated_at": "2026-11-29T10:46:07.410Z"
     },
     {
       "id": "mod-4lkqya",
