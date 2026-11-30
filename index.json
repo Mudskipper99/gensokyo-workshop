@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:50:37.184Z",
+  "updated_at": "2026-11-30T15:51:57.698Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1820,7 +1820,7 @@
       "version": "v1.0",
       "author": "A",
       "category": "gameplay",
-      "description": "丰富人物关系，增加非伴侣高好感NPC的终局关系确认",
+      "description": "丰富人物关系，增加非伴侣高好感NPC的终局关系确认。\n作为纯爱党，你是否厌倦了恩师、挚友、好兄弟（？）的莫名其妙醋意？\n通过此MOD可以将其快速设定为恋人以外的亲密关系，并避免醋意上升，杜绝吃醋演出。",
       "changelog": "",
       "filename": "东方沙盒_至亲羁绊MOD_v1.0.pck",
       "size": 45453,
@@ -1846,7 +1846,8 @@
       "update_key_hash": "2f7ab6ea48bdfa3d49e06e2c4c52f5c5f7ddbd1bcf0304abc757ed6eca1140c0",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:21:51.207Z",
-      "updated_at": "2026-11-28T09:22:05.191Z"
+      "updated_at": "2026-11-30T15:51:57.698Z",
+      "dependencies": []
     },
     {
       "id": "1-2-2-3-mod-neebzq",
