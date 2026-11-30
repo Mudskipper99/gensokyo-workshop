@@ -4,8 +4,9 @@ const API_BASE = "https://api.github.com";
 export const STATS_BRANCH = "workshop-stats";
 export const STATS_FILE = "stats.json";
 
-const RELEASE_DL_TTL_MS = 60 * 1000;
-const STATS_CACHE_TTL_MS = 15 * 1000;
+const RELEASE_DL_TTL_MS = 180 * 1000;
+const RELEASE_DL_STALE_MAX_MS = 300 * 1000;
+const STATS_CACHE_TTL_MS = 10 * 1000;
 
 const _releaseDlCache = new Map(); // repo -> { ts, counts }
 const _statsCache = new Map(); // repo -> { ts, stats, sha }
@@ -102,11 +103,15 @@ export function aggregateReleaseDownloads(releases, knownModIds = []) {
   const knownSet = new Set(Array.isArray(knownModIds) ? knownModIds.filter(Boolean) : []);
   // Sort known ids longest-first so prefix matching mod-<id>- never collides with shorter prefixes
   const knownList = Array.from(knownSet).sort((a, b) => b.length - a.length);
+  const seenReleaseKeys = new Set();
 
   for (const rel of Array.isArray(releases) ? releases : []) {
     if (!rel || rel.draft) continue;
     const tag = String(rel.tag_name || "");
     if (!tag.startsWith("mod-")) continue;
+    const dedupKey = rel.id != null ? `id:${rel.id}` : `tag:${tag}`;
+    if (seenReleaseKeys.has(dedupKey)) continue;
+    seenReleaseKeys.add(dedupKey);
 
     for (const asset of Array.isArray(rel.assets) ? rel.assets : []) {
       const aname = String(asset && asset.name || "").trim();
@@ -137,26 +142,57 @@ export function aggregateReleaseDownloads(releases, knownModIds = []) {
 export async function getReleaseDownloadCounts(repo, token, { forceRefresh = false, knownModIds = [] } = {}) {
   const now = Date.now();
   const cached = _releaseDlCache.get(repo);
-  if (!forceRefresh && cached && now - cached.ts < RELEASE_DL_TTL_MS) {
-    return cached.counts;
+  if (cached) {
+    const age = now - cached.ts;
+    if (!forceRefresh && age < RELEASE_DL_TTL_MS) {
+      return cached.counts;
+    }
+    // Even on nocache=1 (e.g. user clicked refresh for new likes/mods), reuse recent release counts
+    // if fresh enough (< 5 min) so /api/mods stays fast and never hits client 12s timeout
+    if (forceRefresh && age < RELEASE_DL_STALE_MAX_MS && Object.keys(cached.counts).length > 0) {
+      return cached.counts;
+    }
   }
 
   try {
-    const allReleases = [];
-    for (let page = 1; page <= 6; page += 1) {
-      const pageItems = await ghJson(
+    const fetchPage = async (page) => {
+      const items = await ghJson(
         `${API_BASE}/repos/${repo}/releases?per_page=100&page=${page}`,
         token,
         {},
-        9000
+        7500
       );
-      if (!Array.isArray(pageItems) || pageItems.length === 0) break;
-      allReleases.push(...pageItems);
-      if (pageItems.length < 100) break;
+      return Array.isArray(items) ? items : [];
+    };
+
+    // Fetch pages 1 & 2 in parallel (covers up to 200 releases in a single RTT instead of 2 serial RTTs!)
+    const [p1, p2] = await Promise.all([
+      fetchPage(1),
+      fetchPage(2).catch(() => []),
+    ]);
+    const allReleases = p1.length < 100 ? [...p1] : [...p1, ...p2];
+
+    if (p1.length === 100 && p2.length === 100) {
+      const [p3, p4] = await Promise.all([
+        fetchPage(3).catch(() => []),
+        fetchPage(4).catch(() => []),
+      ]);
+      allReleases.push(...p3, ...p4);
+      if (p4.length === 100) {
+        const [p5, p6] = await Promise.all([
+          fetchPage(5).catch(() => []),
+          fetchPage(6).catch(() => []),
+        ]);
+        allReleases.push(...p5, ...p6);
+      }
     }
+
     const counts = aggregateReleaseDownloads(allReleases, knownModIds);
-    _releaseDlCache.set(repo, { ts: now, counts });
-    return counts;
+    if (Object.keys(counts).length > 0 || !cached) {
+      _releaseDlCache.set(repo, { ts: now, counts });
+      return counts;
+    }
+    return cached.counts;
   } catch {
     return cached ? cached.counts : {};
   }
@@ -295,7 +331,7 @@ export async function mutateStatsJson(repo, token, mutateFn, commitMessage = "Up
   }
 
   let lastErr = null;
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
     const { stats, sha } = await getStatsJson(repo, token, { forceRefresh: true });
     const draft = normalizeStats(JSON.parse(JSON.stringify(stats)));
     const result = mutateFn(draft);
@@ -308,7 +344,7 @@ export async function mutateStatsJson(repo, token, mutateFn, commitMessage = "Up
         _statsCache.set(repo, { ts: Date.now(), stats: draft, sha: initRes.sha });
         return { stats: draft, result };
       }
-      // Branch appeared concurrently; retry with fresh GET
+      await new Promise((r) => setTimeout(r, 120 + Math.floor(Math.random() * 180)));
       continue;
     }
 
@@ -333,7 +369,8 @@ export async function mutateStatsJson(repo, token, mutateFn, commitMessage = "Up
       return { stats: draft, result };
     } catch (err) {
       lastErr = err;
-      if (err && (err.status === 409 || err.status === 422) && attempt < 4) {
+      if (err && (err.status === 409 || err.status === 422) && attempt < 6) {
+        await new Promise((r) => setTimeout(r, 120 + Math.floor(Math.random() * 200)));
         continue;
       }
       throw err;

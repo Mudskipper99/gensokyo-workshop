@@ -503,6 +503,8 @@
       }).join("");
     }
 
+    let _webLikeQueue = Promise.resolve();
+
     async function toggleLike(modId, btn) {
       if (!btn || btn.dataset.busy === "1") return;
       const mod = allMods.find((x) => x.id === modId);
@@ -523,30 +525,34 @@
       setLikedLocal(modId, nextLiked);
       applyBtn(nextLiked, optimisticLikes);
 
-      try {
-        const resp = await fetch("/api/mod_like", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            mod_id: modId,
-            client_id: getClientId(),
-            action: nextLiked ? "like" : "unlike",
-          }),
-        });
-        const data = await resp.json();
-        if (!resp.ok || !data || !data.ok) {
-          throw new Error((data && data.error) || "点赞失败");
+      const runTask = async () => {
+        try {
+          const resp = await fetch("/api/mod_like", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mod_id: modId,
+              client_id: getClientId(),
+              action: nextLiked ? "like" : "unlike",
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || "点赞失败");
+          }
+          mod.likes = Math.max(0, Math.floor(Number(data.likes || 0) || 0));
+          setLikedLocal(modId, Boolean(data.liked));
+          applyBtn(Boolean(data.liked), mod.likes);
+        } catch {
+          mod.likes = prevLikes;
+          setLikedLocal(modId, prevLiked);
+          applyBtn(prevLiked, prevLikes);
+        } finally {
+          btn.dataset.busy = "0";
         }
-        mod.likes = Math.max(0, Math.floor(Number(data.likes || 0) || 0));
-        setLikedLocal(modId, Boolean(data.liked));
-        applyBtn(Boolean(data.liked), mod.likes);
-      } catch {
-        mod.likes = prevLikes;
-        setLikedLocal(modId, prevLiked);
-        applyBtn(prevLiked, prevLikes);
-      } finally {
-        btn.dataset.busy = "0";
-      }
+      };
+
+      _webLikeQueue = _webLikeQueue.then(runTask, runTask);
     }
 
     function toggleCardDesc(btn) {
