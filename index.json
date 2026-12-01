@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T06:08:18.872Z",
+  "updated_at": "2026-12-01T08:19:56.758Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-pfryq",
+      "title": "更合理的经验加成",
+      "version": "v1.2",
+      "author": "金桔柠檬",
+      "category": "gameplay",
+      "description": "给《东方幻想沙盒》的五种能力加一条真正有意义的成长线：跟对师傅、说对话、喝药水，有经验加成。\n核心公式\n最终经验 = 基础经验 ×（师傅 + 崭露 + 察言观色，加算）× 经验药水 × 灵光一现\n例：基础 2 点体魄，喝药水（×2）、找红美铃切磋（师傅 ×5）、当天灵光体魄（+50%）→ 2×2×5×1.5 = 30 点。\n① 好的师傅\n每个角色都有 1~2 项特长，只有练对方向才有加成。\n红美铃=体魄｜帕秋莉=灵魔·学艺｜妖梦=厨艺·体魄｜咲夜=厨艺·学艺｜慧音、可教言胆……\n行动里带「修炼 / 请教 / 切磋 / 弹幕对决」等词才判定，每人每天最多当 3 次师傅，同回合两项能力命中同一人只算 1 次。\n好感度要大于10\n② 巧言​\n· 崭露：第一次遇到某个角色，或与某人的关系升级（恋人 / 知己 / 家人等），获得 5 回合言胆 ×5。离开该角色或跨天即结束。\n· 察言观色：面对 T0 / T1 级角色，或好感为负的角色，言胆 ×5（负好感取 3 倍，不叠乘）。\n　好感 >50 不再触发；玩家自身实力到 T2 后整体关闭——变强了就不怕了。\n③ 灵光一现\n每天睡醒 30% 概率随机点亮一种能力（体魄 / 灵魔 / 学艺 / 言胆 / 厨艺），当天该能力经验 +50%，次日失效，触发有提示。\n④ 经验药水\n· 魔理沙每天 50% 概率进货 1~3 瓶，200 文/瓶，卖完为止。",
+      "changelog": "",
+      "filename": "东方沙盒_更好的经验加成MOD_v1.2.pck",
+      "size": 87998,
+      "sha256": "3468406b5df87174090e3c141c54d10f6e2ec5ae76810ee481f0aa96df5df4f3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pfryq-v1.2-ff6xg/mod-pfryq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pfryq-v1.2-ff6xg",
+      "release_tag": "mod-mod-pfryq-v1.2-ff6xg",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ExpBoostModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "c3dbb0fad23af218fc115466a91dfc1f584a636073385574f315ffc4f26cf56e",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T14:29:43.951Z",
+      "updated_at": "2026-12-01T08:19:54.248Z"
+    },
     {
       "id": "mod-rxxuxg",
       "title": "后宫玩法多功能整合MOD",
@@ -419,42 +455,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:29:50.701Z",
       "updated_at": "2026-11-30T16:41:08.386Z"
-    },
-    {
-      "id": "mod-pfryq",
-      "title": "更合理的经验加成",
-      "version": "v1.1",
-      "author": "金桔柠檬",
-      "category": "gameplay",
-      "description": "给《东方幻想沙盒》的五种能力加一条真正有意义的成长线：跟对师傅、说对话、喝药水，有经验加成。\n核心公式\n最终经验 = 基础经验 ×（师傅 + 崭露 + 察言观色，加算）× 经验药水 × 灵光一现\n例：基础 2 点体魄，喝药水（×2）、找红美铃切磋（师傅 ×5）、当天灵光体魄（+50%）→ 2×2×5×1.5 = 30 点。\n① 好的师傅\n每个角色都有 1~2 项特长，只有练对方向才有加成。\n红美铃=体魄｜帕秋莉=灵魔·学艺｜妖梦=厨艺·体魄｜咲夜=厨艺·学艺｜慧音、可教言胆……\n行动里带「修炼 / 请教 / 切磋 / 弹幕对决」等词才判定，每人每天最多当 3 次师傅，同回合两项能力命中同一人只算 1 次。\n好感度要大于10\n② 巧言​\n· 崭露：第一次遇到某个角色，或与某人的关系升级（恋人 / 知己 / 家人等），获得 5 回合言胆 ×5。离开该角色或跨天即结束。\n· 察言观色：面对 T0 / T1 级角色，或好感为负的角色，言胆 ×5（负好感取 3 倍，不叠乘）。\n　好感 >50 不再触发；玩家自身实力到 T2 后整体关闭——变强了就不怕了。\n③ 灵光一现\n每天睡醒 30% 概率随机点亮一种能力（体魄 / 灵魔 / 学艺 / 言胆 / 厨艺），当天该能力经验 +50%，次日失效，触发有提示。\n④ 经验药水\n· 魔理沙每天 50% 概率进货 1~3 瓶，200 文/瓶，卖完为止。",
-      "changelog": "",
-      "filename": "东方沙盒_更好的经验加成MOD_v1.1.pck",
-      "size": 81081,
-      "sha256": "b743c2a5583c050df70750b24cd6498c94b2fa3d6326b7bba16e6cb9a1f3a5d9",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pfryq-v1.1-55mlq/mod-pfryq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pfryq-v1.1-55mlq",
-      "release_tag": "mod-mod-pfryq-v1.1-55mlq",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "ExpBoostModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "c3dbb0fad23af218fc115466a91dfc1f584a636073385574f315ffc4f26cf56e",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T14:29:43.951Z",
-      "updated_at": "2026-11-30T10:53:37.990Z"
     },
     {
       "id": "mod-vpgkzq",
