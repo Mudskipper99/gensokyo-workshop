@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T09:46:42.006Z",
+  "updated_at": "2026-12-01T10:43:43.881Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-mod-nxjafg",
+      "title": "东方沙盒_AI流式代理净化MOD_测试版hotfix",
+      "version": "V0.3.0",
+      "author": "清影",
+      "category": "gameplay",
+      "description": "V0.3.0 重点提升多 MOD 场景下的兼容性与使用体验。新增兼容字段注册库和其他 AI 代理让权机制；修复普通文本被误报为 JSON 错误的问题；增强未知 MOD 字段、专属立绘和隐藏场景数据的保留能力；设置窗口增加固定操作栏、未保存提醒和更清晰的诊断导出信息。首次升级会执行一次低消耗默认策略迁移，后续不会重复覆盖玩家设置。\n更新内容\n- 新增外置兼容字段注册库，支持记录 MOD 字段路径、类型与处理策略，不保存正文和 API Key。\n- 检测到游戏 API 已被其他 AI 代理接管时，默认暂停本 MOD，不抢占游戏 API，也不会形成代理环。\n- 普通非 JSON 文本响应原样透传，不再被误计为回合 JSON 异常。\n- finish_reason=length 单独标记为输出预算耗尽，避免与 JSON 协议损坏混淆。\n- 保留社区 MOD 的导演备注、对象型立绘、隐藏场景状态及未知扩展字段。\n- 立绘修复继续遵循“不根据历史猜人”，不会把禁用角色等 MOD 移除的角色重新补回。\n- 首次升级执行一次性默认策略迁移，降低额外模型请求和 token 消耗。\n- 设置窗口的保存、取消、停止、诊断导出等按钮固定在底部。\n- 新增未保存提示、关闭前确认、上次保存时间、仅保存和保存并重启操作。\n- 诊断导出后显示文件名、大小、完整路径和所在目录，并保留最近导出记录。\n- 优化长正文下的重复检查性能。约 59KB 流式正文、120 个请求扩展字段、80 个响应扩展字段和 64 个对象型立绘扩展的模拟测试由约 37 秒降至约 8.2 秒。\n- 保留端口自动避让、游戏 API 自动同步、碎片化 HTTP/SSE 处理、24MB 响应上限和正文换行修复。",
+      "changelog": "",
+      "filename": "东方沙盒_AI流式代理净化MOD_V0.3.0测试版.pck",
+      "size": 312780,
+      "sha256": "797efe7e3ce12b1dc0ecd07aae8366beac50a73d572ff8dc03a9149992b3904c",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.0-kk3af/ai-mod-nxjafg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.3.0-kk3af",
+      "release_tag": "mod-ai-mod-nxjafg-V0.3.0-kk3af",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "THAIProxyModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
+      "key_scheme": "author_v2",
+      "author_id": "清影",
+      "reviewer_note": "",
+      "created_at": "2026-11-30T11:51:04.166Z",
+      "updated_at": "2026-12-01T10:43:40.912Z"
+    },
     {
       "id": "yuri-dfggqg",
       "title": "Yuri前置",
@@ -413,42 +449,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T09:45:48.199Z",
       "updated_at": "2026-12-01T04:28:43.180Z"
-    },
-    {
-      "id": "ai-mod-nxjafg",
-      "title": "东方沙盒_AI流式代理净化MOD_测试版hotfix",
-      "version": "V0.2.3hotfix",
-      "author": "清影",
-      "category": "gameplay",
-      "description": "V0.2.3 聚焦性能、请求兼容、JSON 复审策略、端口冲突避让、正文格式保留和窗口使用体验。\n## 更新日志摘要\n\n- 修复：采样增强不再覆盖游戏已有参数，提示词消息和其他请求字段与采样处理隔离。\n- 修复：严格去重与高重复续写冲突，改为先判断原始正文，再决定续写或去重。\n- 优化：重复相似度算法减少临时分配，120 条历史 + 80 句正文压测约从 `0.531s` 降至 `0.209s`。\n- 加固：流式响应增加 24MB 安全上限，并覆盖碎片化 HTTP/SSE 输入。\n- 体验：复审默认关闭、异常累计提示、端口自动避让、窗口拖动缩放、人工修改后可选复审。\n- MOD 读取本地请求并转发认证头，因此游戏框架的静态安全审计可能显示“高风险”。这是代理功能的必要权限，不表示存在隐藏下载或外部进程。\n- 热修：端口打架修复（默认使用 31845，不再使用容易冲突的 8045；如果新端口也被占用，会继续向后寻找最多 32 个可用端口）",
-      "changelog": "",
-      "filename": "东方沙盒_AI流式代理净化MOD_V0.2.3测试版hotfix.pck",
-      "size": 300712,
-      "sha256": "91b2b8ea9ef1e64b3d2ae418e64c40003e3db0a6691d57ff27a9033a2e2b05a3",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.2.3hotfix-2nm2g/ai-mod-nxjafg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.2.3hotfix-2nm2g",
-      "release_tag": "mod-ai-mod-nxjafg-V0.2.3hotfix-2nm2g",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "THAIProxyModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 4 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
-      "key_scheme": "author_v2",
-      "author_id": "清影",
-      "reviewer_note": "",
-      "created_at": "2026-11-30T11:51:04.166Z",
-      "updated_at": "2026-12-01T02:22:32.093Z"
     },
     {
       "id": "mod-tfmzha",
