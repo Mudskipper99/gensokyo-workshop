@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T02:13:28.360Z",
+  "updated_at": "2026-12-01T02:22:35.398Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-mod-nxjafg",
+      "title": "东方沙盒_AI流式代理净化MOD_测试版hotfix",
+      "version": "V0.2.3hotfix",
+      "author": "清影",
+      "category": "gameplay",
+      "description": "V0.2.3 聚焦性能、请求兼容、JSON 复审策略、端口冲突避让、正文格式保留和窗口使用体验。\n## 更新日志摘要\n\n- 修复：采样增强不再覆盖游戏已有参数，提示词消息和其他请求字段与采样处理隔离。\n- 修复：严格去重与高重复续写冲突，改为先判断原始正文，再决定续写或去重。\n- 优化：重复相似度算法减少临时分配，120 条历史 + 80 句正文压测约从 `0.531s` 降至 `0.209s`。\n- 加固：流式响应增加 24MB 安全上限，并覆盖碎片化 HTTP/SSE 输入。\n- 体验：复审默认关闭、异常累计提示、端口自动避让、窗口拖动缩放、人工修改后可选复审。\n- MOD 读取本地请求并转发认证头，因此游戏框架的静态安全审计可能显示“高风险”。这是代理功能的必要权限，不表示存在隐藏下载或外部进程。\n- 热修：端口打架修复（默认使用 31845，不再使用容易冲突的 8045；如果新端口也被占用，会继续向后寻找最多 32 个可用端口）",
+      "changelog": "",
+      "filename": "东方沙盒_AI流式代理净化MOD_V0.2.3测试版hotfix.pck",
+      "size": 300712,
+      "sha256": "91b2b8ea9ef1e64b3d2ae418e64c40003e3db0a6691d57ff27a9033a2e2b05a3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.2.3hotfix-2nm2g/ai-mod-nxjafg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.2.3hotfix-2nm2g",
+      "release_tag": "mod-ai-mod-nxjafg-V0.2.3hotfix-2nm2g",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "THAIProxyModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 4 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
+      "key_scheme": "author_v2",
+      "author_id": "清影",
+      "reviewer_note": "",
+      "created_at": "2026-11-30T11:51:04.166Z",
+      "updated_at": "2026-12-01T02:22:32.093Z"
+    },
     {
       "id": "mod-tfmzha",
       "title": "东方沙盒_背包物品介绍",
@@ -190,42 +226,6 @@
       "reviewer_note": "",
       "created_at": "2026-11-30T16:55:45.061Z",
       "updated_at": "2026-11-30T17:25:29.329Z"
-    },
-    {
-      "id": "ai-mod-nxjafg",
-      "title": "东方沙盒_AI流式代理净化MOD_测试版",
-      "version": "V0.2.3",
-      "author": "清影",
-      "category": "gameplay",
-      "description": "V0.2.3 聚焦性能、请求兼容、JSON 复审策略、端口冲突避让、正文格式保留和窗口使用体验。\n## 更新日志摘要\n\n- 修复：采样增强不再覆盖游戏已有参数，提示词消息和其他请求字段与采样处理隔离。\n- 修复：严格去重与高重复续写冲突，改为先判断原始正文，再决定续写或去重。\n- 优化：重复相似度算法减少临时分配，120 条历史 + 80 句正文压测约从 `0.531s` 降至 `0.209s`。\n- 加固：流式响应增加 24MB 安全上限，并覆盖碎片化 HTTP/SSE 输入。\n- 体验：复审默认关闭、异常累计提示、端口自动避让、窗口拖动缩放、人工修改后可选复审。",
-      "changelog": "",
-      "filename": "东方沙盒_AI流式代理净化MOD_V0.2.3测试版.pck",
-      "size": 299400,
-      "sha256": "91ef77c6163df591f54115888f612cad3161241d1772060c0ad8a11f9bbbc7ec",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.2.3-jfpf9/ai-mod-nxjafg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.2.3-jfpf9",
-      "release_tag": "mod-ai-mod-nxjafg-V0.2.3-jfpf9",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "THAIProxyModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 4 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
-      "key_scheme": "author_v2",
-      "author_id": "清影",
-      "reviewer_note": "",
-      "created_at": "2026-11-30T11:51:04.166Z",
-      "updated_at": "2026-11-30T17:24:30.477Z"
     },
     {
       "id": "mod-hxkzsq",
