@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T02:09:26.008Z",
+  "updated_at": "2026-12-01T02:13:28.360Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-tfmzha",
+      "title": "东方沙盒_背包物品介绍",
+      "version": "v1.9",
+      "author": "盈盈星尘",
+      "category": "gameplay",
+      "description": "1. 当背包（行囊）里生成新物品时，屏幕左侧弹出提示；点左侧悬浮「🎒 行囊」按钮展开面板：\n    单击任意物品弹出介绍卡（名称 / 分类图标+分类名 / 一句话介绍）；\n    未点开看过的新物品带 🆕 标记；按钮可拖动，位置与标记自动保存。\n2. 本mod需要调动API，如果不想用API可以使用我的另一个mod「行囊自定义 MOD」\n3. 与「行囊自定义 MOD」双向互通：玩家在那里手写的物品简介会自动显示在本面板\n  （优先级：玩家手写简介 > AI 生成简介 > 内置文案）；面板打开时每 2 秒自动同步。\n    设置区翻页：⚙️ 生成设置 / 🔌 API设置 两页切换，界面不再过长。",
+      "changelog": "",
+      "filename": "东方沙盒_背包物品介绍_v1.9.pck",
+      "size": 76658,
+      "sha256": "657301fb3bf5bcb859820cba3825aa2e93185d0e7137d704c3856161a105b279",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-tfmzha-v1.9-2bwru/mod-tfmzha.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-tfmzha-v1.9-2bwru",
+      "release_tag": "mod-mod-tfmzha-v1.9-2bwru",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ItemIntroModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 9 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "f8e8cd374b60f4796e555af37a624eef7d18ba79b834851756a58a0d454bde7b",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-01T02:13:15.903Z",
+      "updated_at": "2026-12-01T02:13:26.141Z"
+    },
     {
       "id": "mod-f9j7tg",
       "title": "东方沙盒_行囊自定义",
