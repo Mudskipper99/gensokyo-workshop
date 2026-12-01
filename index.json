@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T11:56:26.114Z",
+  "updated_at": "2026-12-01T12:06:20.682Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "lie-mod-villvw",
+      "title": "黎言（Lie）MOD",
+      "version": "v1.0",
+      "author": "匿名作者",
+      "category": "other",
+      "description": "添加了一个自创小人物，算是从外界来的人）",
+      "changelog": "",
+      "filename": "黎言（Lie）MOD.pck",
+      "size": 4925228,
+      "sha256": "e9bef95dbb05f7ca78d327e49e874478bca2d99d77238d4a4fcde64604278afd",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-lie-mod-villvw-v1.0-niccm/lie-mod-villvw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-lie-mod-villvw-v1.0-niccm",
+      "release_tag": "mod-lie-mod-villvw-v1.0-niccm",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "FxModContentLoader.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 12 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "f3fa18350eb97892474be75981f9f2b1428d4ab3c47932354a4f2423414c8f43",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-01T12:06:04.121Z",
+      "updated_at": "2026-12-01T12:06:18.189Z"
+    },
     {
       "id": "mod-3b6b8a",
       "title": "对话场景一致性修复",
