@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:40:01.673Z",
+  "updated_at": "2026-12-01T14:56:13.162Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-3b6b8a",
-      "title": "对话场景一致性修复",
-      "version": "v1.2.0",
+      "title": "场景对话一致性修复",
+      "version": "v1.3.0",
       "author": "Chen_yi",
       "category": "other",
       "description": "如题",
       "changelog": "",
       "filename": "场景对话一致性修复_v1.2.0.pck",
-      "size": 16109,
-      "sha256": "12f3d4e702b5bd9efa4515efc44b454642ebb618796ce15f118a10a52fb0b9c8",
+      "size": 21513,
+      "sha256": "5536a8e674ae19a26ac9e9c6e1cfa0974dc4bf232827b4988223cced218b7f43",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.2.0-szzbb/mod-3b6b8a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.2.0-szzbb",
-      "release_tag": "mod-mod-3b6b8a-v1.2.0-szzbb",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.3.0-tkslb/mod-3b6b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.3.0-tkslb",
+      "release_tag": "mod-mod-3b6b8a-v1.3.0-tkslb",
       "godot_version": "4.7.2",
       "autoloads": [
         "CastSyncFix.gd"
@@ -36,7 +36,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T11:56:18.729Z",
-      "updated_at": "2026-12-01T14:39:59.041Z"
+      "updated_at": "2026-12-01T14:56:10.256Z"
     },
     {
       "id": "1-2-2-3-mod-tycsg",
