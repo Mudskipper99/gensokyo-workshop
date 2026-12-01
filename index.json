@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:46:04.547Z",
+  "updated_at": "2026-12-01T14:31:51.300Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-3b6b8a",
       "title": "对话场景一致性修复",
-      "version": "v1.1.0",
+      "version": "v1.2.0",
       "author": "Chen_yi",
       "category": "other",
       "description": "如题",
       "changelog": "",
-      "filename": "场景对话一致性修复_v1.0.0.pck",
-      "size": 14123,
-      "sha256": "225f5521fe8e481d6c377240a78ebef8e1245ec812d3d64e04b5565461aa06fa",
+      "filename": "场景对话一致性修复_v1.2.0.pck",
+      "size": 15725,
+      "sha256": "c4bcd2742fee947bb1be6b9e80ba3d2f6d8db7838541e1f7038f37cbb2d78117",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.1.0-r2l8x/mod-3b6b8a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.1.0-r2l8x",
-      "release_tag": "mod-mod-3b6b8a-v1.1.0-r2l8x",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.2.0-sph3m/mod-3b6b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.2.0-sph3m",
+      "release_tag": "mod-mod-3b6b8a-v1.2.0-sph3m",
       "godot_version": "4.7.2",
       "autoloads": [
         "CastSyncFix.gd"
@@ -36,7 +36,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T11:56:18.729Z",
-      "updated_at": "2026-12-01T13:46:01.205Z"
+      "updated_at": "2026-12-01T14:31:48.957Z"
     },
     {
       "id": "lie-mod-villvw",
