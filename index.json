@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T11:46:48.483Z",
+  "updated_at": "2026-12-01T11:56:26.114Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-3b6b8a",
+      "title": "对话场景一致性修复",
+      "version": "v1.0.0",
+      "author": "Chen_yi",
+      "category": "other",
+      "description": "如题",
+      "changelog": "",
+      "filename": "场景对话一致性修复_v1.0.0.pck",
+      "size": 13188,
+      "sha256": "954cfbb9bd8c3e7b066a3c583b0cc541a2aef648aebd88f81b0c062f536913e7",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.0.0-n5ll0/mod-3b6b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.0.0-n5ll0",
+      "release_tag": "mod-mod-3b6b8a-v1.0.0-n5ll0",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "CastSyncFix.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "33c4436070f370a5eee95589624602d698d1c116e26c1dd0d76eaee329230e1b",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-01T11:56:18.729Z",
+      "updated_at": "2026-12-01T11:56:23.541Z"
+    },
     {
       "id": "mod-iczeba",
       "title": "AI输入语义",
