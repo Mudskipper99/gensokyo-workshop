@@ -1,8 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T15:34:47.026Z",
+  "updated_at": "2026-12-01T16:45:02.453Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-mod-nxjafg",
+      "title": "东方沙盒_AI流式代理净化MOD_测试版hotfix",
+      "version": "V0.3.1",
+      "author": "清影",
+      "category": "gameplay",
+      "description": "东方沙盒 AI 流式代理净化 MOD v0.3.1 更新日志\n\n本次更新重点改善高重复剧情续写、正文可读性，并复查和修复已有设置项。\n\n本次更新\n- 优化高重复剧情自动续写\n  流式回合发现正文与近期剧情高度重复时，会自动请求续写；续写会参考当前动作、最近剧情连续性以及需要避免的重复句。\n- 提高续写安全性\n  自动续写只替换剧情正文，不修改立绘、物品、数值、好感、记忆或其他 MOD 字段。续写失败、正文为空或仍然高度重复时，保留原正文。\n- 新增“实验性正文格式优化”\n  可整理字面量换行、异常空白、外层 Markdown 围栏、“正文：”标签和缺少段落分隔的长正文。该功能默认关闭，需要玩家手动开启。\n- 修复关闭“响应修复”后流式内容仍被重组的问题\n  关闭该选项后，流式响应现在保持原样透传。\n- 复查全部设置项作用\n  修正设置与实际行为不一致的问题；依赖“响应修复”的选项会明确显示依赖关系和禁用原因。移除了没有运行时作用的旧配置项。\n- 优化流式质量保护\n  开启后会在完整接收回合内容后，再执行重复检查、自动续写和格式优化，避免先显示重复正文再替换。\n- 完善配置维护\n  配置保存改为可恢复写入，并保留最近一次成功配置；修复旧端口迁移可能被新配置版本跳过的问题。\n- 改善设置界面体验\n  按 Esc 关闭设置会先提示未保存修改；悬浮入口支持拖动、位置记忆、右键返回右侧栏、自动避让和大地图/弹窗隐藏；设置列表支持触屏滑动。\n- 修复多项边界问题\n  包括流式 JSON 尾部损坏时正文恢复、智能复审用空正文覆盖原内容、普通文本被误判为异常 JSON，以及续写后的格式诊断丢失等问题。\n兼容与验证\n- 已完成真实游戏 Touhou_TH09_Sandbox-V1.2.3.1 的隔离集成测试。\n- 实验格式关闭与开启两套完整回归均通过。\n- 已验证代表性社区 MOD 的扩展字段、对象型立绘和未知字段均能保留。\n- 约 59KB 正文压力测试：\n  - 默认路径：非流式约 1.9 秒，流式约 9.1 秒\n  - 实验格式路径：非流式约 2.1 秒，流式约 9.2 秒\n- 最终游戏日志未发现脚本解析、Mutex、线程、ObjectDB 或对象删除错误。\n注意事项\n- “实验性正文格式优化”默认关闭；开启后会等待完整响应，首字显示时间可能增加，并可能改变原有段落格式。\n- 高重复自动续写会额外消耗模型 token 和时间。\n- 普通非 JSON 响应继续原样透传，代理不会补写回合字段。\n- 未新增温度调整或重复惩罚，续写继续使用玩家原来的采样参数",
+      "changelog": "",
+      "filename": "东方沙盒_AI流式代理净化MOD_V0.3.1测试版.pck",
+      "size": 351796,
+      "sha256": "b2889d874c675fcac735f69591e0e54c9af3efbd140ee018a05421883bf5ee06",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.1-xgqz6/ai-mod-nxjafg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.3.1-xgqz6",
+      "release_tag": "mod-ai-mod-nxjafg-V0.3.1-xgqz6",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "THAIProxyModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
+      "key_scheme": "author_v2",
+      "author_id": "清影",
+      "reviewer_note": "",
+      "created_at": "2026-11-30T11:51:04.166Z",
+      "updated_at": "2026-12-01T16:44:59.973Z"
+    },
     {
       "id": "mod-pc-bdd1rw",
       "title": "东方沙盒_典籍预设阁MOD__纯净版_PC",
@@ -570,42 +606,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T09:56:14.732Z",
       "updated_at": "2026-12-01T11:05:11.490Z"
-    },
-    {
-      "id": "ai-mod-nxjafg",
-      "title": "东方沙盒_AI流式代理净化MOD_测试版hotfix",
-      "version": "V0.3.0",
-      "author": "清影",
-      "category": "gameplay",
-      "description": "V0.3.0 重点提升多 MOD 场景下的兼容性与使用体验。新增兼容字段注册库和其他 AI 代理让权机制；修复普通文本被误报为 JSON 错误的问题；增强未知 MOD 字段、专属立绘和隐藏场景数据的保留能力；设置窗口增加固定操作栏、未保存提醒和更清晰的诊断导出信息。首次升级会执行一次低消耗默认策略迁移，后续不会重复覆盖玩家设置。\n更新内容\n- 新增外置兼容字段注册库，支持记录 MOD 字段路径、类型与处理策略，不保存正文和 API Key。\n- 检测到游戏 API 已被其他 AI 代理接管时，默认暂停本 MOD，不抢占游戏 API，也不会形成代理环。\n- 普通非 JSON 文本响应原样透传，不再被误计为回合 JSON 异常。\n- finish_reason=length 单独标记为输出预算耗尽，避免与 JSON 协议损坏混淆。\n- 保留社区 MOD 的导演备注、对象型立绘、隐藏场景状态及未知扩展字段。\n- 立绘修复继续遵循“不根据历史猜人”，不会把禁用角色等 MOD 移除的角色重新补回。\n- 首次升级执行一次性默认策略迁移，降低额外模型请求和 token 消耗。\n- 设置窗口的保存、取消、停止、诊断导出等按钮固定在底部。\n- 新增未保存提示、关闭前确认、上次保存时间、仅保存和保存并重启操作。\n- 诊断导出后显示文件名、大小、完整路径和所在目录，并保留最近导出记录。\n- 优化长正文下的重复检查性能。约 59KB 流式正文、120 个请求扩展字段、80 个响应扩展字段和 64 个对象型立绘扩展的模拟测试由约 37 秒降至约 8.2 秒。\n- 保留端口自动避让、游戏 API 自动同步、碎片化 HTTP/SSE 处理、24MB 响应上限和正文换行修复。",
-      "changelog": "",
-      "filename": "东方沙盒_AI流式代理净化MOD_V0.3.0测试版.pck",
-      "size": 312780,
-      "sha256": "797efe7e3ce12b1dc0ecd07aae8366beac50a73d572ff8dc03a9149992b3904c",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.0-kk3af/ai-mod-nxjafg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.3.0-kk3af",
-      "release_tag": "mod-ai-mod-nxjafg-V0.3.0-kk3af",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "THAIProxyModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
-      "key_scheme": "author_v2",
-      "author_id": "清影",
-      "reviewer_note": "",
-      "created_at": "2026-11-30T11:51:04.166Z",
-      "updated_at": "2026-12-01T10:43:40.912Z"
     },
     {
       "id": "mod-rxxuxg",
