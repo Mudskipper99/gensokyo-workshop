@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T08:53:19.478Z",
+  "updated_at": "2026-12-01T09:15:54.249Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "yuri-dfggqg",
+      "title": "Yuri前置",
+      "version": "v1.17",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "Yuri前置_v1.17\n\n定位：API 前置 / 唯一脚本宿主，不提供具体玩法内容。\n适配：游戏本体 V1.2.2.9.5。\n\n作用：\n- 覆盖 main / game_state / prompt_builder，提供本体兼容层\n- 提供 /root/mod_api 通用接口给其他 MOD\n- 本体热更新面板、印记去重、精简上下文开关\n- 叙述视角锁、第三人称叙述、回合聚焦、禁止复读\n- 历史只保留玩家原文，上下文更干净\n- 取消每日好感上限\n- 一步跨多节点直达（按跳数计耗时与体力）\n- 门外访客系统：来访者先在门外敲门等候，不会直接进屋\n- 生病角色会待在自己房间\n- 分岗位招工告示（最多 3 张）、应聘者性别与岗位备注、录用后自动上岗\n- 体力上限随体魄成长，抱恙时按上限比例下降\n\n对其他作者：\n- 只允许本前置覆盖 main/game_state/prompt_builder\n- 其他 MOD 通过 mod_api 注册节点 UI、提示词、创建钩子、输入转换等\n\n依赖：无\n加载位置：必须最后",
+      "changelog": "",
+      "filename": "Yuri前置_v1.17.pck",
+      "size": 854120,
+      "sha256": "ac472f9bf73f790bb68fe81bb780871a5635840bb46a63cade97dce04b737ee6",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-dfggqg-v1.17-hf58r/yuri-dfggqg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-dfggqg-v1.17-hf58r",
+      "release_tag": "mod-yuri-dfggqg-v1.17-hf58r",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "mod_api.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 8 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-11-29T12:24:03.798Z",
+      "updated_at": "2026-12-01T09:15:51.227Z"
+    },
     {
       "id": "ai-dyb1mw",
       "title": "AI输入语义",
@@ -663,43 +700,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T12:23:33.503Z",
       "updated_at": "2026-11-30T08:12:38.817Z"
-    },
-    {
-      "id": "yuri-dfggqg",
-      "title": "Yuri前置",
-      "version": "v1.11",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "Yuri前置_v1.11\n\n定位：API 前置 / 唯一脚本宿主，不提供具体玩法内容。\n\n作用：\n- 覆盖 main / game_state / prompt_builder，提供本体兼容层\n- 提供 /root/mod_api 通用接口给其他 MOD\n- 本体热更新面板、印记去重、精简上下文开关\n- 精简上下文、自定义全局规则\n- 叙述视角锁、第三人称叙述、回合聚焦、禁止复读等提示词规则\n- 历史只保留玩家原文，上下文更干净\n\n对其他作者：\n- 只允许本前置覆盖 main/game_state/prompt_builder\n- 其他 MOD 通过 mod_api 注册节点 UI、提示词、创建钩子、输入转换等\n\n依赖：无\n加载位置：必须最后",
-      "changelog": "",
-      "filename": "Yuri前置_v1.11.pck",
-      "size": 839271,
-      "sha256": "2fa9b18123e7461df687f3b6e29e975a87fb59ae64db466b26cb292894169931",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-dfggqg-v1.11-zb66g/yuri-dfggqg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-dfggqg-v1.11-zb66g",
-      "release_tag": "mod-yuri-dfggqg-v1.11-zb66g",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "mod_api.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 8 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-11-29T12:24:03.798Z",
-      "updated_at": "2026-11-30T08:11:49.851Z"
     },
     {
       "id": "mod-iczeba",
