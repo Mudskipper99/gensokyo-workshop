@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:06:20.682Z",
+  "updated_at": "2026-12-01T12:08:04.636Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "lie-mod-villvw",
       "title": "黎言（Lie）MOD",
       "version": "v1.0",
-      "author": "匿名作者",
+      "author": "Selena",
       "category": "other",
-      "description": "添加了一个自创小人物，算是从外界来的人）",
+      "description": "添加了一个自创小人物，算是从外界来的人，姑且算是作者本人吧）",
       "changelog": "",
       "filename": "黎言（Lie）MOD.pck",
       "size": 4925228,
@@ -38,7 +38,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T12:06:04.121Z",
-      "updated_at": "2026-12-01T12:06:18.189Z"
+      "updated_at": "2026-12-01T12:08:04.636Z"
     },
     {
       "id": "mod-3b6b8a",
