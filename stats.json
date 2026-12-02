@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T13:30:21.465Z",
+  "updated_at": "2026-12-02T13:54:13.418Z",
   "likes": {
     "mod-vymxmw": {
       "count": 4,
@@ -275,9 +275,10 @@
       ]
     },
     "yuri-dfggqg": {
-      "count": 1,
+      "count": 2,
       "voters": [
-        "464bd17ecf99667f"
+        "464bd17ecf99667f",
+        "d557314e10f0442f"
       ]
     },
     "yuri-jtvhla": {
