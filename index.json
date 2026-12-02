@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T09:30:28.803Z",
+  "updated_at": "2026-12-02T09:30:39.265Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -444,52 +444,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T12:06:04.121Z",
       "updated_at": "2026-12-01T12:08:04.636Z"
-    },
-    {
-      "id": "mod-iczeba",
-      "title": "AI输入语义",
-      "version": "v1.7",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "AI输入语义_v1.7\n\n定位：玩家输入分类 MOD，依赖 Yuri前置的 mod_api。\n\n作用：\n- 没被引号或括号包裹 = 旁白 / 动作 / 叙述\n- 引号内 = 说出口的台词，支持四种写法：\n  - 「台词」\n  - 『台词』\n  - “台词”\n  - \"台词\"\n- 括号内 = 心里话，支持（）和 ()\n- 发送前把输入拆成旁白 / 心里话 / 台词三类交给 AI\n- 本回合没有说话时，要求 NPC 不开口回应、不复述旁白词句\n- 历史记录保存玩家原文，不保存分类标注\n\n示例：\n输入：我推开门（她在吗）“晚上好。”\n结果：旁白=我推开门；心里话=她在吗；台词=晚上好。\n\n支持 F12 总控：禁用后立刻撤回规则注入\n\n依赖：Yuri前置（mod_api）\n加载位置：最前",
-      "changelog": "",
-      "filename": "AI输入语义_v1.7.pck",
-      "size": 7737,
-      "sha256": "d1ab837b8ef9a2e47c0fe7d9a1b9fd5ff1176edacfd737a8c3deb370fd667cca",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-iczeba-v1.7-mt80t/mod-iczeba.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-iczeba-v1.7-mt80t",
-      "release_tag": "mod-mod-iczeba-v1.7-mt80t",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "input_semantics.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "yuri-dfggqg",
-          "title": "Yuri前置",
-          "autoloads": [
-            "mod_api.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T12:19:12.097Z",
-      "updated_at": "2026-12-01T11:46:46.182Z"
     },
     {
       "id": "mod-fsiz5w",
