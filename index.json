@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T09:30:39.265Z",
+  "updated_at": "2026-12-02T09:31:45.635Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "yuri-dfggqg",
+      "title": "Yuri前置",
+      "version": "v1.25",
+      "author": "yuri",
+      "category": "other",
+      "description": "Yuri前置_v1.20\n\n定位：API 前置 / 唯一脚本宿主，不提供具体玩法内容。\n适配：游戏本体 V1.2.2.9.5\n\n作用：\n- 覆盖 main / game_state / prompt_builder，提供本体兼容层\n- 提供 /root/mod_api 通用接口给其他 MOD\n- 本体热更新面板、印记去重、精简上下文开关\n- 叙述视角锁、第三人称叙述、回合聚焦、禁止复读\n- 历史只保留玩家原文，上下文更干净\n- 取消每日好感上限\n- 一步跨多节点直达（按跳数计耗时与体力）\n- 门外访客系统：来访者先在门外敲门等候，不会直接进屋\n- 生病角色会待在自己房间\n- 分岗位招工告示（最多 3 张）、应聘者性别与岗位备注、录用后自动上岗\n- 体力上限随体魄成长，抱恙时按上限比例下降\n\n对第三方 MOD：\n- 提供稳定 API：get_api_version / has_api / get_api_info\n- 已发布接口只增不改，注册类接口都配套 unregister_*\n- 回合钩子 register_turn_hook / register_prompt_hook 替代直接摸 ModManagerUI\n- 疾病免疫钩子 register_ailment_immunity、体力回复钩子 register_stamina_regen\n- 只允许本前置覆盖 main/game_state/prompt_builder\n- 详细规范见《Yuri前置_第三方接入规范.txt》\n\n依赖：无\n加载位置：必须最后",
+      "changelog": "",
+      "filename": "Yuri前置_v1.25.pck",
+      "size": 873985,
+      "sha256": "3506908090932e30b6be3382d965d7dfa5fcec31cbdf4546539fa85fac85986e",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-dfggqg-v1.25-xfdyf/yuri-dfggqg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-dfggqg-v1.25-xfdyf",
+      "release_tag": "mod-yuri-dfggqg-v1.25-xfdyf",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "mod_api.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 8 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-11-29T12:24:03.798Z",
+      "updated_at": "2026-12-02T09:31:42.084Z"
+    },
     {
       "id": "mod-zyeyng",
       "title": "东方天空璋",
@@ -515,43 +552,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T10:00:07.279Z",
       "updated_at": "2026-12-01T11:39:15.883Z"
-    },
-    {
-      "id": "yuri-dfggqg",
-      "title": "Yuri前置",
-      "version": "v1.20",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "Yuri前置_v1.20\n\n定位：API 前置 / 唯一脚本宿主，不提供具体玩法内容。\n适配：游戏本体 V1.2.2.9.5\n\n作用：\n- 覆盖 main / game_state / prompt_builder，提供本体兼容层\n- 提供 /root/mod_api 通用接口给其他 MOD\n- 本体热更新面板、印记去重、精简上下文开关\n- 叙述视角锁、第三人称叙述、回合聚焦、禁止复读\n- 历史只保留玩家原文，上下文更干净\n- 取消每日好感上限\n- 一步跨多节点直达（按跳数计耗时与体力）\n- 门外访客系统：来访者先在门外敲门等候，不会直接进屋\n- 生病角色会待在自己房间\n- 分岗位招工告示（最多 3 张）、应聘者性别与岗位备注、录用后自动上岗\n- 体力上限随体魄成长，抱恙时按上限比例下降\n\n对第三方 MOD：\n- 提供稳定 API：get_api_version / has_api / get_api_info\n- 已发布接口只增不改，注册类接口都配套 unregister_*\n- 回合钩子 register_turn_hook / register_prompt_hook 替代直接摸 ModManagerUI\n- 疾病免疫钩子 register_ailment_immunity、体力回复钩子 register_stamina_regen\n- 只允许本前置覆盖 main/game_state/prompt_builder\n- 详细规范见《Yuri前置_第三方接入规范.txt》\n\n依赖：无\n加载位置：必须最后",
-      "changelog": "",
-      "filename": "Yuri前置_v1.20.pck",
-      "size": 860426,
-      "sha256": "17f98bdebcf850a6863260c1335ae7aac5b8b422161754e604336ba97e9254a7",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-dfggqg-v1.20-mgaen/yuri-dfggqg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-dfggqg-v1.20-mgaen",
-      "release_tag": "mod-yuri-dfggqg-v1.20-mgaen",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "mod_api.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 8 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-11-29T12:24:03.798Z",
-      "updated_at": "2026-12-01T11:36:42.708Z"
     },
     {
       "id": "mod-rxxuxg",
