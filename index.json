@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:53:50.966Z",
+  "updated_at": "2026-12-02T10:54:57.754Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -36,7 +36,7 @@
       "author_id": "幻想乡之酒",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T10:48:56.137Z",
-      "updated_at": "2026-12-02T10:52:11.947Z"
+      "updated_at": "2026-12-02T10:54:57.754Z"
     },
     {
       "id": "yuri-dfggqg",
