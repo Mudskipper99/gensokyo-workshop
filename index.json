@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T12:18:12.707Z",
+  "updated_at": "2026-12-02T12:37:36.115Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -2036,7 +2036,7 @@
     },
     {
       "id": "1-2-2-3-mod-ajbfdq",
-      "title": "适配1.2.2.3_河童黑市与悬赏委托MOD_测试版",
+      "title": "河童黑市与悬赏委托MOD_测试版",
       "version": "v0.2",
       "author": "A",
       "category": "gameplay",
@@ -2066,7 +2066,7 @@
       "update_key_hash": "130d154f5c8dd60e19decd2db3da42559d3f6ce7c34820a2d0ea54a0f0b2db8a",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:23:59.380Z",
-      "updated_at": "2026-11-30T15:43:25.402Z",
+      "updated_at": "2026-12-02T12:37:36.115Z",
       "dependencies": []
     },
     {
