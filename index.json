@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T09:30:16.294Z",
+  "updated_at": "2026-12-02T09:30:28.803Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -561,51 +561,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T10:00:07.279Z",
       "updated_at": "2026-12-01T11:39:15.883Z"
-    },
-    {
-      "id": "mod-ns6qew",
-      "title": "外界",
-      "version": "v1.23",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "外界_v1.23\n\n定位：外界内容包，依赖 Yuri前置。\n\n内容：\n- 外界·自己家：客厅、卧室、厨房、浴室、储物间\n- 街区、旧巷、麦德鸡、菠菜交易所、守矢神社、通往幻想乡的裂隙\n- 外界货币「門」，10門 = 3文\n- 麦德鸡打工、点单\n- 菠菜交易所：500門/票，每天3张，3天一期，18:00开奖\n- 守矢神社参拜、早苗聊天、好感45进房间\n- 早苗线/正史线：第一次进外界选是否扰乱时间线\n- 外界规则：普通人不能看见/知道超自然能力，暴露会被警察盯上\n- 无名之丘：梅蒂欣传闻、铃兰深处裂隙按钮\n- 日历、时间线\n\n说明：\n- 不覆盖核心脚本，只提供内容和数据\n\n依赖：Yuri前置 v1.20\n加载位置：Yuri前置之前",
-      "changelog": "",
-      "filename": "外界_v1.23.pck",
-      "size": 3882277,
-      "sha256": "9406c5481261e76d78b0f03455f3331f667612aef309112d84718687f45ee774",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ns6qew-v1.23-mhu82/mod-ns6qew.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ns6qew-v1.23-mhu82",
-      "release_tag": "mod-mod-ns6qew-v1.23-mhu82",
-      "godot_version": "4.7.2",
-      "autoloads": [],
-      "dependencies": [
-        {
-          "mod_id": "yuri-dfggqg",
-          "title": "Yuri前置",
-          "autoloads": [
-            "mod_api.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 54 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-30T09:58:49.917Z",
-      "updated_at": "2026-12-01T11:37:55.059Z"
     },
     {
       "id": "yuri-dfggqg",
