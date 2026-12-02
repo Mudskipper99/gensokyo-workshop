@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T09:31:45.635Z",
+  "updated_at": "2026-12-02T09:32:16.198Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,7 +9,7 @@
       "version": "v1.25",
       "author": "yuri",
       "category": "other",
-      "description": "Yuri前置_v1.20\n\n定位：API 前置 / 唯一脚本宿主，不提供具体玩法内容。\n适配：游戏本体 V1.2.2.9.5\n\n作用：\n- 覆盖 main / game_state / prompt_builder，提供本体兼容层\n- 提供 /root/mod_api 通用接口给其他 MOD\n- 本体热更新面板、印记去重、精简上下文开关\n- 叙述视角锁、第三人称叙述、回合聚焦、禁止复读\n- 历史只保留玩家原文，上下文更干净\n- 取消每日好感上限\n- 一步跨多节点直达（按跳数计耗时与体力）\n- 门外访客系统：来访者先在门外敲门等候，不会直接进屋\n- 生病角色会待在自己房间\n- 分岗位招工告示（最多 3 张）、应聘者性别与岗位备注、录用后自动上岗\n- 体力上限随体魄成长，抱恙时按上限比例下降\n\n对第三方 MOD：\n- 提供稳定 API：get_api_version / has_api / get_api_info\n- 已发布接口只增不改，注册类接口都配套 unregister_*\n- 回合钩子 register_turn_hook / register_prompt_hook 替代直接摸 ModManagerUI\n- 疾病免疫钩子 register_ailment_immunity、体力回复钩子 register_stamina_regen\n- 只允许本前置覆盖 main/game_state/prompt_builder\n- 详细规范见《Yuri前置_第三方接入规范.txt》\n\n依赖：无\n加载位置：必须最后",
+      "description": "定位：API 前置 / 唯一脚本宿主，不提供具体玩法内容。\n适配：游戏本体 V1.2.3.1\n\n作用：\n- 覆盖 main / game_state / prompt_builder，提供本体兼容层\n- 提供 /root/mod_api 通用接口给其他 MOD\n- 本体热更新面板、印记去重、精简上下文开关\n- 叙述视角锁、第三人称叙述、回合聚焦、禁止复读\n- 历史只保留玩家原文，上下文更干净\n- 取消每日好感上限\n- 一步跨多节点直达（按跳数计耗时与体力）\n- 门外访客系统：来访者先在门外敲门等候，不会直接进屋\n- 生病角色会待在自己房间\n- 分岗位招工告示（最多 3 张）、应聘者性别与岗位备注、录用后自动上岗\n- 体力上限随体魄成长，抱恙时按上限比例下降\n\n对第三方 MOD：\n- 提供稳定 API：get_api_version / has_api / get_api_info\n- 已发布接口只增不改，注册类接口都配套 unregister_*\n- 回合钩子 register_turn_hook / register_prompt_hook 替代直接摸 ModManagerUI\n- 疾病免疫钩子 register_ailment_immunity、体力回复钩子 register_stamina_regen\n- 只允许本前置覆盖 main/game_state/prompt_builder\n- 详细规范见《Yuri前置_第三方接入规范.txt》\n\n依赖：无\n加载位置：必须最后",
       "changelog": "",
       "filename": "Yuri前置_v1.25.pck",
       "size": 873985,
@@ -38,7 +38,7 @@
       "author_id": "yuri",
       "reviewer_note": "whitelist-auto",
       "created_at": "2026-11-29T12:24:03.798Z",
-      "updated_at": "2026-12-02T09:31:42.084Z"
+      "updated_at": "2026-12-02T09:32:16.198Z"
     },
     {
       "id": "mod-zyeyng",
