@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T12:23:05.257Z",
+  "updated_at": "2026-12-02T12:28:27.202Z",
   "likes": {
     "mod-vymxmw": {
       "count": 4,
@@ -298,9 +298,10 @@
       ]
     },
     "mod-aasxcq": {
-      "count": 1,
+      "count": 2,
       "voters": [
-        "b7447336435accb5"
+        "b7447336435accb5",
+        "4e168ef9dee41f81"
       ]
     },
     "mod-zyeyng": {
