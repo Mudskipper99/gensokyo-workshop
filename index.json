@@ -1,8 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T14:34:55.611Z",
+  "updated_at": "2026-12-02T14:54:11.443Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-3b6b8a",
+      "title": "场景对话一致性修复",
+      "version": "v1.4.0",
+      "author": "Chen_yi",
+      "category": "other",
+      "description": "如题",
+      "changelog": "",
+      "filename": "场景对话一致性修复_v1.2.1.pck",
+      "size": 21632,
+      "sha256": "800647c0b246012e176635f93d84116319c1b8775eb9014ea33d1e24aec94d9c",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.4.0-8y19u/mod-3b6b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.4.0-8y19u",
+      "release_tag": "mod-mod-3b6b8a-v1.4.0-8y19u",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "CastSyncFix.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "33c4436070f370a5eee95589624602d698d1c116e26c1dd0d76eaee329230e1b",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-01T11:56:18.729Z",
+      "updated_at": "2026-12-02T14:54:08.398Z"
+    },
     {
       "id": "ai-tei87a",
       "title": "AI自动生成选项",
@@ -436,41 +478,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T14:29:43.951Z",
       "updated_at": "2026-12-01T15:18:18.411Z"
-    },
-    {
-      "id": "mod-3b6b8a",
-      "title": "场景对话一致性修复",
-      "version": "v1.3.0",
-      "author": "Chen_yi",
-      "category": "other",
-      "description": "如题",
-      "changelog": "",
-      "filename": "场景对话一致性修复_v1.2.0.pck",
-      "size": 21513,
-      "sha256": "5536a8e674ae19a26ac9e9c6e1cfa0974dc4bf232827b4988223cced218b7f43",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v1.3.0-tkslb/mod-3b6b8a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v1.3.0-tkslb",
-      "release_tag": "mod-mod-3b6b8a-v1.3.0-tkslb",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "CastSyncFix.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "33c4436070f370a5eee95589624602d698d1c116e26c1dd0d76eaee329230e1b",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-01T11:56:18.729Z",
-      "updated_at": "2026-12-01T14:56:10.256Z"
     },
     {
       "id": "1-2-2-3-mod-tycsg",
