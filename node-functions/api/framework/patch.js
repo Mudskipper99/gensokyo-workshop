@@ -10,6 +10,7 @@ export function onRequestOptions() {
 
 export async function onRequestGet(context) {
   try {
+    const reqUrl = new URL(context.request.url);
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const { manifest } = await readFrameworkManifest(repo, token);
@@ -17,50 +18,36 @@ export async function onRequestGet(context) {
       return jsonResponse({ ok: false, error: "当前暂无可下载的框架热更新补丁包" }, 404);
     }
 
+    const directUrl = String(manifest.patch_url || "").trim();
+    if (directUrl) {
+      const preferDirect = reqUrl.searchParams.get("direct") === "1";
+      const redirectTarget =
+        directUrl.startsWith("https://github.com/") && !preferDirect
+          ? `${DEFAULT_MIRRORS[0]}${directUrl}`
+          : directUrl;
+      return new Response(null, {
+        status: 302,
+        headers: corsHeaders({
+          Location: redirectTarget,
+          "Cache-Control": "public, max-age=300",
+        }),
+      });
+    }
+
     const filename = manifest.patch_filename || `gensokyo_hotfix_${manifest.version || "latest"}.zip`;
     const disp = encodeURIComponent(filename);
 
     if (token && manifest.patch_asset_id) {
-      try {
-        const buf = await downloadReleaseAsset(repo, token, manifest.patch_asset_id);
-        return new Response(buf, {
-          status: 200,
-          headers: corsHeaders({
-            "Content-Type": "application/zip",
-            "Content-Disposition": `attachment; filename="hotfix.zip"; filename*=UTF-8''${disp}`,
-            "X-Patch-Sha256": manifest.patch_sha256 || "",
-            "Cache-Control": "public, max-age=3600",
-          }),
-        });
-      } catch {
-        // fall through to URL mirrors
-      }
-    }
-
-    const directUrl = String(manifest.patch_url || "").trim();
-    const candidates = directUrl.startsWith("https://github.com/")
-      ? [directUrl, ...DEFAULT_MIRRORS.map((p) => `${p}${directUrl}`)]
-      : [directUrl];
-
-    for (const u of candidates) {
-      if (!u) continue;
-      try {
-        const resp = await fetch(u, { headers: { "User-Agent": "gensokyo-framework-patch/1.0" } });
-        if (resp.ok) {
-          const ab = await resp.arrayBuffer();
-          return new Response(ab, {
-            status: 200,
-            headers: corsHeaders({
-              "Content-Type": "application/zip",
-              "Content-Disposition": `attachment; filename="hotfix.zip"; filename*=UTF-8''${disp}`,
-              "X-Patch-Sha256": manifest.patch_sha256 || "",
-              "Cache-Control": "public, max-age=3600",
-            }),
-          });
-        }
-      } catch {
-        continue;
-      }
+      const buf = await downloadReleaseAsset(repo, token, manifest.patch_asset_id);
+      return new Response(buf, {
+        status: 200,
+        headers: corsHeaders({
+          "Content-Type": "application/zip",
+          "Content-Disposition": `attachment; filename="hotfix.zip"; filename*=UTF-8''${disp}`,
+          "X-Patch-Sha256": manifest.patch_sha256 || "",
+          "Cache-Control": "public, max-age=3600",
+        }),
+      });
     }
 
     return jsonResponse({ ok: false, error: "拉取补丁文件失败" }, 502);

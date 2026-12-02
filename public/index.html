@@ -512,6 +512,44 @@
 
   <script>
     let allMods = [];
+    let usingFallbackSource = false;
+    const DEFAULT_REPO_NAME = "Mudskipper99/gensokyo-workshop";
+    const FALLBACK_MIRROR_PREFIX = "https://ghfast.top/";
+
+    function wrapFallbackUrl(rawUrl) {
+      const u = String(rawUrl || "").trim();
+      if (!u) return "";
+      return u.startsWith("https://github.com/") ? `${FALLBACK_MIRROR_PREFIX}${u}` : u;
+    }
+
+    function resolveModActionUrls(m) {
+      const v = encodeURIComponent(m.updated_at || m.cover_url || m.manual_url || "");
+      if (usingFallbackSource) {
+        const dl = wrapFallbackUrl(m.download_url);
+        const cov = wrapFallbackUrl(m.cover_url);
+        const man = wrapFallbackUrl(m.manual_url);
+        return {
+          dlHref: dl || "#",
+          coverSrc: cov,
+          coverRaw: cov,
+          coverDl: cov,
+          manualSrc: man,
+          manualRaw: man,
+          manualDl: man,
+        };
+      }
+      const encId = encodeURIComponent(m.id);
+      return {
+        dlHref: `/api/download?id=${encId}`,
+        coverSrc: `/api/media?id=${encId}&kind=cover&v=${v}`,
+        coverRaw: `/api/media?id=${encId}&kind=cover&v=${v}`,
+        coverDl: `/api/media?id=${encId}&kind=cover&download=1&v=${v}`,
+        manualSrc: `/api/media?id=${encId}&kind=manual&v=${v}`,
+        manualRaw: `/api/media?id=${encId}&kind=manual&v=${v}`,
+        manualDl: `/api/media?id=${encId}&kind=manual&download=1&v=${v}`,
+      };
+    }
+
     const CAT_MAP = {
       gameplay: "机制玩法",
       story: "剧情扩展",
@@ -582,17 +620,82 @@
       return Math.max(1, Math.round(n / 1024)) + " KB";
     }
 
+    async function fetchJsonStrict(url) {
+      const res = await fetch(url, { cache: "no-store" });
+      const ct = String(res.headers.get("content-type") || "").toLowerCase();
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      if (!ct.includes("application/json") && !ct.includes("text/plain")) {
+        throw new Error("非 JSON 响应");
+      }
+      return await res.json();
+    }
+
     async function loadMods(nocache = false) {
       const grid = document.getElementById("modsGrid");
       try {
-        const res = await fetch("/api/mods?_t=" + Date.now() + (nocache ? "&nocache=1" : ""), { cache: "no-store" });
-        const data = await res.json();
+        const data = await fetchJsonStrict("/api/mods?_t=" + Date.now() + (nocache ? "&nocache=1" : ""));
+        usingFallbackSource = false;
         allMods = Array.isArray(data.mods) ? data.mods : [];
-        document.getElementById("repoInfo").textContent = `仓库：${data.repo || ""} · 已上架 ${allMods.length} 款 MOD`;
+        document.getElementById("repoInfo").textContent = `仓库：${data.repo || DEFAULT_REPO_NAME} · 已上架 ${allMods.length} 款 MOD`;
         renderList();
-      } catch (e) {
-        grid.innerHTML = `<div class="empty">加载工坊清单失败：${esc(e.message)}</div>`;
+        return;
+      } catch (_primaryErr) {
+        // Primary gateway unavailable (e.g. 429 HTML page); try read-only fallback mirrors.
       }
+
+      const rawIndex = `https://raw.githubusercontent.com/${DEFAULT_REPO_NAME}/main/index.json?_t=${Date.now()}`;
+      const fallbackUrls = [
+        `https://ghfast.top/${rawIndex}`,
+        `https://gh-proxy.com/${rawIndex}`,
+        rawIndex,
+      ];
+
+      for (const idxUrl of fallbackUrls) {
+        try {
+          const textRes = await fetch(idxUrl, { cache: "no-store" });
+          if (!textRes.ok) continue;
+          const rawText = await textRes.text();
+          if (rawText.trim().startsWith("<")) continue;
+          const idxObj = JSON.parse(rawText);
+          if (!idxObj || !Array.isArray(idxObj.mods)) continue;
+
+          usingFallbackSource = true;
+          let statsLikes = {};
+          try {
+            const stUrl = idxUrl.replace("/main/index.json", "/workshop-stats/stats.json");
+            const stRes = await fetch(stUrl, { cache: "no-store" });
+            if (stRes.ok) {
+              const stJson = await stRes.json();
+              if (stJson && stJson.likes && typeof stJson.likes === "object") {
+                statsLikes = stJson.likes;
+              }
+            }
+          } catch {}
+
+          allMods = idxObj.mods.map((m) => {
+            const copy = { ...m };
+            const likeRec = statsLikes[m.id];
+            if (likeRec !== undefined) {
+              if (likeRec && typeof likeRec === "object") {
+                const voters = Array.isArray(likeRec.voters) ? likeRec.voters.length : 0;
+                copy.likes = Math.max(Number(copy.likes || 0) || 0, voters, Number(likeRec.count || 0) || 0);
+              } else {
+                copy.likes = Math.max(Number(copy.likes || 0) || 0, Number(likeRec || 0) || 0);
+              }
+            }
+            return copy;
+          });
+          document.getElementById("repoInfo").textContent = `仓库：${DEFAULT_REPO_NAME} · 已上架 ${allMods.length} 款 MOD（备用只读线路）`;
+          renderList();
+          return;
+        } catch {
+          continue;
+        }
+      }
+
+      grid.innerHTML = `<div class="empty">加载工坊清单失败，主网关与备用线路暂时均不可用，请稍后点击刷新重试。</div>`;
     }
 
     function renderList() {
@@ -625,7 +728,8 @@
       grid.innerHTML = list.map((m) => {
         const lvl = m.security_level === "safe" ? "safe" : m.security_level === "danger" ? "danger" : "warn";
         const caps = (m.capabilities || []).slice(0, 4).map((c) => `<span class="cap-pill">${esc(c)}</span>`).join("");
-        const dlHref = `/api/download?id=${encodeURIComponent(m.id)}`;
+        const urls = resolveModActionUrls(m);
+        const dlHref = urls.dlHref;
         const rawDesc = String(m.description || "暂无简介");
         const isLongDesc = rawDesc.length > 110 || rawDesc.split("\n").length >= 5;
         const descToggleHtml = isLongDesc
@@ -648,8 +752,7 @@
         const downloads = Math.max(0, Math.floor(Number(m.downloads || 0) || 0));
         const hasCover = Boolean(m.cover_url);
         const hasManual = Boolean(m.manual_url);
-        const coverVer = encodeURIComponent(m.updated_at || m.cover_url || "");
-        const coverSrc = `/api/media?id=${encodeURIComponent(m.id)}&kind=cover&v=${coverVer}`;
+        const coverSrc = urls.coverSrc;
         const coverFitCls = String(m.cover_fit || "cover").toLowerCase() === "contain" ? " is-contain" : "";
         const manualIsPdf = String(m.manual_type || "").toLowerCase() === "pdf" || String(m.manual_url || "").toLowerCase().includes(".pdf");
         const manualBtnHtml = hasManual
@@ -778,13 +881,13 @@
     function openWebCoverLightbox(modId) {
       const m = allMods.find((x) => x.id === modId);
       if (!m || !m.cover_url) return;
-      const v = encodeURIComponent(m.updated_at || m.cover_url || "");
-      const url = `/api/media?id=${encodeURIComponent(m.id)}&kind=cover&v=${v}`;
-      const dlUrl = `/api/media?id=${encodeURIComponent(m.id)}&kind=cover&download=1&v=${v}`;
+      const urls = resolveModActionUrls(m);
+      const url = urls.coverSrc;
+      const dlUrl = urls.coverDl || url;
       document.getElementById("webCoverLightboxTitle").textContent = `🖼️ ${m.title} (${m.version}) · 封面原图`;
       document.getElementById("webCoverLightboxImg").src = url;
       document.getElementById("webCoverDownloadLink").href = dlUrl;
-      document.getElementById("webCoverRawLink").href = url;
+      document.getElementById("webCoverRawLink").href = urls.coverRaw || url;
       document.getElementById("webCoverLightbox").classList.remove("hidden");
     }
 
@@ -796,14 +899,14 @@
     async function openWebManualModal(modId) {
       const m = allMods.find((x) => x.id === modId);
       if (!m || !m.manual_url) return;
-      const v = encodeURIComponent(m.updated_at || m.manual_url || "");
-      const url = `/api/media?id=${encodeURIComponent(m.id)}&kind=manual&v=${v}`;
-      const dlUrl = `/api/media?id=${encodeURIComponent(m.id)}&kind=manual&download=1&v=${v}`;
+      const urls = resolveModActionUrls(m);
+      const url = urls.manualSrc;
+      const dlUrl = urls.manualDl || url;
       const isPdf = String(m.manual_type || "").toLowerCase() === "pdf" || String(m.manual_url || "").toLowerCase().includes(".pdf");
       const fname = m.manual_filename || (isPdf ? `${m.title}_说明书.pdf` : `${m.title}_说明书.txt`);
       document.getElementById("webManualModalTitle").textContent = `${isPdf ? "📕" : "📄"} ${m.title} · ${fname}`;
       document.getElementById("webManualDownloadLink").href = dlUrl;
-      document.getElementById("webManualRawLink").href = url;
+      document.getElementById("webManualRawLink").href = urls.manualRaw || url;
       const iframe = document.getElementById("webManualIframe");
       const pre = document.getElementById("webManualPre");
       const copyBtn = document.getElementById("webManualCopyBtn");

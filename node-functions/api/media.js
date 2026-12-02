@@ -103,7 +103,7 @@ export async function onRequestGet(context) {
             "Content-Length": String(ab.byteLength),
             "Content-Disposition": `${dispType}; filename="media"; filename*=UTF-8''${encName}`,
             "X-Content-Type-Options": "nosniff",
-            "Cache-Control": nocache ? "no-store" : "public, max-age=3600",
+            "Cache-Control": nocache ? "no-store" : "public, max-age=86400, s-maxage=86400",
           }),
         });
       } catch {

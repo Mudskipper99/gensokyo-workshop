@@ -1,7 +1,6 @@
 import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { getIndexJson } from "../../_lib/github.js";
 
-const PROXY_STREAM_LIMIT = 5 * 1024 * 1024;
 const DEFAULT_MIRRORS = ["https://ghfast.top/", "https://gh-proxy.com/", "https://mirror.ghproxy.com/"];
 
 export function onRequestOptions() {
@@ -41,6 +40,9 @@ export async function onRequestGet(context) {
   }
 
   const directUrl = String(mod.download_url || "").trim();
+  if (!directUrl) {
+    return jsonResponse({ ok: false, error: `MOD 缺少下载地址: ${modId}` }, 404);
+  }
   const mirrors = directUrl.startsWith("https://github.com/")
     ? [...DEFAULT_MIRRORS.map((p) => `${p}${directUrl}`), directUrl]
     : [directUrl];
@@ -59,36 +61,17 @@ export async function onRequestGet(context) {
     });
   }
 
-  const size = Number(mod.size || 0);
-  if (size > 0 && size <= PROXY_STREAM_LIMIT && directUrl.startsWith("https://github.com/")) {
-    const targets = [directUrl, ...DEFAULT_MIRRORS.map((p) => `${p}${directUrl}`)];
-    for (const u of targets) {
-      try {
-        const upResp = await fetch(u, { headers: { "User-Agent": "gensokyo-workshop-dl/1.0" } });
-        if (upResp.ok) {
-          const ab = await upResp.arrayBuffer();
-          const dispName = encodeURIComponent(mod.filename || "mod.pck");
-          return new Response(ab, {
-            status: 200,
-            headers: corsHeaders({
-              "Content-Type": "application/octet-stream",
-              "Content-Disposition": `attachment; filename="mod.pck"; filename*=UTF-8''${dispName}`,
-              "X-Mod-Sha256": mod.sha256 || "",
-              "Cache-Control": "no-store",
-            }),
-          });
-        }
-      } catch {
-        continue;
-      }
-    }
-  }
+  const preferDirect = reqUrl.searchParams.get("direct") === "1";
+  const redirectTarget =
+    directUrl.startsWith("https://github.com/") && !preferDirect
+      ? `${DEFAULT_MIRRORS[0]}${directUrl}`
+      : directUrl;
 
   return new Response(null, {
     status: 302,
     headers: corsHeaders({
-      Location: directUrl,
-      "Cache-Control": "no-store",
+      Location: redirectTarget,
+      "Cache-Control": "public, max-age=300",
     }),
   });
 }

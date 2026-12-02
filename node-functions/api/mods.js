@@ -112,7 +112,7 @@ export async function onRequestGet(context) {
         status: 200,
         headers: corsHeaders({
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "no-store",
+          "Cache-Control": nocache ? "no-store" : "public, max-age=20, s-maxage=45",
         }),
       }
     );
