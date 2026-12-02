@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:06:44.190Z",
+  "updated_at": "2026-12-02T07:00:45.226Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-pc-esoqxq",
+      "title": "东方沙盒_帕秋莉书库MOD__纯净版_PC",
+      "version": "v1.2",
+      "author": "弹涂",
+      "category": "gameplay",
+      "description": "更好的调节各个mod的提示词",
+      "changelog": "",
+      "filename": "东方沙盒_帕秋莉书库MOD_v1.2_纯净版_PC.pck",
+      "size": 332788,
+      "sha256": "26e76cbeb7f3e14f8eb26f9c37e59054e50b87c74b867df1d0be7f348a1cf4b9",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.2-s17fb/mod-pc-esoqxq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v1.2-s17fb",
+      "release_tag": "mod-mod-pc-esoqxq-v1.2-s17fb",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "帕秋莉书库.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-12-02T07:00:32.529Z",
+      "updated_at": "2026-12-02T07:00:42.913Z"
+    },
     {
       "id": "mod-f9j7tg",
       "title": "东方沙盒_行囊自定义",
