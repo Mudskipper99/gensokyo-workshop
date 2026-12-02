@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T07:00:45.226Z",
+  "updated_at": "2026-12-02T07:01:50.322Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -111,43 +111,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T02:13:15.903Z",
       "updated_at": "2026-12-02T02:05:10.568Z"
-    },
-    {
-      "id": "mod-pc-bdd1rw",
-      "title": "东方沙盒_典籍预设阁MOD__纯净版_PC",
-      "version": "v1.1",
-      "author": "弹涂",
-      "category": "gameplay",
-      "description": "更好的配置世界书",
-      "changelog": "",
-      "filename": "东方沙盒_典籍预设阁MOD_v1.1_纯净版_PC.pck",
-      "size": 281204,
-      "sha256": "c61d4ec318aa42a98c550834f883270e8cddd9ef3716c60f70eaf2557d690001",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-bdd1rw-v1.1-ys9hv/mod-pc-bdd1rw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-bdd1rw-v1.1-ys9hv",
-      "release_tag": "mod-mod-pc-bdd1rw-v1.1-ys9hv",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "典籍预设阁.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
-      "key_scheme": "author_v2",
-      "author_id": "弹涂",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-12-01T15:34:34.521Z",
-      "updated_at": "2026-12-01T17:21:56.782Z"
     },
     {
       "id": "ai-mod-nxjafg",
