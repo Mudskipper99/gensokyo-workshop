@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T13:12:27.827Z",
+  "updated_at": "2026-12-02T13:12:30.416Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-tei87a",
+      "title": "AI自动生成选项",
+      "version": "v1.0",
+      "author": "Jiemi天狗",
+      "category": "gameplay",
+      "description": "-每回合正文生成后，在输入框上方给出 3 个行动选项；点击即等同玩家输入该文本。\n-懒得打字玩家的福音。AI代劳！根据选项弹出就可以选择啦。\n-功能性小模组，并没有对本体做大的改动。",
+      "changelog": "",
+      "filename": "AI自动生成选项.pck",
+      "size": 23262,
+      "sha256": "b56506c3c5dfec60063576d7f0cd5e7180b1a3fdf1ae92e2be3b3f8d6e95470a",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.0-5b8rs/ai-tei87a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-tei87a-v1.0-5b8rs",
+      "release_tag": "mod-ai-tei87a-v1.0-5b8rs",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ChoiceBar.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "f98945d9615e287e7b78ac6720a9c4d508dfe91be4c54bf5c2c08b2c5da126ac",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-02T13:12:21.335Z",
+      "updated_at": "2026-12-02T13:12:26.233Z"
+    },
     {
       "id": "mod-pc-esoqxq",
       "title": "东方沙盒_帕秋莉书库MOD",
