@@ -7,6 +7,7 @@ import {
   updateRelease,
   uploadReleaseAsset,
 } from "./github.js";
+import { isCoverAssetName, isManualAssetName, normalizeCoverFit } from "./media.js";
 
 function sanitizeTagPart(str) {
   return String(str || "")
@@ -154,6 +155,12 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
   let downloadUrl = "";
   let releaseTag = "";
   let releaseUrl = "";
+  let coverUrl = "";
+  let manualUrl = "";
+  let manualType = String(submissionObj.pending_manual_type || "").trim().toLowerCase();
+  let manualFilename = String(submissionObj.pending_manual_filename || "").trim();
+  let manualSize = Math.max(0, Number(submissionObj.pending_manual_size || 0) || 0);
+  const coverFit = normalizeCoverFit(submissionObj.cover_fit);
 
   if (submissionObj.mode === "external") {
     downloadUrl = String(submissionObj.external_url || "").trim();
@@ -211,6 +218,31 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     const pubPck = findPckAsset(pubAssets, submissionObj) || pckAsset;
     downloadUrl = pubPck.browser_download_url;
     releaseUrl = publishedRel.html_url || "";
+
+    const pendingCoverName = String(submissionObj.pending_cover_asset || "").trim();
+    const coverAsset =
+      (pendingCoverName ? pubAssets.find((a) => a.name === pendingCoverName) : null) ||
+      pubAssets.find((a) => isCoverAssetName(a.name));
+    if (coverAsset && coverAsset.browser_download_url) {
+      coverUrl = coverAsset.browser_download_url;
+    }
+
+    const pendingManualName = String(submissionObj.pending_manual_asset || "").trim();
+    const manualAsset =
+      (pendingManualName ? pubAssets.find((a) => a.name === pendingManualName) : null) ||
+      pubAssets.find((a) => isManualAssetName(a.name));
+    if (manualAsset && manualAsset.browser_download_url) {
+      manualUrl = manualAsset.browser_download_url;
+      if (!manualType) {
+        manualType = String(manualAsset.name || "").toLowerCase().endsWith(".pdf") ? "pdf" : "txt";
+      }
+      if (!manualFilename) {
+        manualFilename = manualAsset.name || "";
+      }
+      if (!manualSize) {
+        manualSize = Math.max(0, Number(manualAsset.size || 0) || 0);
+      }
+    }
   }
 
   const audit = submissionObj.server_audit || {};
@@ -230,6 +262,13 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     download_url: downloadUrl,
     release_url: releaseUrl,
     release_tag: releaseTag,
+    media_release_tag: "",
+    cover_url: coverUrl,
+    cover_fit: coverFit,
+    manual_url: manualUrl,
+    manual_type: manualUrl ? (manualType || "pdf") : "",
+    manual_filename: manualUrl ? manualFilename : "",
+    manual_size: manualUrl ? manualSize : 0,
     godot_version: audit.godot_version || "",
     autoloads: Array.isArray(audit.autoloads) ? audit.autoloads : [],
     dependencies: normalizeDependencies(submissionObj.dependencies, [], modId),
@@ -266,6 +305,34 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
         }
         if (!newEntry.description && old.description) {
           newEntry.description = String(old.description).trim().slice(0, 4000);
+        }
+        if (!newEntry.cover_url && !submissionObj.clear_cover && old.cover_url) {
+          newEntry.cover_url = old.cover_url;
+          if (!submissionObj.cover_fit_provided && old.cover_fit) {
+            newEntry.cover_fit = normalizeCoverFit(old.cover_fit);
+          }
+          if (old.media_release_tag) {
+            newEntry.media_release_tag = old.media_release_tag;
+          } else if (old.release_tag) {
+            newEntry.media_release_tag = old.release_tag;
+          }
+        } else if (submissionObj.clear_cover) {
+          newEntry.cover_url = "";
+        }
+        if (!newEntry.manual_url && !submissionObj.clear_manual && old.manual_url) {
+          newEntry.manual_url = old.manual_url;
+          newEntry.manual_type = old.manual_type || "";
+          newEntry.manual_filename = old.manual_filename || "";
+          newEntry.manual_size = Math.max(0, Number(old.manual_size || 0) || 0);
+          if (!newEntry.media_release_tag) {
+            if (old.media_release_tag) newEntry.media_release_tag = old.media_release_tag;
+            else if (old.release_tag) newEntry.media_release_tag = old.release_tag;
+          }
+        } else if (submissionObj.clear_manual) {
+          newEntry.manual_url = "";
+          newEntry.manual_type = "";
+          newEntry.manual_filename = "";
+          newEntry.manual_size = 0;
         }
         if (!depsProvided && Array.isArray(old.dependencies)) {
           newEntry.dependencies = normalizeDependencies(old.dependencies, list, modId);

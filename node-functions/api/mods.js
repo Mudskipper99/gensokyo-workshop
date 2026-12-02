@@ -102,6 +102,8 @@ export async function onRequestGet(context) {
           max_direct_mb: 25,
           chunk_bytes: 3500000,
           external_allowed: true,
+          max_cover_mb: 2,
+          max_manual_mb: 3.5,
         },
         total: mods.length,
         mods,

@@ -102,6 +102,45 @@
       max-height: 580px;
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-top-b1 { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-top-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .cover-thumb {
+      position: relative;
+      width: 144px;
+      height: 81px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(186, 144, 78, 0.62);
+      background: #f3e4c5;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(64, 38, 16, 0.1);
+    }
+    .cover-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .cover-thumb.is-contain img { object-fit: contain; }
+    .cover-thumb:hover img { transform: scale(1.03); }
+    .cover-zoom-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(24, 16, 12, 0.72);
+      color: #fff7ed;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+    .cover-thumb:hover .cover-zoom-badge { opacity: 1; }
     .card-title {
       font-size: 15.5px;
       font-weight: 700;
@@ -177,6 +216,34 @@
     .desc::-webkit-scrollbar-track { background: rgba(196, 155, 92, 0.12); border-radius: 99px; }
     .desc::-webkit-scrollbar-thumb { background: rgba(184, 134, 62, 0.52); border-radius: 99px; }
     .desc::-webkit-scrollbar-thumb:hover { background: rgba(184, 134, 62, 0.8); }
+    .desc-foot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .manual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(184, 134, 62, 0.55);
+      background: rgba(254, 243, 199, 0.85);
+      color: #78350f;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .manual-pill:hover { background: #fde68a; transform: translateY(-1px); }
+    .manual-pill.is-pdf {
+      border-color: rgba(185, 43, 39, 0.4);
+      background: rgba(254, 226, 226, 0.7);
+      color: #991b1b;
+    }
+    .manual-pill.is-pdf:hover { background: #fecaca; }
     .desc-toggle-btn {
       align-self: flex-end;
       border: none;
@@ -187,8 +254,87 @@
       cursor: pointer;
       padding: 1px 4px;
       flex-shrink: 0;
+      margin-left: auto;
     }
     .desc-toggle-btn:hover { text-decoration: underline; }
+    .web-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(24, 15, 10, 0.68);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .web-modal-backdrop.hidden { display: none; }
+    .web-modal-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      width: min(860px, 95vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 46px rgba(24, 12, 6, 0.35);
+    }
+    .web-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(186, 144, 78, 0.4);
+    }
+    .web-modal-head h3 { font-size: 15px; color: #361e16; }
+    .web-modal-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .web-mini-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fffaf0;
+      color: #4a2b17;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .web-mini-btn:hover { border-color: var(--red); color: var(--red); }
+    .web-lightbox-img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #efe4ce;
+      margin: 0 auto;
+      display: block;
+    }
+    .web-manual-iframe {
+      width: 100%;
+      height: 70vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .web-manual-pre {
+      width: 100%;
+      max-height: 70vh;
+      overflow: auto;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fffdf7;
+      color: #2f1b13;
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
     .caps { display: flex; flex-wrap: wrap; gap: 5px; }
     .cap-pill {
       font-size: 11px;
@@ -334,6 +480,36 @@
     </footer>
   </main>
 
+  <div id="webCoverLightbox" class="web-modal-backdrop hidden" onclick="if(event.target===this) closeWebCoverLightbox()">
+    <div class="web-modal-card" style="width:min(760px,95vw);">
+      <div class="web-modal-head">
+        <h3 id="webCoverLightboxTitle">🖼️ MOD 封面原图</h3>
+        <div class="web-modal-tools">
+          <a id="webCoverDownloadLink" class="web-mini-btn" href="#" download>⬇ 下载原图</a>
+          <a id="webCoverRawLink" class="web-mini-btn" href="#" target="_blank" rel="noopener">↗ 新窗口打开</a>
+          <button type="button" class="web-mini-btn" onclick="closeWebCoverLightbox()">✕ 关闭</button>
+        </div>
+      </div>
+      <img id="webCoverLightboxImg" class="web-lightbox-img" alt="MOD 封面原图" />
+    </div>
+  </div>
+
+  <div id="webManualModal" class="web-modal-backdrop hidden" onclick="if(event.target===this) closeWebManualModal()">
+    <div class="web-modal-card">
+      <div class="web-modal-head">
+        <h3 id="webManualModalTitle">📘 MOD 说明书</h3>
+        <div class="web-modal-tools">
+          <button type="button" id="webManualCopyBtn" class="web-mini-btn" style="display:none;" onclick="copyWebManualText()">📋 复制全文</button>
+          <a id="webManualDownloadLink" class="web-mini-btn" href="#" download>⬇ 下载原文件</a>
+          <a id="webManualRawLink" class="web-mini-btn" href="#" target="_blank" rel="noopener">↗ 新窗口打开</a>
+          <button type="button" class="web-mini-btn" onclick="closeWebManualModal()">✕ 关闭</button>
+        </div>
+      </div>
+      <iframe id="webManualIframe" class="web-manual-iframe" style="display:none;"></iframe>
+      <pre id="webManualPre" class="web-manual-pre" style="display:none;"></pre>
+    </div>
+  </div>
+
   <script>
     let allMods = [];
     const CAT_MAP = {
@@ -470,8 +646,40 @@
         const isLiked = Boolean(likedMap[m.id]);
         const likes = Math.max(0, Math.floor(Number(m.likes || 0) || 0));
         const downloads = Math.max(0, Math.floor(Number(m.downloads || 0) || 0));
-        return `
-          <article class="card">
+        const hasCover = Boolean(m.cover_url);
+        const hasManual = Boolean(m.manual_url);
+        const coverVer = encodeURIComponent(m.updated_at || m.cover_url || "");
+        const coverSrc = `/api/media?id=${encodeURIComponent(m.id)}&kind=cover&v=${coverVer}`;
+        const coverFitCls = String(m.cover_fit || "cover").toLowerCase() === "contain" ? " is-contain" : "";
+        const manualIsPdf = String(m.manual_type || "").toLowerCase() === "pdf" || String(m.manual_url || "").toLowerCase().includes(".pdf");
+        const manualBtnHtml = hasManual
+          ? `<button type="button" class="manual-pill${manualIsPdf ? " is-pdf" : ""}" onclick="openWebManualModal('${esc(m.id)}')">${manualIsPdf ? "📕 说明书 (PDF)" : "📄 说明书 (TXT)"}</button>`
+          : "";
+        const descBarHtml = (manualBtnHtml || descToggleHtml)
+          ? `<div class="desc-foot-bar">${manualBtnHtml}${descToggleHtml}</div>`
+          : "";
+        const headerHtml = hasCover
+          ? `
+            <div class="card-top-b1">
+              <div class="card-top-info">
+                <div class="card-title-row">
+                  <div class="card-title" title="${esc(m.title)}">${esc(m.title)}</div>
+                  <span class="ver-tag">${esc(m.version)}</span>
+                </div>
+                <div class="meta-row">
+                  <span>作者：${esc(m.author)}</span>
+                  <span>${esc(CAT_MAP[m.category] || m.category)}</span>
+                  <span>${fmtSize(m.size)}</span>
+                </div>
+                <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span></div>
+              </div>
+              <div class="cover-thumb${coverFitCls}" onclick="openWebCoverLightbox('${esc(m.id)}')" title="点击查看封面原图">
+                <img src="${coverSrc}" alt="${esc(m.title)} 封面" loading="lazy" />
+                <span class="cover-zoom-badge">🔍 原图</span>
+              </div>
+            </div>
+          `
+          : `
             <div class="card-top">
               <div class="card-title" title="${esc(m.title)}">${esc(m.title)}</div>
               <span class="ver-tag">${esc(m.version)}</span>
@@ -482,10 +690,14 @@
               <span>${fmtSize(m.size)}</span>
             </div>
             <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span></div>
+          `;
+        return `
+          <article class="card">
+            ${headerHtml}
             ${depsHtml}
             <div class="desc-wrap">
               <div class="desc">${esc(rawDesc)}</div>
-              ${descToggleHtml}
+              ${descBarHtml}
             </div>
             <div class="caps">${caps}</div>
             <div class="card-foot">
@@ -562,6 +774,86 @@
       const expanded = card.classList.toggle("is-expanded");
       btn.textContent = expanded ? "🔼 收起简介" : "📖 展开完整简介 ▾";
     }
+
+    function openWebCoverLightbox(modId) {
+      const m = allMods.find((x) => x.id === modId);
+      if (!m || !m.cover_url) return;
+      const v = encodeURIComponent(m.updated_at || m.cover_url || "");
+      const url = `/api/media?id=${encodeURIComponent(m.id)}&kind=cover&v=${v}`;
+      const dlUrl = `/api/media?id=${encodeURIComponent(m.id)}&kind=cover&download=1&v=${v}`;
+      document.getElementById("webCoverLightboxTitle").textContent = `🖼️ ${m.title} (${m.version}) · 封面原图`;
+      document.getElementById("webCoverLightboxImg").src = url;
+      document.getElementById("webCoverDownloadLink").href = dlUrl;
+      document.getElementById("webCoverRawLink").href = url;
+      document.getElementById("webCoverLightbox").classList.remove("hidden");
+    }
+
+    function closeWebCoverLightbox() {
+      document.getElementById("webCoverLightbox").classList.add("hidden");
+      document.getElementById("webCoverLightboxImg").src = "";
+    }
+
+    async function openWebManualModal(modId) {
+      const m = allMods.find((x) => x.id === modId);
+      if (!m || !m.manual_url) return;
+      const v = encodeURIComponent(m.updated_at || m.manual_url || "");
+      const url = `/api/media?id=${encodeURIComponent(m.id)}&kind=manual&v=${v}`;
+      const dlUrl = `/api/media?id=${encodeURIComponent(m.id)}&kind=manual&download=1&v=${v}`;
+      const isPdf = String(m.manual_type || "").toLowerCase() === "pdf" || String(m.manual_url || "").toLowerCase().includes(".pdf");
+      const fname = m.manual_filename || (isPdf ? `${m.title}_说明书.pdf` : `${m.title}_说明书.txt`);
+      document.getElementById("webManualModalTitle").textContent = `${isPdf ? "📕" : "📄"} ${m.title} · ${fname}`;
+      document.getElementById("webManualDownloadLink").href = dlUrl;
+      document.getElementById("webManualRawLink").href = url;
+      const iframe = document.getElementById("webManualIframe");
+      const pre = document.getElementById("webManualPre");
+      const copyBtn = document.getElementById("webManualCopyBtn");
+      document.getElementById("webManualModal").classList.remove("hidden");
+
+      if (isPdf) {
+        pre.style.display = "none";
+        pre.textContent = "";
+        copyBtn.style.display = "none";
+        iframe.style.display = "block";
+        iframe.src = url;
+      } else {
+        iframe.style.display = "none";
+        iframe.src = "";
+        pre.style.display = "block";
+        pre.textContent = "⏳ 正在读取 TXT 说明书内容...";
+        copyBtn.style.display = "inline-block";
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          pre.textContent = await resp.text();
+        } catch (err) {
+          pre.textContent = `❌ 加载失败：${err && err.message ? err.message : err}（可尝试点击右上角「⬇ 下载原文件」）`;
+        }
+      }
+    }
+
+    function closeWebManualModal() {
+      document.getElementById("webManualModal").classList.add("hidden");
+      document.getElementById("webManualIframe").src = "";
+    }
+
+    async function copyWebManualText() {
+      const txt = document.getElementById("webManualPre").textContent || "";
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("webManualCopyBtn");
+        const orig = btn.textContent;
+        btn.textContent = "✅ 已复制";
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      } catch {}
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeWebCoverLightbox();
+        closeWebManualModal();
+      }
+    });
 
     loadMods(true);
   </script>

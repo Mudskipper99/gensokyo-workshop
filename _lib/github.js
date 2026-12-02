@@ -112,6 +112,25 @@ export async function getReleaseById(repo, token, releaseId) {
   return await ghJson(`${API_BASE}/repos/${repo}/releases/${releaseId}?_t=${Date.now()}`, token);
 }
 
+export async function getReleaseByTag(repo, token, tagName) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases/tags/${encodeURIComponent(tagName)}?_t=${Date.now()}`, token);
+}
+
+export async function createPublishedRelease(repo, token, { tagName, name, body = "" }) {
+  return await ghJson(`${API_BASE}/repos/${repo}/releases`, token, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tag_name: tagName,
+      target_commitish: "main",
+      name,
+      body,
+      draft: false,
+      prerelease: false,
+    }),
+  });
+}
+
 export async function createDraftRelease(repo, token, { tagName, name, body = "" }) {
   return await ghJson(`${API_BASE}/repos/${repo}/releases`, token, {
     method: "POST",

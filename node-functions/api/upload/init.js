@@ -73,6 +73,10 @@ export async function onRequestPost(context) {
   const whitelistKey = String(body.whitelist_key || "").trim();
   const clientAudit = body.client_audit && typeof body.client_audit === "object" ? body.client_audit : null;
   const hasDeps = Object.prototype.hasOwnProperty.call(body, "dependencies");
+  const coverFitProvided = Object.prototype.hasOwnProperty.call(body, "cover_fit");
+  const coverFit = String(body.cover_fit || "").trim().toLowerCase() === "contain" ? "contain" : "cover";
+  const clearCover = Boolean(body.clear_cover);
+  const clearManual = Boolean(body.clear_manual);
   if (hasDeps && !Array.isArray(body.dependencies)) {
     return jsonResponse({ ok: false, error: "dependencies 必须为数组" }, 400);
   }
@@ -204,6 +208,10 @@ export async function onRequestPost(context) {
       author_id: boundAuthorId,
       dependencies,
       dependencies_provided: hasDeps,
+      cover_fit: coverFit,
+      cover_fit_provided: coverFitProvided,
+      clear_cover: clearCover,
+      clear_manual: clearManual,
       client_audit: clientAudit,
       server_audit: clientAudit || {
         level: "warn",
@@ -260,6 +268,10 @@ export async function onRequestPost(context) {
     author_id: boundAuthorId,
     dependencies,
     dependencies_provided: hasDeps,
+    cover_fit: coverFit,
+    cover_fit_provided: coverFitProvided,
+    clear_cover: clearCover,
+    clear_manual: clearManual,
     client_audit: clientAudit,
     server_audit:
       mode === "external"
