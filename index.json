@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T13:12:30.416Z",
+  "updated_at": "2026-12-02T13:31:02.148Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -796,12 +796,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "检出 3 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "dbc48add35349ef0c1b4970ed8773a56bc4fb12babd581b3575a64a0d03772e2",
-      "key_scheme": "legacy",
-      "author_id": "",
+      "update_key_hash": "551bdcc2b38ed06ffb6e666539f6cf6a2dfee16abee502a66d446d4fa4e2f4ed",
+      "key_scheme": "author_v2",
+      "author_id": "引梦归",
       "reviewer_note": "",
       "created_at": "2026-11-30T16:55:45.061Z",
-      "updated_at": "2026-12-01T06:08:18.872Z"
+      "updated_at": "2026-12-02T13:31:00.878Z"
     },
     {
       "id": "mod-koalqg",
