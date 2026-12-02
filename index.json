@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T12:06:56.426Z",
+  "updated_at": "2026-12-02T12:18:12.707Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-aasxcq",
+      "title": "茨木华扇和她的家",
+      "version": "v1.0",
+      "author": "kiki",
+      "category": "visual",
+      "description": "添加了角色华扇。",
+      "changelog": "",
+      "filename": "茨木华扇.pck",
+      "size": 8204705,
+      "sha256": "9eeada170318d40622db541fa36f1438dfb8f0bf5bb212a932dcfae02b3ffebe",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-aasxcq-v1.0-3dg4k/mod-aasxcq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-aasxcq-v1.0-3dg4k",
+      "release_tag": "mod-mod-aasxcq-v1.0-3dg4k",
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "KasenMapPatch.gd",
+        "KasenPalace.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 10 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "fea4514294a1b070c906036e33b4efb025a95cdce4d2f829a5673afbe784fb21",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-02T12:17:46.662Z",
+      "updated_at": "2026-12-02T12:18:09.741Z"
+    },
     {
       "id": "mod-zyeyng",
       "title": "东方天空璋",
