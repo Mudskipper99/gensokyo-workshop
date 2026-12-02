@@ -1,43 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:53:09.911Z",
+  "updated_at": "2026-12-02T10:53:50.966Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
-    {
-      "id": "mod-mjzhfw",
-      "title": "鸦儿报宴",
-      "version": "0.8",
-      "author": "幻想乡之酒",
-      "category": "utility",
-      "description": "每次玩家点床睡到早上06:00，鸦儿就在原生「🔔动态」里捎来一句宴会风闻。 \n-触发：在原版睡眠和体力恢复结算完成后播报。普通行动走到06:00和读档不触发。\n-选场：读取原版日程，从红魔馆晚宴、博丽神社酒宴、永远亭月都万象展、人间之里岁时大祭典中，挑选今天或往后最近的一场。每次醒来只报一条。\n-措辞：距活动还有三天以上只报模糊地点。从 N−2 起，依次用“后天”“明天”“今天”，并给出具体开场时间。\n以第5天的红魔馆晚宴为例：\n第2天醒来　窗外的鸦儿叽叽喳喳地议论着：【听说下一场宴会在红魔馆前庭。】\n第3天醒来　窗外的鸦儿叽叽喳喳地议论着：【听说红魔馆后天晚上七点在前庭开席。】",
-      "changelog": "",
-      "filename": "CrowBanquet.pck",
-      "size": 3436,
-      "sha256": "da20c5acbe573044e12231e9229cd17f0116ec1c5b1ebad4182115c6d914e958",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-mjzhfw-0.8-07b62/CrowBanquet.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-mjzhfw-0.8-07b62",
-      "release_tag": "mod-mod-mjzhfw-0.8-07b62",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "CrowBanquetModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "a85475b336f79d064be1cf645a0a21050edef623db2b8c6bddc8f18bd07840f7",
-      "key_scheme": "author_v2",
-      "author_id": "幻想乡之酒",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-02T10:49:15.426Z",
-      "updated_at": "2026-12-02T10:53:09.911Z"
-    },
     {
       "id": "mod-xeb1gq",
       "title": "鸦儿报宴",
