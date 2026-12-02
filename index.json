@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T09:29:51.875Z",
+  "updated_at": "2026-12-02T09:30:01.872Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -561,52 +561,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T10:00:07.279Z",
       "updated_at": "2026-12-01T11:39:15.883Z"
-    },
-    {
-      "id": "yuri-jtvhla",
-      "title": "外界",
-      "version": "v1.10",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "Yuri大无敌_v1.10\n\n定位：额外玩法内容包，依赖 Yuri前置。\n\n内容：\n- 三个额外出身：\n  - 外来的强者\n  - 幻想乡隐居者\n  - 幻想超越者\n- 三维上限分两层：\n  - 所有出身：体魄/灵魔/学艺上限统一放开到 999\n  - 三个大无敌出身：体魄/灵魔/学艺进一步无上限，属性面板只显示当前值\n- 体魄关联体力上限：20 点以内 100，20 点以后每点 +1\n- 体魄关联走路速度：\n  - 耗时 = 基础耗时 × clamp(1 - (体魄-20)/120, 0, 1)\n  - 100 体魄：30 分钟路程约 10 分钟\n  - 最低 1 分钟\n  - 影响普通步行、冥界石阶、大地图步行\n- 体魄关联叙事肉身强度：\n  - 按体魄分 9 档，从「体魄偏弱」到「远超凡人极限」\n  - AI 描写受击、坠落、被撞、负重时按对应强度处理\n  - 高体魄不会被写成轻易被打趴、打断骨或一碰就倒\n- 体魄免疫：\n  - 60 体魄及以上：不会得风寒感冒\n  - 80 体魄及以上：不会中毒\n- 体魄回体力：\n  - 100 体魄及以上：每游戏 5 分钟自然恢复 1 点体力\n\n支持 F12 总控：提供抽屉状态显示，禁用后停止工作\n\n依赖：Yuri前置 v1.20\n加载位置：外界之前",
-      "changelog": "",
-      "filename": "Yuri大无敌_v1.10.pck",
-      "size": 7528,
-      "sha256": "052464936d0aa8b1392e5ba13e4a15fa70bc8349f71605ce3b70381923cdb3c7",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-jtvhla-v1.10-mifkn/yuri-jtvhla.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-jtvhla-v1.10-mifkn",
-      "release_tag": "mod-yuri-jtvhla-v1.10-mifkn",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "yuri_dawudi.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "yuri-dfggqg",
-          "title": "Yuri前置",
-          "autoloads": [
-            "mod_api.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T12:23:33.503Z",
-      "updated_at": "2026-12-01T11:38:22.731Z"
     },
     {
       "id": "mod-ns6qew",
