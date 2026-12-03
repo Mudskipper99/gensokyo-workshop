@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:27:15.540Z",
+  "updated_at": "2026-12-03T13:27:52.591Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 60584,
       "sha256": "38de3a96b0336964dbeb8f9154ff3d70c8a1c1147f1b080a4feb98eda45fa3c5",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-wvjjcw-v1.0.1-la2kx/1-2-2-3-mod-wvjjcw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-wvjjcw-v1.0.1-la2kx",
-      "release_tag": "mod-1-2-2-3-mod-wvjjcw-v1.0.1-la2kx",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-wvjjcw-v1.0.1-lav97/1-2-2-3-mod-wvjjcw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-wvjjcw-v1.0.1-lav97",
+      "release_tag": "mod-1-2-2-3-mod-wvjjcw-v1.0.1-lav97",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -45,7 +45,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:21:51.207Z",
-      "updated_at": "2026-12-03T13:27:10.956Z"
+      "updated_at": "2026-12-03T13:27:48.154Z"
     },
     {
       "id": "mod-qqhlja",
