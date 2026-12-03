@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:31:05.786Z",
+  "updated_at": "2026-12-03T13:38:49.785Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "1-2-2-3-mod-tycsg",
       "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
-      "version": "v0.5.2",
+      "version": "v0.5.3",
       "author": "A",
       "category": "gameplay",
       "description": "非口胡流的战斗爱好者强推，劲推，猛推！是作者心血之作！\n和病娇MOD与逆推MOD等顺应欲望之物完全相反的作品！\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。通过不断战斗，来解锁更多符卡，特殊被动，成为新一代最强吧！\n与东方神兵录MOD联动，可降低前期难度。",
       "changelog": "",
-      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5.2测试版.pck",
-      "size": 538804,
-      "sha256": "b4553a58813aba51dfa27906a80c5819a7cbad8ebee8a1da26f82a6565895b15",
+      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5.3测试版.pck",
+      "size": 540426,
+      "sha256": "a1ea8cff7d1579da7c00b4cf1d610d4f62cd871c67f7f84c7553601be831d1be",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.2-lf0a2/1-2-2-3-mod-tycsg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.5.2-lf0a2",
-      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.2-lf0a2",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.3-loy9t/1-2-2-3-mod-tycsg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.5.3-loy9t",
+      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.3-loy9t",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -45,7 +45,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:29:50.701Z",
-      "updated_at": "2026-12-03T13:31:01.352Z"
+      "updated_at": "2026-12-03T13:38:45.162Z"
     },
     {
       "id": "mod-hxkzsq",
