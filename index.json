@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:50:54.767Z",
+  "updated_at": "2026-12-03T04:49:54.933Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-fplgga",
+      "title": "加速对话",
+      "version": "v1.0",
+      "author": "灵不区！",
+      "category": "gameplay",
+      "description": "加速ai生文速度，使用dsh制作",
+      "changelog": "",
+      "filename": "加速对话.pck",
+      "size": 27860,
+      "sha256": "2762107da69336b5d485cd52ddbfa9d32f25d5a0b6876728a65b3641015d2c34",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-fplgga-v1.0-2sr58/mod-fplgga.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-fplgga-v1.0-2sr58",
+      "release_tag": "mod-mod-fplgga-v1.0-2sr58",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ZZAIFast.gd"
+      ],
+      "dependencies": [],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 8 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "adbe9dca057ee3a04e785b8a4be0a1ae90d65f753eebe1098a42da62eded30b4",
+      "key_scheme": "author_v2",
+      "author_id": "灵不区！",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T04:49:43.209Z",
+      "updated_at": "2026-12-03T04:49:49.843Z"
+    },
     {
       "id": "mod-qqhlja",
       "title": "更合理的多人快乐场景描述MOD",
