@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:06:10.551Z",
+  "updated_at": "2026-12-03T17:06:28.049Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-oqayg",
-      "title": "外界__纯净脱钩版",
-      "version": "v1.23",
+      "title": "大地图移动__纯净脱钩版",
+      "version": "v2.3",
       "author": "yuri",
       "category": "gameplay",
       "description": "",
       "changelog": "",
-      "filename": "外界_v1.23_纯净脱钩版.pck",
-      "size": 3901935,
-      "sha256": "176894938e338afb62bd8721b685eec64f2f6b668413cef03e60f5f340ab06c6",
+      "filename": "大地图移动_v2.3_纯净脱钩版.pck",
+      "size": 17741,
+      "sha256": "fefe2a83ecb9f91a9918af62c4336132e200a1bf539d3344f35f7455efea3954",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-oqayg-v1.23-t3bg5/mod-oqayg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-oqayg-v1.23-t3bg5",
-      "release_tag": "mod-mod-oqayg-v1.23-t3bg5",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-oqayg-v2.3-t3z1g/mod-oqayg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-oqayg-v2.3-t3z1g",
+      "release_tag": "mod-mod-oqayg-v2.3-t3z1g",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -27,8 +27,7 @@
       "manual_size": 0,
       "godot_version": "4.7.2",
       "autoloads": [
-        "outside_map.gd",
-        "v123_CardMerge.gd"
+        "map_move_mod.gd"
       ],
       "dependencies": [],
       "security_level": "safe",
@@ -39,13 +38,13 @@
         "零联网",
         "本地存档/配置读写"
       ],
-      "audit_summary": "通过全部 5 道静态安检（共 55 项文件），纯明文源码且零联网，可放心食用。",
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
       "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
       "key_scheme": "author_v2",
       "author_id": "yuri",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-03T17:05:11.132Z",
-      "updated_at": "2026-12-03T17:05:52.721Z"
+      "updated_at": "2026-12-03T17:06:23.475Z"
     },
     {
       "id": "mod-vpgkzq",
