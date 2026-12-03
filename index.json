@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T18:29:24.532Z",
+  "updated_at": "2026-12-03T18:29:38.941Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-qdgzra",
+      "title": "幻想乡存档桥",
+      "version": "0.1",
+      "author": "匿名作者",
+      "category": "utility",
+      "description": "支持导出 JSON存档，导出到 /storage/emulated/0/Download/幻想乡存档/ 目录，文件名幻想乡纪行_<角色名>_第N天.json，可用面板的导入存档(.json)直接导回。",
+      "changelog": "",
+      "filename": "幻想乡存档桥.pck",
+      "size": 3440,
+      "sha256": "9dea05974a0d6982d2c3b71d9bf5e5eb16c82aa8d1074e4b5a6348771ee5cd4c",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-qdgzra-0.1-w2yr2/mod-qdgzra.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-qdgzra-0.1-w2yr2",
+      "release_tag": "mod-mod-qdgzra-0.1-w2yr2",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "SaveBridge.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "494e379f857c336c0e83d42800ed08c6754280c1374d6ff55a65ea80cab75ed1",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T18:29:30.796Z",
+      "updated_at": "2026-12-03T18:29:35.647Z"
+    },
     {
       "id": "ai-mod-nxjafg",
       "title": "东方沙盒 AI优化代理MOD",
