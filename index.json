@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:10:51.611Z",
+  "updated_at": "2026-12-03T13:12:00.992Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -11,13 +11,13 @@
       "category": "gameplay",
       "description": "1.· 可以使得多人快乐的时候剧情更加生动流水，也防止多人快乐时有些角色没有描述也无事可做，防止主角的棍子突然同时打向多个人等等描述的优化。\n2.· 仅在快乐的场景生效：扫描玩家输入+最近剧情历史，必须通过mod设置里的触发词才能触发提示词，命中触发词才注入，平时零注入，触发词可以自己设置。\n3.· 修复了没触发提示词，驳回频率也变快的bug",
       "changelog": "",
-      "filename": "东方沙盒_色色场景提示词MOD_v1.1.pck",
-      "size": 28448,
-      "sha256": "90e40300f38072d2207d962959342bd421fc7587c98b327400a55229f24fe51a",
+      "filename": "更合理的多人色色场景描述MOD_v1.0.pck",
+      "size": 27520,
+      "sha256": "1612e4b7c87c711fe6be1d83f90d338ae8b72624f7a9353d2a5c0577af2b4ddd",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-qqhlja-v1.1-kozey/mod-qqhlja.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-qqhlja-v1.1-kozey",
-      "release_tag": "mod-mod-qqhlja-v1.1-kozey",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-qqhlja-v1.1-kqh1y/mod-qqhlja.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-qqhlja-v1.1-kqh1y",
+      "release_tag": "mod-mod-qqhlja-v1.1-kqh1y",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -44,7 +44,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T19:55:53.918Z",
-      "updated_at": "2026-12-03T13:10:47.101Z"
+      "updated_at": "2026-12-03T13:11:56.657Z"
     },
     {
       "id": "ai-tei87a",
