@@ -1,8 +1,63 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T15:37:58.503Z",
+  "updated_at": "2026-12-03T15:38:49.462Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-m53a",
+      "title": "创作接口更新_幻想乡动态异变录MOD_测试版",
+      "version": "v0.402",
+      "author": "A",
+      "category": "gameplay",
+      "description": "与原版并行的新一套异变模式，内含多套原创异变剧本，也包括自发异变机制。\n含多种角度参与异变的选择自由，比如异变发起者的近卫军，或者想从内部善后的和事佬，已经最经典的城管讨伐队！\n异变完成后提供大量五维属性经验，用于挺过后期的刷级。\n也会提供特殊信物，与东方神兵录MOD联动，信物可作为精品饰品装备。",
+      "changelog": "",
+      "filename": "创作接口更新_幻想乡动态异变录MOD_v0.4测试版.pck",
+      "size": 178147,
+      "sha256": "8ba0638a633672d074b1bf557e579f1d4542522b5dac8180a90d7eb2beec36c3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-m53a-v0.402-pz9k4/mod-m53a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-m53a-v0.402-pz9k4",
+      "release_tag": "mod-mod-m53a-v0.402-pz9k4",
+      "media_release_tag": "mod-mod-m53a-v0.401-m50ou",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-m53a-v0.401-m50ou/manual_7m4mb4qrg.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "幻想乡动态异变录MOD_v0.4_玩法说明书.pdf",
+      "manual_size": 1075866,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "IncidentModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "e52b57d52b10e3f9703434adc1024886a64a7248e6b6ca58ee3cb34649c02a94",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T05:14:46.739Z",
+      "updated_at": "2026-12-03T15:38:44.954Z"
+    },
     {
       "id": "1-2-2-3-mod-7ounya",
       "title": "伴侣思慕与逆推MOD",
@@ -186,61 +241,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:29:50.701Z",
       "updated_at": "2026-12-03T13:54:18.244Z"
-    },
-    {
-      "id": "mod-m53a",
-      "title": "创作接口更新_幻想乡动态异变录MOD_测试版",
-      "version": "v0.401",
-      "author": "A",
-      "category": "gameplay",
-      "description": "与原版并行的新一套异变模式，内含多套原创异变剧本，也包括自发异变机制。\n含多种角度参与异变的选择自由，比如异变发起者的近卫军，或者想从内部善后的和事佬，已经最经典的城管讨伐队！\n异变完成后提供大量五维属性经验，用于挺过后期的刷级。\n也会提供特殊信物，与东方神兵录MOD联动，信物可作为精品饰品装备。",
-      "changelog": "",
-      "filename": "创作接口更新_幻想乡动态异变录MOD_v0.4测试版.pck",
-      "size": 178147,
-      "sha256": "8ba0638a633672d074b1bf557e579f1d4542522b5dac8180a90d7eb2beec36c3",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-m53a-v0.401-m50ou/mod-m53a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-m53a-v0.401-m50ou",
-      "release_tag": "mod-mod-m53a-v0.401-m50ou",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-m53a-v0.401-m50ou/manual_7m4mb4qrg.pdf",
-      "manual_type": "pdf",
-      "manual_filename": "幻想乡动态异变录MOD_v0.4_玩法说明书.pdf",
-      "manual_size": 1075866,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "IncidentModUI.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "1-2-2-3-mod-tycsg",
-          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
-          "autoloads": [
-            "TacticalSpellModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "e52b57d52b10e3f9703434adc1024886a64a7248e6b6ca58ee3cb34649c02a94",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T05:14:46.739Z",
-      "updated_at": "2026-12-03T13:51:14.937Z"
     },
     {
       "id": "1-2-2-3-mod-wvjjcw",
