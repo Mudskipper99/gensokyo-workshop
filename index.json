@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:01:48.195Z",
+  "updated_at": "2026-12-03T16:05:42.684Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -64,7 +64,7 @@
       "version": "v0.402",
       "author": "A",
       "category": "gameplay",
-      "description": "与原版并行的新一套异变模式，内含多套原创异变剧本，也包括自发异变机制。\n含多种角度参与异变的选择自由，比如异变发起者的近卫军，或者想从内部善后的和事佬，已经最经典的城管讨伐队！\n异变完成后提供大量五维属性经验，用于挺过后期的刷级。\n也会提供特殊信物，与东方神兵录MOD联动，信物可作为精品饰品装备。",
+      "description": "独立的剧本扩展包MOD已上线\n与原版并行的新一套异变模式，内含多套原创异变剧本，也包括自发异变机制。\n含多种角度参与异变的选择自由，比如异变发起者的近卫军，或者想从内部善后的和事佬，已经最经典的城管讨伐队！\n异变完成后提供大量五维属性经验，用于挺过后期的刷级。\n也会提供特殊信物，与东方神兵录MOD联动，信物可作为精品饰品装备。",
       "changelog": "",
       "filename": "创作接口更新_幻想乡动态异变录MOD_v0.4测试版.pck",
       "size": 178147,
@@ -94,6 +94,16 @@
           "required": false,
           "external": false,
           "note": ""
+        },
+        {
+          "mod_id": "mod-n9r7w",
+          "title": "东方沙盒_幻想乡原创异变扩展包MOD",
+          "autoloads": [
+            "OriginalIncidentsPackMod.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
         }
       ],
       "security_level": "safe",
@@ -111,7 +121,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T05:14:46.739Z",
-      "updated_at": "2026-12-03T15:38:44.954Z"
+      "updated_at": "2026-12-03T16:05:42.684Z"
     },
     {
       "id": "1-2-2-3-mod-7ounya",
