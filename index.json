@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:29:38.815Z",
+  "updated_at": "2026-12-03T13:31:05.786Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-tycsg",
+      "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+      "version": "v0.5.2",
+      "author": "A",
+      "category": "gameplay",
+      "description": "非口胡流的战斗爱好者强推，劲推，猛推！是作者心血之作！\n和病娇MOD与逆推MOD等顺应欲望之物完全相反的作品！\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。通过不断战斗，来解锁更多符卡，特殊被动，成为新一代最强吧！\n与东方神兵录MOD联动，可降低前期难度。",
+      "changelog": "",
+      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5.2测试版.pck",
+      "size": 538804,
+      "sha256": "b4553a58813aba51dfa27906a80c5819a7cbad8ebee8a1da26f82a6565895b15",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.2-lf0a2/1-2-2-3-mod-tycsg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.5.2-lf0a2",
+      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.2-lf0a2",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TacticalSpellModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:29:50.701Z",
+      "updated_at": "2026-12-03T13:31:01.352Z"
+    },
     {
       "id": "mod-hxkzsq",
       "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
@@ -770,43 +814,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T14:29:43.951Z",
       "updated_at": "2026-12-01T15:18:18.411Z"
-    },
-    {
-      "id": "1-2-2-3-mod-tycsg",
-      "title": "烈幻入符卡对决MOD_测试版",
-      "version": "v0.51",
-      "author": "A",
-      "category": "gameplay",
-      "description": "非口胡流的战斗爱好者强推，劲推，猛推！是作者心血之作！\n和病娇MOD与逆推MOD等顺应欲望之物完全相反的作品！\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。通过不断战斗，来解锁更多符卡，特殊被动，成为新一代最强吧！\n与东方神兵录MOD联动，可降低前期难度。",
-      "changelog": "",
-      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5测试版.pck",
-      "size": 496865,
-      "sha256": "fcf1c0954e8dc9a6afaa2acc42a7e80ab8e4b9246f717b321e55fcad3b87095c",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.51-sz3wq/1-2-2-3-mod-tycsg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.51-sz3wq",
-      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.51-sz3wq",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "TacticalSpellModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:29:50.701Z",
-      "updated_at": "2026-12-01T14:39:18.461Z"
     },
     {
       "id": "lie-mod-villvw",
