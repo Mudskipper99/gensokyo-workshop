@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T09:28:25.994Z",
+  "updated_at": "2026-12-03T09:33:03.779Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,7 +9,7 @@
       "version": "v1.7",
       "author": "kiki",
       "category": "story",
-      "description": "加入了天空璋角色和对应异变，添加了bgm与日历功能。右侧有四季异变按钮。可以看任务和选按钮。异变默认会在下一个夏天开启。想要直接开启异变的代码：.bot 东方天空璋 开",
+      "description": "加入了天空璋角色和对应异变，添加了bgm与日历功能。右侧有四季异变按钮。可以看任务和选按钮。异变默认会在下一个夏天开启。想要直接开启异变的代码：.bot 东方天空璋 开\n有bug反馈请联系：1923946137",
       "changelog": "",
       "filename": "东方天空璋.pck",
       "size": 10364454,
@@ -44,7 +44,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T08:46:06.114Z",
-      "updated_at": "2026-12-03T09:28:23.211Z"
+      "updated_at": "2026-12-03T09:33:03.779Z"
     },
     {
       "id": "mod-fplgga",
