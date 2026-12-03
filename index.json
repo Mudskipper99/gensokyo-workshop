@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:03:19.832Z",
+  "updated_at": "2026-12-03T17:03:46.355Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "yuri-avpxcq",
       "title": "Yuri大无敌__纯净脱钩版",
-      "version": "v1.11",
+      "version": "v2.6",
       "author": "yuri",
       "category": "gameplay",
       "description": "",
       "changelog": "",
-      "filename": "Yuri大无敌_v1.11_纯净脱钩版.pck",
-      "size": 18803,
-      "sha256": "388798b2d25852ffdb8f1da23cc95125d6b17f8ee5efdb8bca211eb9fedbb1b2",
+      "filename": "不死轮回_v2.6_纯净脱钩版.pck",
+      "size": 34664,
+      "sha256": "6544b3468f2338f4f6a3c5de5986c444d9e8f4c64dae3c8f77a91c36aa037129",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-avpxcq-v1.11-szxvy/yuri-avpxcq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-avpxcq-v1.11-szxvy",
-      "release_tag": "mod-yuri-avpxcq-v1.11-szxvy",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-avpxcq-v2.6-t0i8w/yuri-avpxcq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-avpxcq-v2.6-t0i8w",
+      "release_tag": "mod-yuri-avpxcq-v2.6-t0i8w",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -27,7 +27,7 @@
       "manual_size": 0,
       "godot_version": "4.7.2",
       "autoloads": [
-        "yuri_dawudi.gd"
+        "undying_cycle.gd"
       ],
       "dependencies": [],
       "security_level": "safe",
@@ -35,7 +35,8 @@
       "zero_network": true,
       "capabilities": [
         "纯明文源码",
-        "零联网"
+        "零联网",
+        "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
       "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
@@ -43,7 +44,7 @@
       "author_id": "yuri",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-03T17:03:09.477Z",
-      "updated_at": "2026-12-03T17:03:15.234Z"
+      "updated_at": "2026-12-03T17:03:41.603Z"
     },
     {
       "id": "ai-4rozgg",
