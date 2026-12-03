@@ -2,7 +2,7 @@ import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/a
 import { getIndexJson } from "../../_lib/github.js";
 import { guessMediaMime } from "../../_lib/media.js";
 
-const DEFAULT_MIRRORS = ["https://ghfast.top/", "https://gh-proxy.com/", "https://mirror.ghproxy.com/"];
+const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
 const INDEX_CACHE_TTL_MS = 30 * 1000;
 const _indexCache = new Map(); // repo -> { ts, index }
 

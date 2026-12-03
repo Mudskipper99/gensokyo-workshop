@@ -514,7 +514,7 @@
     let allMods = [];
     let usingFallbackSource = false;
     const DEFAULT_REPO_NAME = "Mudskipper99/gensokyo-workshop";
-    const FALLBACK_MIRROR_PREFIX = "https://ghfast.top/";
+    const FALLBACK_MIRROR_PREFIX = "https://gh-proxy.com/";
 
     function wrapFallbackUrl(rawUrl) {
       const u = String(rawUrl || "").trim();
@@ -647,8 +647,8 @@
 
       const rawIndex = `https://raw.githubusercontent.com/${DEFAULT_REPO_NAME}/main/index.json?_t=${Date.now()}`;
       const fallbackUrls = [
-        `https://ghfast.top/${rawIndex}`,
         `https://gh-proxy.com/${rawIndex}`,
+        `https://ghfast.top/${rawIndex}`,
         rawIndex,
       ];
 

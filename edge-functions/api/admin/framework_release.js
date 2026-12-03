@@ -16,6 +16,7 @@ const API_BASE = "https://api.github.com";
 const CHUNK_BYTES = 750000;
 const MAX_HOTFIX_BYTES = 4.5 * 1024 * 1024;
 const MAX_PART_BYTES = 1.2 * 1024 * 1024;
+const UNTAGGED_RELEASE_RE = /\/releases\/download\/untagged-[^/]+\//i;
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -31,13 +32,42 @@ function makeAssetMeta(version) {
   };
 }
 
+function resolvePublishedAsset(repo, publishedRel, uploadedAsset, fallbackTag, fallbackAssetName) {
+  const pubAssets = Array.isArray(publishedRel && publishedRel.assets) ? publishedRel.assets : [];
+  const matched =
+    pubAssets.find((a) => a && uploadedAsset && Number(a.id) === Number(uploadedAsset.id)) ||
+    pubAssets.find((a) => a && a.name === fallbackAssetName) ||
+    uploadedAsset ||
+    {};
+  const finalName = String(matched.name || (uploadedAsset && uploadedAsset.name) || fallbackAssetName || "").trim();
+  const finalTag = String((publishedRel && publishedRel.tag_name) || fallbackTag || "").trim();
+  const rawUrl = String(matched.browser_download_url || "").trim();
+  const finalUrl =
+    rawUrl && !UNTAGGED_RELEASE_RE.test(rawUrl)
+      ? rawUrl
+      : finalTag && finalName
+        ? `https://github.com/${repo}/releases/download/${encodeURIComponent(finalTag)}/${encodeURIComponent(finalName)}`
+        : rawUrl;
+  return {
+    ...matched,
+    id: matched.id || (uploadedAsset && uploadedAsset.id) || 0,
+    name: finalName,
+    browser_download_url: finalUrl,
+  };
+}
+
 async function publishManifestAndRespond(repo, token, { version, changelog, asset, actualSha, size, requireFull }) {
+  const patchUrl = String((asset && asset.browser_download_url) || "").trim();
+  if (!patchUrl || UNTAGGED_RELEASE_RE.test(patchUrl)) {
+    throw new Error(`发布热更新失败：无效的 GitHub 下载链接 (${patchUrl || "empty"})`);
+  }
+
   const nextManifest = {
     schema_version: 1,
     version,
     changelog,
     patch_filename: asset.name,
-    patch_url: asset.browser_download_url,
+    patch_url: patchUrl,
     patch_asset_id: asset.id,
     patch_sha256: actualSha,
     patch_size: size,
@@ -204,15 +234,18 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: "补丁包 SHA-256 与清单不一致，请检查是否选对了对应版本的补丁" }, 400);
       }
 
-      const { assetName } = makeAssetMeta(version);
-      const asset = await uploadReleaseAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
+      const meta = makeAssetMeta(version);
+      const assetName = meta.assetName;
+      const uploadedAsset = await uploadReleaseAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
       await Promise.all(tempAssetIds.map((tid) => deleteReleaseAsset(repo, token, tid).catch(() => false)));
-      await updateRelease(repo, token, releaseId, { draft: false });
+      const finalTag = String(relObj.tag_name || "").trim() || meta.tagName;
+      const publishedRel = await updateRelease(repo, token, releaseId, { tag_name: finalTag, draft: false, prerelease: false });
+      const finalAsset = resolvePublishedAsset(repo, publishedRel, uploadedAsset, finalTag, assetName);
 
       return await publishManifestAndRespond(repo, token, {
         version,
         changelog,
-        asset,
+        asset: finalAsset,
         actualSha,
         size: zipBuf.byteLength,
         requireFull,
@@ -250,11 +283,12 @@ export async function onRequestPost(context) {
       body: changelog || `热更新补丁 ${version}\nSHA-256: \`${actualSha}\``,
     });
 
-    const asset = await uploadReleaseAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
+    const uploadedAsset = await uploadReleaseAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
+    const finalAsset = resolvePublishedAsset(repo, relObj, uploadedAsset, tagName, assetName);
     return await publishManifestAndRespond(repo, token, {
       version,
       changelog,
-      asset,
+      asset: finalAsset,
       actualSha,
       size: zipBuf.byteLength,
       requireFull,

@@ -1,7 +1,7 @@
 import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { getIndexJson } from "../../_lib/github.js";
 
-const DEFAULT_MIRRORS = ["https://ghfast.top/", "https://gh-proxy.com/", "https://mirror.ghproxy.com/"];
+const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
 
 export function onRequestOptions() {
   return optionsResponse();

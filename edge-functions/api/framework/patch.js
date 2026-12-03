@@ -2,7 +2,8 @@ import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../../_li
 import { downloadReleaseAsset } from "../../../_lib/github.js";
 import { readFrameworkManifest } from "./update.js";
 
-const DEFAULT_MIRRORS = ["https://ghfast.top/", "https://gh-proxy.com/", "https://mirror.ghproxy.com/"];
+const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
+const UNTAGGED_RELEASE_RE = /\/releases\/download\/untagged-[^/]+\//i;
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -19,7 +20,8 @@ export async function onRequestGet(context) {
     }
 
     const directUrl = String(manifest.patch_url || "").trim();
-    if (directUrl) {
+    const isUntaggedBrokenUrl = Boolean(directUrl && UNTAGGED_RELEASE_RE.test(directUrl));
+    if (directUrl && !isUntaggedBrokenUrl) {
       const preferDirect = reqUrl.searchParams.get("direct") === "1";
       const redirectTarget =
         directUrl.startsWith("https://github.com/") && !preferDirect
@@ -45,7 +47,7 @@ export async function onRequestGet(context) {
           "Content-Type": "application/zip",
           "Content-Disposition": `attachment; filename="hotfix.zip"; filename*=UTF-8''${disp}`,
           "X-Patch-Sha256": manifest.patch_sha256 || "",
-          "Cache-Control": "public, max-age=3600",
+          "Cache-Control": isUntaggedBrokenUrl ? "public, max-age=60" : "public, max-age=3600",
         }),
       });
     }
