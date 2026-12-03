@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestPost } from "../../../node-functions/api/author/unpublish.js";
+export { onRequestOptions, onRequestPost } from "../../../edge-functions/api/author/unpublish.js";

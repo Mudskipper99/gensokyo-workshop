@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestPost } from "../../node-functions/api/mod_media.js";
+export { onRequestOptions, onRequestPost } from "../../edge-functions/api/mod_media.js";

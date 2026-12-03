@@ -2,10 +2,11 @@ import {
   getEnv,
   jsonResponse,
   optionsResponse,
-  sha256Hex,
+  sha256HexAsync,
   shouldAutoApprove,
   verifyUploadToken,
 } from "../../../_lib/auth.js";
+import { bytesToAscii } from "../../../_lib/bytes.js";
 import { deleteRelease, getReleaseById, uploadReleaseAsset } from "../../../_lib/github.js";
 import { auditPckBuffer } from "../../../_lib/pck_audit.js";
 import {
@@ -45,7 +46,7 @@ export async function onRequestPost(context) {
     let chunkBuf;
     try {
       const ab = await context.request.arrayBuffer();
-      chunkBuf = Buffer.from(ab);
+      chunkBuf = new Uint8Array(ab);
     } catch (err) {
       return jsonResponse({ ok: false, error: `读取上传分片失败: ${err.message}` }, 400);
     }
@@ -54,7 +55,7 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: `分片大小异常 (${chunkBuf.byteLength} bytes)` }, 400);
     }
 
-    if (partIdx === 0 && chunkBuf.subarray(0, 4).toString("ascii") !== "GDPC") {
+    if (partIdx === 0 && bytesToAscii(chunkBuf.subarray(0, 4)) !== "GDPC") {
       await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
       return jsonResponse({ ok: false, error: "文件魔数不是 GDPC，已拒绝并清理草稿" }, 400);
     }
@@ -67,7 +68,7 @@ export async function onRequestPost(context) {
         await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
         return jsonResponse({ ok: false, error: "上传字节数与声明不一致，草稿已丢弃" }, 400);
       }
-      const actualSha = sha256Hex(chunkBuf);
+      const actualSha = await sha256HexAsync(chunkBuf);
       if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
         await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
         return jsonResponse({ ok: false, error: "SHA-256 校验失败，上传已损毁" }, 400);

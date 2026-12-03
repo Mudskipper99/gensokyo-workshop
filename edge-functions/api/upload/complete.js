@@ -2,10 +2,11 @@ import {
   getEnv,
   jsonResponse,
   optionsResponse,
-  sha256Hex,
+  sha256HexAsync,
   shouldAutoApprove,
   verifyUploadToken,
 } from "../../../_lib/auth.js";
+import { concatBytes } from "../../../_lib/bytes.js";
 import {
   deleteRelease,
   deleteReleaseAsset,
@@ -68,12 +69,12 @@ export async function onRequestPost(context) {
       readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null),
     ]);
 
-    const fullBuf = Buffer.concat(partBufs);
+    const fullBuf = concatBytes(partBufs);
     if (fullBuf.byteLength !== Number(tok.expected_size)) {
       await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
       return jsonResponse({ ok: false, error: "合并后文件大小与声明不一致，草稿已丢弃" }, 400);
     }
-    const actualSha = sha256Hex(fullBuf);
+    const actualSha = await sha256HexAsync(fullBuf);
     if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
       await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
       return jsonResponse({ ok: false, error: "合并后 SHA-256 校验失败，请重新上传" }, 400);

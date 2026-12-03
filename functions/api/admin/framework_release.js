@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestPost } from "../../../node-functions/api/admin/framework_release.js";
+export { onRequestOptions, onRequestPost } from "../../../edge-functions/api/admin/framework_release.js";

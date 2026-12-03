@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestGet } from "../../node-functions/api/media.js";
+export { onRequestOptions, onRequestGet } from "../../edge-functions/api/media.js";

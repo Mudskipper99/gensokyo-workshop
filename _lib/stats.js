@@ -1,3 +1,4 @@
+import { base64ToUtf8, utf8ToBase64 } from "./bytes.js";
 import { sha256Hex } from "./auth.js";
 
 const API_BASE = "https://api.github.com";
@@ -213,7 +214,7 @@ export async function getStatsJson(repo, token, { forceRefresh = false } = {}) {
         {},
         9000
       );
-      const decoded = Buffer.from(String(data.content || "").replace(/\s+/g, ""), "base64").toString("utf8");
+      const decoded = base64ToUtf8(String(data.content || ""));
       const stats = normalizeStats(JSON.parse(decoded));
       _statsCache.set(repo, { ts: now, stats, sha: data.sha || null });
       return { stats, sha: data.sha || null };
@@ -257,7 +258,7 @@ async function ensureOrphanStatsBranch(repo, token, contentText, commitMessage) 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        content: Buffer.from(contentText, "utf8").toString("base64"),
+        content: utf8ToBase64(contentText),
         encoding: "base64",
       }),
     },
@@ -357,7 +358,7 @@ export async function mutateStatsJson(repo, token, mutateFn, commitMessage = "Up
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: commitMessage,
-            content: Buffer.from(contentText, "utf8").toString("base64"),
+            content: utf8ToBase64(contentText),
             branch: STATS_BRANCH,
             sha,
           }),

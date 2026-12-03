@@ -331,11 +331,26 @@
       }
     }
 
+    async function parseAdminJsonSafe(resp) {
+      const txt = await resp.text();
+      let data = null;
+      try {
+        data = txt ? JSON.parse(txt) : null;
+      } catch {
+        data = null;
+      }
+      if (!resp.ok || !data || !data.ok) {
+        const fallback = txt && !txt.trim().startsWith("<") ? txt.slice(0, 140) : "";
+        throw new Error((data && data.error) || fallback || `HTTP ${resp.status}`);
+      }
+      return data;
+    }
+
     async function publishFrameworkHotfix() {
       const ver = document.getElementById("fwVerInput").value.trim();
       const sha = document.getElementById("fwShaInput").value.trim();
       const log = document.getElementById("fwChangelogInput").value.trim();
-      const reqFull = document.getElementById("fwRequireFullChk").checked ? "1" : "0";
+      const reqFull = document.getElementById("fwRequireFullChk").checked;
       const fileInput = document.getElementById("fwZipFile");
       const file = fileInput.files && fileInput.files[0];
       if (!ver) return toast("请填写新版本号（例如 v1.63）");
@@ -345,23 +360,86 @@
 
       const btn = document.getElementById("btnPublishFw");
       btn.disabled = true;
-      btn.textContent = "⏳ 正在上传补丁包并写入云端清单...";
+      btn.textContent = "⏳ 正在准备上传热更新补丁...";
       try {
         const buf = await file.arrayBuffer();
-        const r = await fetch("/api/admin/framework_release", {
-          method: "POST",
-          headers: {
-            "X-Admin-Secret": adminSecret,
-            "Content-Type": "application/zip",
-            "X-Fw-Version": encodeURIComponent(ver),
-            "X-Fw-Changelog": encodeURIComponent(log),
-            "X-Fw-Sha256": sha,
-            "X-Fw-Require-Full": reqFull,
-          },
-          body: buf,
-        });
-        const data = await r.json();
-        if (!r.ok || !data.ok) throw new Error((data && data.error) || `HTTP ${r.status}`);
+        let data;
+        if (buf.byteLength > 700 * 1024) {
+          btn.textContent = "⏳ 正在创建热更新草稿...";
+          const chunkBytes = 750000;
+          const totalParts = Math.max(1, Math.ceil(buf.byteLength / chunkBytes));
+          const initResp = await fetch("/api/admin/framework_release?action=init", {
+            method: "POST",
+            headers: {
+              "X-Admin-Secret": adminSecret,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              version: ver,
+              changelog: log,
+              sha256: sha,
+              require_full: reqFull,
+              total_parts: totalParts,
+              size: buf.byteLength,
+            }),
+          });
+          const initData = await parseAdminJsonSafe(initResp);
+          const actualChunk = Number(initData.chunk_bytes || chunkBytes) || chunkBytes;
+          const releaseId = initData.release_id;
+
+          for (let i = 0; i < totalParts; i++) {
+            btn.textContent = `⏳ 正在上传补丁分片 ${i + 1}/${totalParts}...`;
+            const start = i * actualChunk;
+            const end = Math.min(buf.byteLength, start + actualChunk);
+            const slice = buf.slice(start, end);
+            const partResp = await fetch(
+              `/api/admin/framework_release?action=part&release_id=${encodeURIComponent(releaseId)}&part=${i}`,
+              {
+                method: "POST",
+                headers: {
+                  "X-Admin-Secret": adminSecret,
+                  "Content-Type": "application/octet-stream",
+                },
+                body: slice,
+              }
+            );
+            await parseAdminJsonSafe(partResp);
+          }
+
+          btn.textContent = "⏳ 正在校验合并并写入云端清单...";
+          const compResp = await fetch("/api/admin/framework_release?action=complete", {
+            method: "POST",
+            headers: {
+              "X-Admin-Secret": adminSecret,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              release_id: releaseId,
+              version: ver,
+              changelog: log,
+              sha256: sha,
+              require_full: reqFull,
+              total_parts: totalParts,
+              size: buf.byteLength,
+            }),
+          });
+          data = await parseAdminJsonSafe(compResp);
+        } else {
+          btn.textContent = "⏳ 正在上传补丁包并写入云端清单...";
+          const r = await fetch("/api/admin/framework_release", {
+            method: "POST",
+            headers: {
+              "X-Admin-Secret": adminSecret,
+              "Content-Type": "application/zip",
+              "X-Fw-Version": encodeURIComponent(ver),
+              "X-Fw-Changelog": encodeURIComponent(log),
+              "X-Fw-Sha256": sha,
+              "X-Fw-Require-Full": reqFull ? "1" : "0",
+            },
+            body: buf,
+          });
+          data = await parseAdminJsonSafe(r);
+        }
         toast("🎉 " + (data.message || "热更新发布成功！"));
         await loadCurrentFrameworkInfo();
       } catch (e) {

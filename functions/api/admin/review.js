@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestPost } from "../../../node-functions/api/admin/review.js";
+export { onRequestOptions, onRequestPost } from "../../../edge-functions/api/admin/review.js";

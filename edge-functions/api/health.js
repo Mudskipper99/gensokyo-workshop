@@ -14,7 +14,7 @@ export async function onRequestGet(context) {
   return jsonResponse({
     ok: true,
     service: "gensokyo-workshop-gateway",
-    runtime: "node",
+    runtime: "edge",
     repo,
     configured: {
       has_token: hasToken,
@@ -24,7 +24,7 @@ export async function onRequestGet(context) {
     },
     limits: {
       max_direct_bytes: 25 * 1024 * 1024,
-      chunk_bytes: 3500000,
+      chunk_bytes: 750000,
     },
   });
 }

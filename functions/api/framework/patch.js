@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestGet } from "../../../node-functions/api/framework/patch.js";
+export { onRequestOptions, onRequestGet } from "../../../edge-functions/api/framework/patch.js";

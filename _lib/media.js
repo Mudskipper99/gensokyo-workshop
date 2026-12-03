@@ -1,3 +1,5 @@
+import { bytesToAscii, bytesToLatin1, toUint8Array, utf8ToBytes } from "./bytes.js";
+
 export const MAX_COVER_BYTES = 2 * 1024 * 1024;
 export const MAX_MANUAL_BYTES = Math.floor(3.5 * 1024 * 1024);
 
@@ -16,7 +18,7 @@ export function safeDecodeHeader(raw) {
 }
 
 export function validateCoverBuffer(buf, origFilename = "cover.webp") {
-  const bytes = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
+  const bytes = toUint8Array(buf);
   if (bytes.byteLength < 32 || bytes.byteLength > MAX_COVER_BYTES) {
     return {
       ok: false,
@@ -46,8 +48,8 @@ export function validateCoverBuffer(buf, origFilename = "cover.webp") {
     mime = "image/jpeg";
   } else if (
     bytes.byteLength >= 12 &&
-    bytes.subarray(0, 4).toString("ascii") === "RIFF" &&
-    bytes.subarray(8, 12).toString("ascii") === "WEBP"
+    bytesToAscii(bytes.subarray(0, 4)) === "RIFF" &&
+    bytesToAscii(bytes.subarray(8, 12)) === "WEBP"
   ) {
     // WebP: RIFF....WEBP
     ext = "webp";
@@ -73,7 +75,7 @@ export function validateCoverBuffer(buf, origFilename = "cover.webp") {
 }
 
 export function validateManualBuffer(buf, origFilename = "manual.pdf") {
-  const bytes = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
+  const bytes = toUint8Array(buf);
   if (bytes.byteLength < 1 || bytes.byteLength > MAX_MANUAL_BYTES) {
     return {
       ok: false,
@@ -88,7 +90,7 @@ export function validateManualBuffer(buf, origFilename = "manual.pdf") {
   const rand = Math.random().toString(36).slice(2, 5);
 
   if (lower.endsWith(".pdf")) {
-    const head = bytes.subarray(0, Math.min(bytes.byteLength, 1024)).toString("latin1");
+    const head = bytesToLatin1(bytes.subarray(0, Math.min(bytes.byteLength, 1024)));
     if (!head.includes("%PDF-")) {
       return { ok: false, error: "PDF 文件头无效（未检测到 %PDF- 标识）" };
     }
@@ -117,7 +119,7 @@ export function validateManualBuffer(buf, origFilename = "manual.pdf") {
     if (decoded.charCodeAt(0) === 0xfeff) {
       decoded = decoded.slice(1);
     }
-    const utf8Buf = Buffer.from(decoded, "utf8");
+    const utf8Buf = utf8ToBytes(decoded);
     if (utf8Buf.byteLength > MAX_MANUAL_BYTES) {
       return { ok: false, error: "转换后 TXT 文本超过 3.5 MB 上限" };
     }

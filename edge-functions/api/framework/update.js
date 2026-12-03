@@ -1,4 +1,5 @@
 import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
+import { base64ToUtf8 } from "../../../_lib/bytes.js";
 
 const API_BASE = "https://api.github.com";
 
@@ -19,7 +20,7 @@ export async function readFrameworkManifest(repo, token) {
       });
       if (resp.ok) {
         const meta = await resp.json();
-        const decoded = Buffer.from(String(meta.content || "").replace(/\s+/g, ""), "base64").toString("utf8");
+        const decoded = base64ToUtf8(String(meta.content || ""));
         return { manifest: JSON.parse(decoded), sha: meta.sha };
       }
       if (resp.status === 404) {

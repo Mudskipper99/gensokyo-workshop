@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestGet } from "../../node-functions/api/mods.js";
+export { onRequestOptions, onRequestGet } from "../../edge-functions/api/mods.js";

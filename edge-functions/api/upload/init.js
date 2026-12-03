@@ -15,7 +15,7 @@ import { normalizeDependencies, publishSubmissionRelease } from "../../../_lib/w
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
 const MAX_DIRECT_BYTES = 25 * 1024 * 1024;
-const CHUNK_BYTES = 3500000;
+const CHUNK_BYTES = 750000;
 
 function sanitizeFilename(raw) {
   const base = String(raw || "").replace(/\\/g, "/").split("/").pop() || "mod.pck";
@@ -113,8 +113,8 @@ export async function onRequestPost(context) {
       );
     }
     totalParts = Math.max(1, Math.ceil(size / CHUNK_BYTES));
-    if (totalParts > 8) {
-      return jsonResponse({ ok: false, error: "分片数量超限（最多 8 片）" }, 400);
+    if (totalParts > 40) {
+      return jsonResponse({ ok: false, error: "分片数量超限（最多 40 片）" }, 400);
     }
   } else {
     if (!/^https:\/\/[^\s]+$/i.test(externalUrl)) {

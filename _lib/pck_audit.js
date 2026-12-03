@@ -1,3 +1,5 @@
+import { bytesToAscii, bytesToUtf8, toUint8Array } from "./bytes.js";
+
 const MAX_PCK_FILES = 5000;
 const MAX_PATH_LEN = 1024;
 const MAX_TEXT_SCAN_BYTES = 2.5 * 1024 * 1024;
@@ -38,11 +40,11 @@ function readUint64AsNum(view, offset) {
 }
 
 export function parsePckBuffer(input) {
-  const buf = Buffer.isBuffer(input) ? input : Buffer.from(input);
+  const buf = toUint8Array(input);
   if (buf.byteLength < 32) {
     throw new Error("文件过小，不是有效的 Godot PCK 包");
   }
-  const magic = buf.subarray(0, 4).toString("ascii");
+  const magic = bytesToAscii(buf.subarray(0, 4));
   if (magic !== "GDPC") {
     throw new Error("文件魔数非 GDPC，禁止伪装后缀上传");
   }
@@ -104,9 +106,7 @@ export function parsePckBuffer(input) {
     const pathBytes = buf.subarray(cursor, cursor + plen);
     let zeroIdx = pathBytes.indexOf(0);
     if (zeroIdx < 0) zeroIdx = pathBytes.length;
-    const relPath = pathBytes
-      .subarray(0, zeroIdx)
-      .toString("utf8")
+    const relPath = bytesToUtf8(pathBytes.subarray(0, zeroIdx))
       .replace(/\\/g, "/")
       .replace(/^\/+/, "");
     cursor += plen;
@@ -315,7 +315,7 @@ export function auditPckBuffer(input, filename = "") {
     scannedBytes += sliceLen;
     if (sliceLen < entry.data.byteLength) truncatedScan = true;
 
-    const text = entry.data.subarray(0, sliceLen).toString("utf8");
+    const text = bytesToUtf8(entry.data.subarray(0, sliceLen));
     const lines = text.split(/\r?\n/);
 
     for (let i = 0; i < lines.length; i++) {
@@ -481,7 +481,7 @@ export function extractScriptFromPck(input, targetPath = "") {
       path: found.path,
       size: found.size,
       truncated: found.size > maxSlice,
-      content: found.data.subarray(0, maxSlice).toString("utf8"),
+      content: bytesToUtf8(found.data.subarray(0, maxSlice)),
     };
   }
 
@@ -497,7 +497,7 @@ export function extractScriptFromPck(input, targetPath = "") {
       path: e.path,
       size: e.size,
       truncated: e.size > take,
-      content: e.data.subarray(0, take).toString("utf8"),
+      content: bytesToUtf8(e.data.subarray(0, take)),
     });
   }
   return { ok: true, scripts };

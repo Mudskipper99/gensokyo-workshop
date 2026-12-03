@@ -167,7 +167,7 @@ export async function onRequestPost(context) {
     let rawBuf;
     try {
       const ab = await context.request.arrayBuffer();
-      rawBuf = Buffer.from(ab);
+      rawBuf = new Uint8Array(ab);
     } catch (err) {
       return jsonResponse({ ok: false, error: `读取媒体数据失败: ${err.message}` }, 400);
     }

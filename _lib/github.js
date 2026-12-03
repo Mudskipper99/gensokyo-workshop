@@ -1,3 +1,5 @@
+import { base64ToUtf8, toUint8Array, utf8ToBase64, utf8ToBytes } from "./bytes.js";
+
 const API_BASE = "https://api.github.com";
 
 function ghHeaders(token, extra = {}) {
@@ -51,7 +53,7 @@ export async function getIndexJson(repo, token) {
   const url = `${API_BASE}/repos/${repo}/contents/index.json?ref=main&_t=${Date.now()}`;
   try {
     const data = await ghJson(url, token);
-    const decoded = Buffer.from(String(data.content || "").replace(/\s+/g, ""), "base64").toString("utf8");
+    const decoded = base64ToUtf8(String(data.content || ""));
     const parsed = JSON.parse(decoded);
     if (!Array.isArray(parsed.mods)) parsed.mods = [];
     return { index: parsed, sha: data.sha };
@@ -80,7 +82,7 @@ export async function putIndexJson(repo, token, mutateFn, commitMessage = "Updat
     nextIndex.schema_version = nextIndex.schema_version || 1;
     nextIndex.repo = repo;
     nextIndex.updated_at = new Date().toISOString();
-    const contentB64 = Buffer.from(JSON.stringify(nextIndex, null, 2) + "\n", "utf8").toString("base64");
+    const contentB64 = utf8ToBase64(JSON.stringify(nextIndex, null, 2) + "\n");
     const body = {
       message: commitMessage,
       content: contentB64,
@@ -180,7 +182,7 @@ export async function uploadReleaseAsset(repo, token, uploadUrlTemplate, filenam
     throw new Error("缺少 GitHub Release upload_url");
   }
   const url = `${baseUpload}?name=${encodeURIComponent(filename)}`;
-  const bodyData = typeof bytes === "string" ? Buffer.from(bytes, "utf8") : bytes;
+  const bodyData = typeof bytes === "string" ? utf8ToBytes(bytes) : toUint8Array(bytes);
   const sig = _buildTimeoutSignal(timeoutMs);
   const resp = await fetch(url, {
     method: "POST",
@@ -251,5 +253,5 @@ export async function downloadReleaseAssetStream(repo, token, assetId, timeoutMs
 
 export async function downloadReleaseAsset(repo, token, assetId, timeoutMs = 25000) {
   const res = await _fetchReleaseAssetResponse(repo, token, assetId, timeoutMs);
-  return Buffer.from(await res.arrayBuffer());
+  return new Uint8Array(await res.arrayBuffer());
 }

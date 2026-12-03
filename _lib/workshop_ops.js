@@ -1,3 +1,4 @@
+import { bytesToUtf8 } from "./bytes.js";
 import {
   deleteGitTag,
   deleteRelease,
@@ -97,7 +98,7 @@ export async function readSubmissionFromRelease(repo, token, release, timeoutMs 
   const subAsset = assets.find((a) => a.name === "submission.json");
   if (!subAsset) return null;
   const raw = await downloadReleaseAsset(repo, token, subAsset.id, timeoutMs);
-  const obj = JSON.parse(raw.toString("utf8"));
+  const obj = JSON.parse(bytesToUtf8(raw));
   obj._release_id = release.id;
   obj._submission_asset_id = subAsset.id;
   return obj;

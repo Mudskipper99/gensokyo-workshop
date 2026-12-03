@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestGet } from "../../../node-functions/api/admin/pending.js";
+export { onRequestOptions, onRequestGet } from "../../../edge-functions/api/admin/pending.js";

@@ -1,4 +1,16 @@
-import crypto from "node:crypto";
+import {
+  base64UrlToUtf8,
+  bytesToBase64Url,
+  hmacSha256BytesSync,
+  randomBytes,
+  sha256BytesSync,
+  sha256HexAsync,
+  sha256HexSync,
+  utf8ToBase64Url,
+  utf8ToBytes,
+} from "./bytes.js";
+
+export { sha256HexAsync };
 
 export function getEnv(context, key, fallback = "") {
   const fromCtx = context && context.env && context.env[key];
@@ -16,20 +28,18 @@ export function timingSafeEqualStr(a, b) {
   const sa = String(a || "");
   const sb = String(b || "");
   if (!sa || !sb) return false;
-  const ba = Buffer.from(sa, "utf8");
-  const bb = Buffer.from(sb, "utf8");
-  if (ba.length !== bb.length) return false;
-  return crypto.timingSafeEqual(ba, bb);
+  const ba = utf8ToBytes(sa);
+  const bb = utf8ToBytes(sb);
+  if (ba.byteLength !== bb.byteLength) return false;
+  let diff = 0;
+  for (let i = 0; i < ba.byteLength; i++) {
+    diff |= ba[i] ^ bb[i];
+  }
+  return diff === 0;
 }
 
 export function sha256Hex(input) {
-  const hash = crypto.createHash("sha256");
-  if (Buffer.isBuffer(input) || ArrayBuffer.isView(input)) {
-    hash.update(input);
-  } else {
-    hash.update(String(input || ""), "utf8");
-  }
-  return hash.digest("hex").toLowerCase();
+  return sha256HexSync(input);
 }
 
 export const MAX_DESC_LEN = 4000;
@@ -93,14 +103,14 @@ export function verifyModCredential(existingMod, { updateKey = "", authorId = ""
 }
 
 export function randomTokenStr(bytesLen = 18) {
-  return crypto.randomBytes(bytesLen).toString("base64url");
+  return bytesToBase64Url(randomBytes(bytesLen));
 }
 
 function getSigningSecret(envCtx) {
   const adminSec = getEnv(envCtx, "ADMIN_SECRET", "");
   const ghToken = getEnv(envCtx, "GITHUB_TOKEN", "");
   const seed = adminSec || ghToken || "gensokyo-local-fallback";
-  return crypto.createHash("sha256").update("gsk_hmac_v1:" + seed, "utf8").digest();
+  return sha256BytesSync("gsk_hmac_v1:" + seed);
 }
 
 export function signUploadToken(envCtx, payloadObj, ttlSeconds = 1200) {
@@ -110,8 +120,8 @@ export function signUploadToken(envCtx, payloadObj, ttlSeconds = 1200) {
     iat: nowSec,
     exp: nowSec + Math.max(60, Number(ttlSeconds) || 1200),
   };
-  const bodyB64 = Buffer.from(JSON.stringify(fullPayload), "utf8").toString("base64url");
-  const sig = crypto.createHmac("sha256", getSigningSecret(envCtx)).update(bodyB64).digest("base64url");
+  const bodyB64 = utf8ToBase64Url(JSON.stringify(fullPayload));
+  const sig = bytesToBase64Url(hmacSha256BytesSync(getSigningSecret(envCtx), utf8ToBytes(bodyB64)));
   return `${bodyB64}.${sig}`;
 }
 
@@ -124,12 +134,12 @@ export function verifyUploadToken(envCtx, token) {
     return { ok: false, error: "上传令牌格式非法" };
   }
   const [bodyB64, sigB64] = parts;
-  const expectedSig = crypto.createHmac("sha256", getSigningSecret(envCtx)).update(bodyB64).digest("base64url");
+  const expectedSig = bytesToBase64Url(hmacSha256BytesSync(getSigningSecret(envCtx), utf8ToBytes(bodyB64)));
   if (!timingSafeEqualStr(sigB64, expectedSig)) {
     return { ok: false, error: "上传令牌签名校验失败" };
   }
   try {
-    const payload = JSON.parse(Buffer.from(bodyB64, "base64url").toString("utf8"));
+    const payload = JSON.parse(base64UrlToUtf8(bodyB64));
     const nowSec = Math.floor(Date.now() / 1000);
     if (!payload.exp || nowSec > Number(payload.exp)) {
       return { ok: false, error: "上传会话已过期，请重新发起上传" };

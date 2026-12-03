@@ -1,1 +1,1 @@
-export { onRequestOptions, onRequestPost } from "../../../node-functions/api/upload/attachment.js";
+export { onRequestOptions, onRequestPost } from "../../../edge-functions/api/upload/attachment.js";
