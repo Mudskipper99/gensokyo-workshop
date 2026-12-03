@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:27:55.923Z",
+  "updated_at": "2026-12-03T05:28:06.324Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -107,10 +107,10 @@
       "media_release_tag": "mod-mod-tzqcug-v0.3-flofj",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-tzqcug-v0.3-flofj/cover_745limd8o.png",
       "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-tzqcug-v0.3-flofj/manual_745tj3bxt.txt",
+      "manual_type": "txt",
+      "manual_filename": "真实生活难度mod说明书.txt",
+      "manual_size": 14933,
       "godot_version": "4.7.2",
       "autoloads": [],
       "dependencies": [],
@@ -128,7 +128,7 @@
       "author_id": "引梦归",
       "reviewer_note": "",
       "created_at": "2026-12-02T13:47:18.578Z",
-      "updated_at": "2026-12-03T05:27:55.923Z"
+      "updated_at": "2026-12-03T05:28:06.324Z"
     },
     {
       "id": "ai-amtuaa",
