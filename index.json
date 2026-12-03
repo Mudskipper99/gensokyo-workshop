@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:16:01.370Z",
+  "updated_at": "2026-12-03T14:17:10.481Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "1-2-2-3-mod-7ounya",
-      "title": "东方沙盒_幻想乡原创异变扩展包MOD",
+      "title": "伴侣思慕与逆推MOD",
       "version": "v1.0",
       "author": "A",
       "category": "gameplay",
@@ -29,18 +29,7 @@
       "autoloads": [
         "OriginalIncidentsPackMod.gd"
       ],
-      "dependencies": [
-        {
-          "mod_id": "mod-m53a",
-          "title": "创作接口更新_幻想乡动态异变录MOD_测试版",
-          "autoloads": [
-            "IncidentModUI.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        }
-      ],
+      "dependencies": [],
       "security_level": "safe",
       "security_badge": "🟢 零联网绿标",
       "zero_network": true,
@@ -55,7 +44,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:55:08.855Z",
-      "updated_at": "2026-12-03T14:08:48.784Z"
+      "updated_at": "2026-12-03T14:17:10.481Z"
     },
     {
       "id": "mod-hxkzsq",
