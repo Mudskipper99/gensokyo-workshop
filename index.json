@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:05:42.684Z",
+  "updated_at": "2026-12-03T16:20:00.984Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "zz-fw-8wwx2q",
+      "title": "zz_导演模式_fw",
+      "version": "v31",
+      "author": "不纯纯狐",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "zz_导演模式_fw_v31.pck",
+      "size": 180427,
+      "sha256": "eee12747831c42a5d75bc74ef511ff8ea7714d0c3827584b430400fa97774c66",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-zz-fw-8wwx2q-v31-rg7y1/zz-fw-8wwx2q.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-zz-fw-8wwx2q-v31-rg7y1",
+      "release_tag": "mod-zz-fw-8wwx2q-v31-rg7y1",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "DirectorModeUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "52af214d583d0e6191d72908bee6ea2900d9aad0aa24d3d95cd18212624cb8dd",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "",
+      "created_at": "2026-12-03T16:05:23.903Z",
+      "updated_at": "2026-12-03T16:19:55.588Z"
+    },
     {
       "id": "1-2-2-3-mod-tycsg",
       "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
