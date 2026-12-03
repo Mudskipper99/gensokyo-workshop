@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:50:07.241Z",
+  "updated_at": "2026-12-03T11:05:12.348Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-r5yla",
+      "title": "东方沙盒_中等学历测验MOD",
+      "version": "v1.0",
+      "author": "小特",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "东方沙盒_中等学历测验MOD_v1.0.pck",
+      "size": 894976,
+      "sha256": "44fcd2d2ea482d4f12324f9ad2ba7d39d478165d01122e0d7b4d9f1144c29fa1",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-r5yla-v1.0-g7ene/mod-r5yla.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-r5yla-v1.0-g7ene",
+      "release_tag": "mod-mod-r5yla-v1.0-g7ene",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-r5yla-v1.0-g7ene/cover_7g6vdt4w7.webp",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "SecondaryExamModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 8 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "686ba00d0d73dad3df872136a38efcb14d873760d0a6d01ce07b6a2cc00f8ac2",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T11:04:40.422Z",
+      "updated_at": "2026-12-03T11:05:09.002Z"
+    },
     {
       "id": "ai-mod-nxjafg",
       "title": "东方沙盒 AI优化代理MOD",
