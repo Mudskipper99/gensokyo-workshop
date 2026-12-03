@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:03:16.314Z",
+  "updated_at": "2026-12-03T14:04:26.387Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -29,28 +29,7 @@
       "autoloads": [
         "OriginalIncidentsPackMod.gd"
       ],
-      "dependencies": [
-        {
-          "mod_id": "1-2-2-3-mod-tycsg",
-          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
-          "autoloads": [
-            "TacticalSpellModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-tfmzha",
-          "title": "东方沙盒_背包物品介绍",
-          "autoloads": [
-            "ItemIntroModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
+      "dependencies": [],
       "security_level": "safe",
       "security_badge": "🟢 零联网绿标",
       "zero_network": true,
@@ -65,7 +44,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:55:08.855Z",
-      "updated_at": "2026-12-03T14:03:11.749Z"
+      "updated_at": "2026-12-03T14:04:26.387Z"
     },
     {
       "id": "mod-hxkzsq",
