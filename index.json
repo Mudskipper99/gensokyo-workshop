@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:05:12.348Z",
+  "updated_at": "2026-12-03T11:06:45.071Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,10 +15,10 @@
       "size": 894976,
       "sha256": "44fcd2d2ea482d4f12324f9ad2ba7d39d478165d01122e0d7b4d9f1144c29fa1",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-r5yla-v1.0-g7ene/mod-r5yla.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-r5yla-v1.0-g7ene",
-      "release_tag": "mod-mod-r5yla-v1.0-g7ene",
-      "media_release_tag": "",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-r5yla-v1.0-g9ehe/mod-r5yla.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-r5yla-v1.0-g9ehe",
+      "release_tag": "mod-mod-r5yla-v1.0-g9ehe",
+      "media_release_tag": "mod-mod-r5yla-v1.0-g7ene",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-r5yla-v1.0-g7ene/cover_7g6vdt4w7.webp",
       "cover_fit": "cover",
       "manual_url": "",
@@ -45,7 +45,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-03T11:04:40.422Z",
-      "updated_at": "2026-12-03T11:05:09.002Z"
+      "updated_at": "2026-12-03T11:06:42.017Z"
     },
     {
       "id": "ai-mod-nxjafg",
