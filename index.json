@@ -1,8 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:02:27.846Z",
+  "updated_at": "2026-12-03T17:03:19.832Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "yuri-avpxcq",
+      "title": "Yuri大无敌__纯净脱钩版",
+      "version": "v1.11",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "Yuri大无敌_v1.11_纯净脱钩版.pck",
+      "size": 18803,
+      "sha256": "388798b2d25852ffdb8f1da23cc95125d6b17f8ee5efdb8bca211eb9fedbb1b2",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-avpxcq-v1.11-szxvy/yuri-avpxcq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-avpxcq-v1.11-szxvy",
+      "release_tag": "mod-yuri-avpxcq-v1.11-szxvy",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "yuri_dawudi.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T17:03:09.477Z",
+      "updated_at": "2026-12-03T17:03:15.234Z"
+    },
     {
       "id": "ai-4rozgg",
       "title": "AI输入语义__纯净脱钩版",
