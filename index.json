@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:27:57.079Z",
+  "updated_at": "2026-12-03T09:28:25.994Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-zyeyng",
+      "title": "东方天空璋",
+      "version": "v1.7",
+      "author": "kiki",
+      "category": "story",
+      "description": "加入了天空璋角色和对应异变，添加了bgm与日历功能。右侧有四季异变按钮。可以看任务和选按钮。异变默认会在下一个夏天开启。想要直接开启异变的代码：.bot 东方天空璋 开",
+      "changelog": "",
+      "filename": "东方天空璋.pck",
+      "size": 10364454,
+      "sha256": "8e9ccf939be0b3f3ea6032f2423fd689e9e7c1f2b66f61e508c205f8b0ef43c9",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-zyeyng-v1.7-cqyop/mod-zyeyng.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-zyeyng-v1.7-cqyop",
+      "release_tag": "mod-mod-zyeyng-v1.7-cqyop",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-zyeyng-v1.7-cqyop/cover_7cpdqt3ha.webp",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TH16Incident.gd"
+      ],
+      "dependencies": [],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 4 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "abb6a043fcbe54c9230470437551ec09102f1e84642cea13fc2470ceca9e698c",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-02T08:46:06.114Z",
+      "updated_at": "2026-12-03T09:28:23.211Z"
+    },
     {
       "id": "mod-fplgga",
       "title": "加速对话",
@@ -330,42 +373,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T12:17:46.662Z",
       "updated_at": "2026-12-02T12:18:09.741Z"
-    },
-    {
-      "id": "mod-zyeyng",
-      "title": "东方天空璋",
-      "version": "v1.0",
-      "author": "kiki",
-      "category": "story",
-      "description": "加入了天空璋角色和对应异变，添加了bgm与日历功能。异变默认会在下一个夏天开启。想要直接开启异变的代码：.bot 东方天空璋 开",
-      "changelog": "",
-      "filename": "东方天空璋.pck",
-      "size": 10320156,
-      "sha256": "4963b9d037cf3a227522e5c28576ab4cb447477be8c759ac2509a6f0a161ab18",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-zyeyng-v1.0-2yya6/mod-zyeyng.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-zyeyng-v1.0-2yya6",
-      "release_tag": "mod-mod-zyeyng-v1.0-2yya6",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "TH16Incident.gd"
-      ],
-      "dependencies": [],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 4 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "abb6a043fcbe54c9230470437551ec09102f1e84642cea13fc2470ceca9e698c",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-02T08:46:06.114Z",
-      "updated_at": "2026-12-02T12:06:53.565Z"
     },
     {
       "id": "ai-mod-nxjafg",
