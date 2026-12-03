@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:07:55.881Z",
+  "updated_at": "2026-12-03T17:09:47.966Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-wzvc0g",
+      "title": "外界__纯净脱钩版",
+      "version": "v1.23",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "外界_v1.23_纯净脱钩版.pck",
+      "size": 3901935,
+      "sha256": "176894938e338afb62bd8721b685eec64f2f6b668413cef03e60f5f340ab06c6",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-wzvc0g-v1.23-t89ce/mod-wzvc0g.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-wzvc0g-v1.23-t89ce",
+      "release_tag": "mod-mod-wzvc0g-v1.23-t89ce",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "outside_map.gd",
+        "v123_CardMerge.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 55 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T17:09:03.448Z",
+      "updated_at": "2026-12-03T17:09:42.981Z"
+    },
     {
       "id": "mod-seizng",
       "title": "幻想魅力__纯净脱钩版",
