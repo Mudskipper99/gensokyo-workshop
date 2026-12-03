@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T18:15:36.887Z",
+  "updated_at": "2026-12-03T18:18:16.012Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-jt2naa",
+      "title": "幻想乡存档桥",
+      "version": "1.0.0",
+      "author": "匿名作者",
+      "category": "utility",
+      "description": "把存档面板的「导出全文(.txt)」换成导出完整 JSON 存档：点一下直接写到 Download/幻想乡存档/幻想乡纪行_<名字>_第N天.json，不再走系统保存框，也不会被存成 txt。导出的文件可用面板上的「导入存档(.json)」直接导回。不联网、不改核心脚本、不碰 .remap。",
+      "changelog": "",
+      "filename": "幻想乡存档桥.pck",
+      "size": 3440,
+      "sha256": "9dea05974a0d6982d2c3b71d9bf5e5eb16c82aa8d1074e4b5a6348771ee5cd4c",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jt2naa-1.0.0-vob2x/mod-jt2naa.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jt2naa-1.0.0-vob2x",
+      "release_tag": "mod-mod-jt2naa-1.0.0-vob2x",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "SaveBridge.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "571f182d2e9a0b8f9620e36b9a3c221077260cdcf5e5c3eff061e46b7a27455e",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T18:17:47.269Z",
+      "updated_at": "2026-12-03T18:18:11.418Z"
+    },
     {
       "id": "ai-mod-nxjafg",
       "title": "东方沙盒 AI优化代理MOD",
