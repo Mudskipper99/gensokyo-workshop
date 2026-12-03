@@ -1,8 +1,63 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:27:52.591Z",
+  "updated_at": "2026-12-03T13:29:38.815Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-hxkzsq",
+      "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+      "version": "v0.3.1",
+      "author": "A",
+      "category": "gameplay",
+      "description": "增加了装备栏、自动检索存档包裹中的装备品、新的采集与锻造系统。\n共包含左右手武器槽位、两个法宝槽位与三个饰品槽位。\n装备可增加原版的五维属性。强烈建议同时下载烈幻入弹幕对决MOD与动态异变MOD，与两者皆有联动。\n不如说本MOD就是为了烈幻入弹幕对决而设计的补强MOD。",
+      "changelog": "",
+      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.3.1测试版.pck",
+      "size": 279235,
+      "sha256": "66cc18cf4d7349abcd0bd2f14b796449c7c2732f11b47996dce9bb05aad645bb",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.1-ld55v/mod-hxkzsq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.3.1-ld55v",
+      "release_tag": "mod-mod-hxkzsq-v0.3.1-ld55v",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "EquipOverhaulModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 20 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "2510845059f545532f3d24bbc2d485f0f2cac2f7d93902fe2068fb7cc440fc76",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T15:55:09.672Z",
+      "updated_at": "2026-12-03T13:29:34.337Z"
+    },
     {
       "id": "1-2-2-3-mod-wvjjcw",
       "title": "东方沙盒_至亲羁绊MOD",
@@ -752,54 +807,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:29:50.701Z",
       "updated_at": "2026-12-01T14:39:18.461Z"
-    },
-    {
-      "id": "mod-hxkzsq",
-      "title": "东方神兵录_装备与锻造扩展MOD_测试版",
-      "version": "v0.31",
-      "author": "A",
-      "category": "gameplay",
-      "description": "增加了装备栏、自动检索存档包裹中的装备品、新的采集与锻造系统。\n共包含左右手武器槽位、两个法宝槽位与三个饰品槽位。\n装备可增加原版的五维属性。强烈建议同时下载烈幻入弹幕对决MOD与动态异变MOD，与两者皆有联动。\n不如说本MOD就是为了烈幻入弹幕对决而设计的补强MOD。",
-      "changelog": "",
-      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.3测试版.pck",
-      "size": 271456,
-      "sha256": "737cc08d98df6ef9d3ba6a4497eeec2a3ce073a43e589f9a56a897b5bb600e33",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.31-srk5i/mod-hxkzsq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.31-srk5i",
-      "release_tag": "mod-mod-hxkzsq-v0.31-srk5i",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "EquipOverhaulModUI.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "1-2-2-3-mod-tycsg",
-          "title": "战斗大修_烈幻入符卡对决MOD_测试版",
-          "autoloads": [
-            "TacticalSpellModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 20 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "2510845059f545532f3d24bbc2d485f0f2cac2f7d93902fe2068fb7cc440fc76",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-30T15:55:09.672Z",
-      "updated_at": "2026-12-01T14:33:26.082Z"
     },
     {
       "id": "lie-mod-villvw",
