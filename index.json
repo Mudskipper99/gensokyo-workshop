@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:12:00.992Z",
+  "updated_at": "2026-12-03T13:27:15.540Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-wvjjcw",
+      "title": "东方沙盒_至亲羁绊MOD",
+      "version": "v1.0.1",
+      "author": "A",
+      "category": "gameplay",
+      "description": "丰富人物关系，增加非伴侣高好感NPC的终局关系确认。\n作为纯爱党，你是否厌倦了恩师、挚友、好兄弟（？）的莫名其妙醋意？\n通过此MOD可以将其快速设定为恋人以外的亲密关系，并避免醋意上升，杜绝吃醋演出。",
+      "changelog": "",
+      "filename": "东方沙盒_至亲羁绊MOD_v1.0.1.pck",
+      "size": 60584,
+      "sha256": "38de3a96b0336964dbeb8f9154ff3d70c8a1c1147f1b080a4feb98eda45fa3c5",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-wvjjcw-v1.0.1-la2kx/1-2-2-3-mod-wvjjcw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-wvjjcw-v1.0.1-la2kx",
+      "release_tag": "mod-1-2-2-3-mod-wvjjcw-v1.0.1-la2kx",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "KinshipModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "2f7ab6ea48bdfa3d49e06e2c4c52f5c5f7ddbd1bcf0304abc757ed6eca1140c0",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:21:51.207Z",
+      "updated_at": "2026-12-03T13:27:10.956Z"
+    },
     {
       "id": "mod-qqhlja",
       "title": "更合理的多人快乐场景描述MOD",
@@ -2273,41 +2317,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:23:59.380Z",
       "updated_at": "2026-12-02T12:37:36.115Z",
-      "dependencies": []
-    },
-    {
-      "id": "1-2-2-3-mod-wvjjcw",
-      "title": "适配1.2.2.3_至亲羁绊MOD",
-      "version": "v1.0",
-      "author": "A",
-      "category": "gameplay",
-      "description": "丰富人物关系，增加非伴侣高好感NPC的终局关系确认。\n作为纯爱党，你是否厌倦了恩师、挚友、好兄弟（？）的莫名其妙醋意？\n通过此MOD可以将其快速设定为恋人以外的亲密关系，并避免醋意上升，杜绝吃醋演出。",
-      "changelog": "",
-      "filename": "东方沙盒_至亲羁绊MOD_v1.0.pck",
-      "size": 45453,
-      "sha256": "50840f8d12a00340e76d74852500174adc7a09542ef5f01aa4482b0125ee8727",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-wvjjcw-v1.0-7blx6/1-2-2-3-mod-wvjjcw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-wvjjcw-v1.0-7blx6",
-      "release_tag": "mod-1-2-2-3-mod-wvjjcw-v1.0-7blx6",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "KinshipModUI.gd"
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "2f7ab6ea48bdfa3d49e06e2c4c52f5c5f7ddbd1bcf0304abc757ed6eca1140c0",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:21:51.207Z",
-      "updated_at": "2026-11-30T15:51:57.698Z",
       "dependencies": []
     },
     {
