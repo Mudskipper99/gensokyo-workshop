@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:08:53.158Z",
+  "updated_at": "2026-12-03T14:13:54.575Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-7jrbaw",
+      "title": "东方沙盒_伴侣思慕与逆推MOD",
+      "version": "v1.11",
+      "author": "A",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "东方沙盒_伴侣思慕与逆推MOD_v1.1.pck",
+      "size": 67111,
+      "sha256": "3ae052a0e164a7e0e174110e9d4e89d9977597748e1d66ea731860f820c028f0",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-7jrbaw-v1.11-my2u9/mod-7jrbaw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-7jrbaw-v1.11-my2u9",
+      "release_tag": "mod-mod-7jrbaw-v1.11-my2u9",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-7jrbaw-v1.11-my2u9/manual_7mxrjwq5p.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "伴侣思慕与逆推MOD_v1.1_玩法说明书.pdf",
+      "manual_size": 781137,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "DesireModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "287e3a22573edf5a88b081d7a0957f815843a2c0cb381492860f88b8db64a6c7",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-03T14:12:56.352Z",
+      "updated_at": "2026-12-03T14:13:50.984Z"
+    },
     {
       "id": "1-2-2-3-mod-7ounya",
       "title": "东方沙盒_幻想乡原创异变扩展包MOD",
