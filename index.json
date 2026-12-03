@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:13:55.727Z",
+  "updated_at": "2026-12-03T17:17:58.892Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -351,8 +351,8 @@
       "title": "zz_导演模式_fw",
       "version": "v31",
       "author": "不纯纯狐",
-      "category": "gameplay",
-      "description": "",
+      "category": "other",
+      "description": "去，哪那么多介绍，我自己都没玩完",
       "changelog": "",
       "filename": "zz_导演模式_fw_v31.pck",
       "size": 180427,
@@ -387,7 +387,7 @@
       "author_id": "",
       "reviewer_note": "",
       "created_at": "2026-12-03T16:05:23.903Z",
-      "updated_at": "2026-12-03T16:19:55.588Z"
+      "updated_at": "2026-12-03T17:17:58.892Z"
     },
     {
       "id": "1-2-2-3-mod-tycsg",
