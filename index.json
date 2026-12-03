@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:06:30.331Z",
+  "updated_at": "2026-12-03T14:08:53.158Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "1-2-2-3-mod-7ounya",
-      "title": "东方沙盒_伴侣思慕与逆推MOD_v1.1",
-      "version": "v1.01",
+      "title": "东方沙盒_幻想乡原创异变扩展包MOD",
+      "version": "v1.0",
       "author": "A",
       "category": "gameplay",
       "description": "增加伴侣的逆推机制。\n已将不同的角色按原版分类为不同精怪，欲望上升的速率不同。\n若不进行生命大和谐，第二日则会积攒欲望，随阶段不同，将会有不同演绎。\n直到……欲望爆条……请见证最疯狂的压抑。\n可能导致体力条变为负数，请放心，这是正常机制。",
@@ -15,21 +15,32 @@
       "size": 71420,
       "sha256": "0352eeed41eec7cf6537b46da7869f590a105b30e09670c66f071215e27b6e25",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-7ounya-v1.01-mkdth/1-2-2-3-mod-7ounya.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-7ounya-v1.01-mkdth",
-      "release_tag": "mod-1-2-2-3-mod-7ounya-v1.01-mkdth",
-      "media_release_tag": "mod-1-2-2-3-mod-7ounya-v1.1-mfvyx",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-7ounya-v1.0-mrlv5/1-2-2-3-mod-7ounya.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-7ounya-v1.0-mrlv5",
+      "release_tag": "mod-1-2-2-3-mod-7ounya-v1.0-mrlv5",
+      "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-7ounya-v1.1-mfvyx/manual_7mfj0z8i9.pdf",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-7ounya-v1.0-mrlv5/manual_7mr8xsyj5.pdf",
       "manual_type": "pdf",
-      "manual_filename": "伴侣思慕与逆推MOD_v1.1_玩法说明书.pdf",
-      "manual_size": 781137,
+      "manual_filename": "幻想乡原创异变扩展包MOD_v1.0_玩法说明书.pdf",
+      "manual_size": 988321,
       "godot_version": "4.7.2",
       "autoloads": [
         "OriginalIncidentsPackMod.gd"
       ],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "mod_id": "mod-m53a",
+          "title": "创作接口更新_幻想乡动态异变录MOD_测试版",
+          "autoloads": [
+            "IncidentModUI.gd"
+          ],
+          "required": true,
+          "external": false,
+          "note": ""
+        }
+      ],
       "security_level": "safe",
       "security_badge": "🟢 零联网绿标",
       "zero_network": true,
@@ -44,7 +55,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:55:08.855Z",
-      "updated_at": "2026-12-03T14:06:30.331Z"
+      "updated_at": "2026-12-03T14:08:48.784Z"
     },
     {
       "id": "mod-hxkzsq",
