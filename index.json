@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:37:26.725Z",
+  "updated_at": "2026-12-04T05:53:14.009Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1791,12 +1791,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 25 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "246048f47b279d11cdd840126f57c3f71a418f3f071731332b126c98e0f5dbb0",
-      "key_scheme": "legacy",
-      "author_id": "",
+      "update_key_hash": "cf85af327361c492693fab8ccd09f84649ee14e99c81137dde3fc38758995381",
+      "key_scheme": "author_v2",
+      "author_id": "咸鱼王",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T01:29:57.970Z",
-      "updated_at": "2026-11-29T16:51:49.747Z"
+      "updated_at": "2026-12-04T05:53:12.984Z"
     },
     {
       "id": "mod-khdujg",
@@ -2092,10 +2092,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "e5a9e3377565783bf9659a1b64ed138f510305e1e853af55f207ea01b89f1558",
+      "update_key_hash": "cf85af327361c492693fab8ccd09f84649ee14e99c81137dde3fc38758995381",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T12:45:44.784Z",
-      "updated_at": "2026-11-29T01:33:20.313Z"
+      "updated_at": "2026-12-04T05:53:12.984Z",
+      "key_scheme": "author_v2",
+      "author_id": "咸鱼王"
     },
     {
       "id": "mod-odjbaq",
@@ -2768,10 +2770,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 4 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "ec1e3b1ab8097bc7696817343ae29e869b42ccb21d9a0beb3632ee7e5d1c9140",
+      "update_key_hash": "cf85af327361c492693fab8ccd09f84649ee14e99c81137dde3fc38758995381",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T04:38:26.149Z",
-      "updated_at": "2026-11-29T01:32:45.840Z"
+      "updated_at": "2026-12-04T05:53:12.984Z",
+      "key_scheme": "author_v2",
+      "author_id": "咸鱼王"
     },
     {
       "id": "mod-16xdga",
