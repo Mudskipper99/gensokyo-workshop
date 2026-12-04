@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:57:27.606Z",
+  "updated_at": "2026-12-04T06:01:40.750Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-pcjxjg",
-      "title": "多用途车万小帮手_纯净脱钩版",
+      "title": "多用途车万小帮手__纯净脱钩版",
       "version": "v1.2.0",
       "author": "咸鱼王",
       "category": "gameplay",
       "description": "⚠️⚠️⚠️因为存在冲突，为避免出现未知bug，请安装了我之前mod的玩家卸载后再安装此mod⚠️⚠️⚠️\n————————————————————————————\n介绍：\n集合了之前开发的mod的一个多功能聚合mod，目前的功能有：角色档案，远程窥视，召唤遣返，时间快进，文文新闻。前端是个手机外形的ui，可以更换壁纸嗷\n————————————————————————————\n更新日志：\nv1.2.0：增加换装app，设置里增加体力透支功能\nv1.1.1：增加位置瞬移app，优化其他功能部分逻辑\nv1.0.1：修复小bug",
       "changelog": "",
-      "filename": "多用途车万小帮手_v1.1.5_纯净脱钩版.pck",
+      "filename": "多用途车万小帮手_v1.2.0_纯净脱钩版.pck",
       "size": 1947120,
       "sha256": "4320d9bbf6d0b00a98cd54efb7367ef88eca513551c52551c8d08bd077052e00",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pcjxjg-v1.2.0-knh8s/mod-pcjxjg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pcjxjg-v1.2.0-knh8s",
-      "release_tag": "mod-mod-pcjxjg-v1.2.0-knh8s",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pcjxjg-v1.2.0-kswgf/mod-pcjxjg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pcjxjg-v1.2.0-kswgf",
+      "release_tag": "mod-mod-pcjxjg-v1.2.0-kswgf",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -44,7 +44,7 @@
       "author_id": "咸鱼王",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T01:29:57.970Z",
-      "updated_at": "2026-12-04T05:57:22.946Z"
+      "updated_at": "2026-12-04T06:01:36.143Z"
     },
     {
       "id": "mod-tvkl5w",
