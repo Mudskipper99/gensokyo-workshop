@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:06:00.393Z",
+  "updated_at": "2026-12-04T14:54:48.913Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-9rlabg",
+      "title": "东方沙盒_全员立绘强制登场MOD",
+      "version": "v1.0",
+      "author": "小特",
+      "category": "visual",
+      "description": "",
+      "changelog": "",
+      "filename": "东方沙盒_全员立绘强制登场MOD_v1.0.pck",
+      "size": 98849,
+      "sha256": "33dc8bb62be75c7ebdee8508b94f31b164ba2d6ae98adcb64982dacd37853b75",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-9rlabg-v1.0-3ujj7/mod-9rlabg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-9rlabg-v1.0-3ujj7",
+      "release_tag": "mod-mod-9rlabg-v1.0-3ujj7",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-9rlabg-v1.0-3ujj7/cover_93ua2j0fw.webp",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ForcePortraitsModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 6 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "0ca78f4d1d34c55d65cc2c963bc559cbcdd8f104e8b3a594f7d1cd42e1b00fa0",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-04T14:54:29.837Z",
+      "updated_at": "2026-12-04T14:54:45.752Z"
+    },
     {
       "id": "zz-fw-8wwx2q",
       "title": "zz_导演模式_fw",
