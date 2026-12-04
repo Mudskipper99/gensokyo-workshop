@@ -40,12 +40,13 @@ export async function onRequestPost(context) {
     }
 
     const hasTitle = Object.prototype.hasOwnProperty.call(body, "title");
+    const hasVersion = Object.prototype.hasOwnProperty.call(body, "version");
     const hasAuthor = Object.prototype.hasOwnProperty.call(body, "author");
     const hasCategory = Object.prototype.hasOwnProperty.call(body, "category");
     const hasDesc = Object.prototype.hasOwnProperty.call(body, "description");
     const hasDeps = Object.prototype.hasOwnProperty.call(body, "dependencies");
-    if (!hasTitle && !hasAuthor && !hasCategory && !hasDesc && !hasDeps) {
-      return jsonResponse({ ok: false, error: "至少需修改标题、作者署名、分类、简介或前置依赖中的一项" }, 400);
+    if (!hasTitle && !hasVersion && !hasAuthor && !hasCategory && !hasDesc && !hasDeps) {
+      return jsonResponse({ ok: false, error: "至少需修改标题、版本号、作者署名、分类、简介或前置依赖中的一项" }, 400);
     }
     if (hasDeps && !Array.isArray(body.dependencies)) {
       return jsonResponse({ ok: false, error: "前置依赖列表必须为数组" }, 400);
@@ -56,6 +57,14 @@ export async function onRequestPost(context) {
       nextTitle = String(body.title || "").trim();
       if (nextTitle.length < 2 || nextTitle.length > 60) {
         return jsonResponse({ ok: false, error: "MOD 标题长度需在 2~60 字之间" }, 400);
+      }
+    }
+
+    let nextVersion;
+    if (hasVersion && String(body.version || "").trim() !== "") {
+      nextVersion = String(body.version || "").trim();
+      if (nextVersion.length > 24) {
+        return jsonResponse({ ok: false, error: "版本号长度不能超过 24 字" }, 400);
       }
     }
 
@@ -104,6 +113,7 @@ export async function onRequestPost(context) {
           throw err;
         }
         if (nextTitle !== undefined) target.title = nextTitle;
+        if (nextVersion !== undefined) target.version = nextVersion;
         if (nextAuthor !== undefined) target.author = nextAuthor;
         if (nextCategory !== undefined) target.category = nextCategory;
         if (nextDesc !== undefined) target.description = nextDesc;
