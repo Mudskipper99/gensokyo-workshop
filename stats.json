@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:35:10.145Z",
+  "updated_at": "2026-12-04T05:35:12.225Z",
   "likes": {
     "mod-vymxmw": {
-      "count": 4,
+      "count": 5,
       "voters": [
         "79517c46f7102cdb",
         "26b0803ae76c5e22",
         "254ad43202b693a2",
-        "2f1cb9f464d4d773"
+        "2f1cb9f464d4d773",
+        "6040deeda80c6095"
       ]
     },
     "token-mod-psqgow": {
