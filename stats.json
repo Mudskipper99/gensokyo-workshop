@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:14:44.388Z",
+  "updated_at": "2026-12-04T05:34:52.390Z",
   "likes": {
     "mod-vymxmw": {
       "count": 4,
@@ -157,7 +157,7 @@
       ]
     },
     "mod-rxxuxg": {
-      "count": 7,
+      "count": 8,
       "voters": [
         "8b0316570b696f2b",
         "bf8701550c3b8dad",
@@ -165,7 +165,8 @@
         "e5d528d94f63d9ed",
         "d32ecb4c0dc5311a",
         "aa00bb002250e425",
-        "da8d5b5062147826"
+        "da8d5b5062147826",
+        "f8ebb1af3760a1db"
       ]
     },
     "mod-geohva": {
