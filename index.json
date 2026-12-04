@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:53:14.009Z",
+  "updated_at": "2026-12-04T05:57:27.606Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-pcjxjg",
+      "title": "多用途车万小帮手_纯净脱钩版",
+      "version": "v1.2.0",
+      "author": "咸鱼王",
+      "category": "gameplay",
+      "description": "⚠️⚠️⚠️因为存在冲突，为避免出现未知bug，请安装了我之前mod的玩家卸载后再安装此mod⚠️⚠️⚠️\n————————————————————————————\n介绍：\n集合了之前开发的mod的一个多功能聚合mod，目前的功能有：角色档案，远程窥视，召唤遣返，时间快进，文文新闻。前端是个手机外形的ui，可以更换壁纸嗷\n————————————————————————————\n更新日志：\nv1.2.0：增加换装app，设置里增加体力透支功能\nv1.1.1：增加位置瞬移app，优化其他功能部分逻辑\nv1.0.1：修复小bug",
+      "changelog": "",
+      "filename": "多用途车万小帮手_v1.1.5_纯净脱钩版.pck",
+      "size": 1947120,
+      "sha256": "4320d9bbf6d0b00a98cd54efb7367ef88eca513551c52551c8d08bd077052e00",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pcjxjg-v1.2.0-knh8s/mod-pcjxjg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pcjxjg-v1.2.0-knh8s",
+      "release_tag": "mod-mod-pcjxjg-v1.2.0-knh8s",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "GMTerminal.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 24 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "cf85af327361c492693fab8ccd09f84649ee14e99c81137dde3fc38758995381",
+      "key_scheme": "author_v2",
+      "author_id": "咸鱼王",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-29T01:29:57.970Z",
+      "updated_at": "2026-12-04T05:57:22.946Z"
+    },
     {
       "id": "mod-tvkl5w",
       "title": "人物跟随bug修复",
@@ -1760,43 +1803,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T17:38:09.935Z",
       "updated_at": "2026-11-29T17:42:45.858Z"
-    },
-    {
-      "id": "mod-pcjxjg",
-      "title": "多用途车万小帮手",
-      "version": "v1.1.1",
-      "author": "咸鱼王",
-      "category": "gameplay",
-      "description": "⚠️⚠️⚠️因为存在冲突，为避免出现未知bug，请安装了我之前mod的玩家卸载后再安装此mod⚠️⚠️⚠️\n————————————————————————————\n介绍：\n集合了之前开发的mod的一个多功能聚合mod，目前的功能有：角色档案，远程窥视，召唤遣返，时间快进，文文新闻。前端是个手机外形的ui，可以更换壁纸嗷\n————————————————————————————\n更新日志：\nv1.1.1：增加位置瞬移功能，优化其他功能部分逻辑\nv1.0.1：修复小bug",
-      "changelog": "",
-      "filename": "多用途车万小帮手_v1.1.1.pck",
-      "size": 1868204,
-      "sha256": "dd4d835150a4fb1d1dcafa07ab063a79effb28cb2d11a576944363b1c3f88c39",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pcjxjg-v1.1.1-2ttr9/mod-pcjxjg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pcjxjg-v1.1.1-2ttr9",
-      "release_tag": "mod-mod-pcjxjg-v1.1.1-2ttr9",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "GMTerminal.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 25 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "cf85af327361c492693fab8ccd09f84649ee14e99c81137dde3fc38758995381",
-      "key_scheme": "author_v2",
-      "author_id": "咸鱼王",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-29T01:29:57.970Z",
-      "updated_at": "2026-12-04T05:53:12.984Z"
     },
     {
       "id": "mod-khdujg",
