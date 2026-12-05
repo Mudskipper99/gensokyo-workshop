@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:02:45.571Z",
+  "updated_at": "2026-12-05T10:19:55.203Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-i8c4bg",
+      "title": "悬浮按钮收纳器",
+      "version": "v1.0",
+      "author": "风见幽香（守序善）",
+      "category": "gameplay",
+      "description": "收纳各种mod按钮",
+      "changelog": "",
+      "filename": "悬浮按钮收纳器.pck",
+      "size": 15634,
+      "sha256": "ad831535bc54014e14f19ca107ab4b63d5a609397ff435650dc830fa99c45f08",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-i8c4bg-v1.0-9guy1/mod-i8c4bg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-i8c4bg-v1.0-9guy1",
+      "release_tag": "mod-mod-i8c4bg-v1.0-9guy1",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ModButtonDock.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "f3ebb553d645645005668ad39187a5f90ae84e25578e8e3dc8515d2c08a80600",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-05T10:19:44.530Z",
+      "updated_at": "2026-12-05T10:19:50.905Z"
+    },
     {
       "id": "mod-3b6b8a",
       "title": "场景对话一致性修复",
