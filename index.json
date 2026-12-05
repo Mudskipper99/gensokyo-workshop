@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:42:05.289Z",
+  "updated_at": "2026-12-05T02:51:19.804Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-3b6b8a",
-      "title": "任务跟随bug修复2.1",
-      "version": "2.1",
+      "title": "场景对话一致性修复",
+      "version": "v2.2",
       "author": "Chen_yi",
       "category": "other",
       "description": "如题",
       "changelog": "",
-      "filename": "任务跟随bug修复2.0.pck",
-      "size": 5092,
-      "sha256": "4d5a53e2945fd2234d5285e6ea4a683fd13fe0b3d2b0dda5ce4c8c190f08e2fb",
+      "filename": "场景对话一致性修复_v2.2.pck",
+      "size": 24003,
+      "sha256": "8d5aba4dbdd16c277ae9b16942216abedacd10173f662bb0ca6bcf04a5eb2e6e",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-2.1-t42sk/mod-3b6b8a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-2.1-t42sk",
-      "release_tag": "mod-mod-3b6b8a-2.1-t42sk",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-v2.2-tfygh/mod-3b6b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-v2.2-tfygh",
+      "release_tag": "mod-mod-3b6b8a-v2.2-tfygh",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -27,7 +27,7 @@
       "manual_size": 0,
       "godot_version": "4.7.2",
       "autoloads": [
-        "DanmakuOrphanFix.gd"
+        "CastSyncFix.gd"
       ],
       "dependencies": [],
       "security_level": "safe",
@@ -43,7 +43,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T11:56:18.729Z",
-      "updated_at": "2026-12-05T02:42:00.688Z"
+      "updated_at": "2026-12-05T02:51:14.998Z"
     },
     {
       "id": "ai-mod-nxjafg",
