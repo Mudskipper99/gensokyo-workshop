@@ -1,4 +1,5 @@
 import { getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { checkBodySizeLimit, checkSlidingRateLimit, extractClientIp, hashClientIp } from "../../_lib/rate_limit.js";
 import { toggleModLike } from "../../_lib/stats.js";
 
 export function onRequestOptions() {
@@ -7,6 +8,26 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const sizeCheck = checkBodySizeLimit(context.request, 4096);
+    if (!sizeCheck.ok) {
+      return jsonResponse({ ok: false, error: sizeCheck.error }, sizeCheck.status);
+    }
+
+    const fallbackIp = extractClientIp(context.request);
+    const ipHash = hashClientIp(fallbackIp);
+    const likeLim = checkSlidingRateLimit("like_ip", ipHash || "anon", [
+      { windowMs: 60 * 1000, maxHits: 20, blockMs: 60 * 1000 },
+      { windowMs: 10 * 60 * 1000, maxHits: 80, blockMs: 5 * 60 * 1000 },
+    ]);
+    if (!likeLim.ok) {
+      const resp = jsonResponse(
+        { ok: false, rate_limited: true, error: `点赞请求过于频繁，请 ${likeLim.retryAfterSec} 秒后再试` },
+        429
+      );
+      resp.headers.set("Retry-After", String(likeLim.retryAfterSec));
+      return resp;
+    }
+
     const body = await context.request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return jsonResponse({ ok: false, error: "请求体必须是合法 JSON" }, 400);
@@ -21,12 +42,6 @@ export async function onRequestPost(context) {
     if (!["toggle", "like", "unlike"].includes(action)) {
       return jsonResponse({ ok: false, error: "不支持的 action 参数" }, 400);
     }
-
-    const hdrs = context.request.headers;
-    const fallbackIp =
-      String(hdrs.get("x-forwarded-for") || hdrs.get("eo-connecting-ip") || hdrs.get("cf-connecting-ip") || "")
-        .split(",")[0]
-        .trim();
 
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getEnv(context, "GITHUB_TOKEN", "");

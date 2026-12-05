@@ -1,10 +1,16 @@
 import { sha256Hex } from "./auth.js";
 import { readLatestJsonAsset, writeVersionedJsonAsset } from "./data_store.js";
-import { moderateCommentInput } from "./moderation.js";
+import { loadDynamicModerationRules, moderateCommentInput, normalizeForModeration } from "./moderation.js";
+import { hashClientIp } from "./rate_limit.js";
 
 export const COMMENTS_META_PREFIX = "comments_meta";
 const MAX_COMMENTS_PER_MOD = 300;
-const COOLDOWN_MS = 15 * 1000;
+const COOLDOWN_MS = 20 * 1000;
+const MAX_COMMENTS_PER_10M_PER_SENDER = 5;
+const MAX_COMMENTS_PER_1H_PER_SENDER = 12;
+const DUP_SENDER_WINDOW_MS = 30 * 60 * 1000;
+const GLOBAL_DUP_WINDOW_MS = 10 * 60 * 1000;
+const GLOBAL_DUP_MAX_COUNT = 3;
 
 const _cooldownMap = new Map(); // `${modId}:${authorHash}` -> ts
 
@@ -53,6 +59,7 @@ function normalizeCommentItem(raw, modId) {
     reply_to: String(raw.reply_to || "").trim(),
     reply_to_nickname: String(raw.reply_to_nickname || "").trim().slice(0, 24),
     author_hash: String(raw.author_hash || "").trim(),
+    ip_hash: String(raw.ip_hash || "").trim(),
   };
 }
 
@@ -76,8 +83,8 @@ function sortCommentsForDisplay(items) {
   });
 }
 
-function sanitizeCommentForClient(item, viewerHash = "") {
-  return {
+function sanitizeCommentForClient(item, viewerHash = "", { includeIpHash = false } = {}) {
+  const obj = {
     id: item.id,
     mod_id: item.mod_id,
     nickname: item.nickname,
@@ -89,6 +96,10 @@ function sanitizeCommentForClient(item, viewerHash = "") {
     reply_to_nickname: item.reply_to_nickname || "",
     is_mine: Boolean(viewerHash && item.author_hash && viewerHash === item.author_hash),
   };
+  if (includeIpHash) {
+    obj.ip_hash = item.ip_hash || "";
+  }
+  return obj;
 }
 
 function createEmptyCommentsMeta() {
@@ -146,7 +157,12 @@ async function syncCommentsMetaForMod(repo, token, modId, doc) {
   return meta.mods[modId];
 }
 
-export async function getModComments(repo, token, modId, { clientId = "", fallbackIp = "", forceRefresh = false } = {}) {
+export async function getModComments(
+  repo,
+  token,
+  modId,
+  { clientId = "", fallbackIp = "", forceRefresh = false, includeIpHash = false } = {}
+) {
   const cleanId = validateModId(modId);
   const viewerHash = buildCommentAuthorHash(clientId, fallbackIp);
   const res = await readLatestJsonAsset(repo, token, commentAssetPrefix(cleanId), { forceRefresh, timeoutMs: 10000 });
@@ -158,7 +174,7 @@ export async function getModComments(repo, token, modId, { clientId = "", fallba
     comments_enabled: doc.comments_enabled,
     pinned_id: pinned ? pinned.id : "",
     total: sorted.length,
-    comments: sorted.map((it) => sanitizeCommentForClient(it, viewerHash)),
+    comments: sorted.map((it) => sanitizeCommentForClient(it, viewerHash, { includeIpHash })),
   };
 }
 
@@ -191,10 +207,34 @@ export async function createModComment(
   { modId, nickname = "", content = "", clientId = "", fallbackIp = "", isAuthor = false, replyTo = "", extraBlockWords = [] }
 ) {
   const cleanId = validateModId(modId);
+  const ipHash = hashClientIp(fallbackIp);
+  const authorHash = buildCommentAuthorHash(clientId, fallbackIp);
+
+  let dynamicRules = null;
+  try {
+    dynamicRules = await loadDynamicModerationRules(repo, token);
+  } catch {
+    dynamicRules = null;
+  }
+
+  if (!isAuthor && dynamicRules) {
+    if (dynamicRules.global_comments_paused) {
+      const err = new Error("站长已临时开启全站评论只读模式，请稍后再试");
+      err.status = 403;
+      throw err;
+    }
+    if (ipHash && Array.isArray(dynamicRules.banned_ip_hashes) && dynamicRules.banned_ip_hashes.includes(ipHash)) {
+      const err = new Error("当前网络环境已被限制评论");
+      err.status = 403;
+      throw err;
+    }
+  }
+
   const modCheck = moderateCommentInput({
     nickname: isAuthor ? (String(nickname || "").trim() || "MOD 作者") : nickname,
     content,
     extraBlockWords,
+    rules: dynamicRules,
   });
   if (!modCheck.ok) {
     const err = new Error(modCheck.error);
@@ -204,15 +244,15 @@ export async function createModComment(
     throw err;
   }
 
-  const authorHash = buildCommentAuthorHash(clientId, fallbackIp);
   if (!isAuthor) {
-    const cdKey = `${cleanId}:${authorHash}`;
+    const cdKey = `${cleanId}:${ipHash || authorHash}`;
     const lastTs = _cooldownMap.get(cdKey) || 0;
     const now = Date.now();
     if (now - lastTs < COOLDOWN_MS) {
       const waitSec = Math.max(1, Math.ceil((COOLDOWN_MS - (now - lastTs)) / 1000));
       const err = new Error(`发言太快啦，请 ${waitSec} 秒后再试`);
       err.status = 429;
+      err.retryAfter = waitSec;
       throw err;
     }
   }
@@ -224,6 +264,72 @@ export async function createModComment(
     const err = new Error("作者已暂时关闭该 MOD 的评论区");
     err.status = 403;
     throw err;
+  }
+
+  if (!isAuthor) {
+    const nowMs = Date.now();
+    const curCompact = normalizeForModeration(modCheck.content).normCompact;
+    let sender10m = 0;
+    let sender1h = 0;
+    let globalSame10m = 0;
+    let latestSenderTs = 0;
+
+    for (const it of doc.items) {
+      if (!it || it.is_author) continue;
+      const itemTs = Date.parse(it.created_at || "") || 0;
+      const age = nowMs - itemTs;
+      const sameSender = Boolean(
+        (ipHash && it.ip_hash && it.ip_hash === ipHash) ||
+        (authorHash && it.author_hash === authorHash)
+      );
+      if (sameSender) {
+        if (itemTs > latestSenderTs) latestSenderTs = itemTs;
+        if (age < 10 * 60 * 1000) sender10m++;
+        if (age < 60 * 60 * 1000) sender1h++;
+        if (age < DUP_SENDER_WINDOW_MS && curCompact) {
+          const prevCompact = normalizeForModeration(it.content).normCompact;
+          if (prevCompact && prevCompact === curCompact) {
+            const err = new Error("请勿重复发送相同内容的评论");
+            err.status = 400;
+            err.blocked = true;
+            err.category = "duplicate";
+            throw err;
+          }
+        }
+      }
+      if (age < GLOBAL_DUP_WINDOW_MS && curCompact) {
+        const prevCompact = normalizeForModeration(it.content).normCompact;
+        if (prevCompact && prevCompact === curCompact) {
+          globalSame10m++;
+        }
+      }
+    }
+
+    if (latestSenderTs && (nowMs - latestSenderTs) < COOLDOWN_MS) {
+      const waitSec = Math.max(1, Math.ceil((COOLDOWN_MS - (nowMs - latestSenderTs)) / 1000));
+      const err = new Error(`发言过于频繁，请 ${waitSec} 秒后再试`);
+      err.status = 429;
+      err.retryAfter = waitSec;
+      throw err;
+    }
+    if (sender10m >= MAX_COMMENTS_PER_10M_PER_SENDER) {
+      const err = new Error("10 分钟内在该 MOD 评论过多，请休息几分钟再来~");
+      err.status = 429;
+      err.retryAfter = 180;
+      throw err;
+    }
+    if (sender1h >= MAX_COMMENTS_PER_1H_PER_SENDER) {
+      const err = new Error("1 小时内评论已达上限，请稍后再试");
+      err.status = 429;
+      err.retryAfter = 600;
+      throw err;
+    }
+    if (globalSame10m >= GLOBAL_DUP_MAX_COUNT) {
+      const err = new Error("检测到短时间重复刷屏内容，已被系统自动拦截");
+      err.status = 429;
+      err.retryAfter = 120;
+      throw err;
+    }
   }
 
   let replyToId = "";
@@ -250,6 +356,7 @@ export async function createModComment(
     reply_to: replyToId,
     reply_to_nickname: replyToNick,
     author_hash: isAuthor ? "author_official" : authorHash,
+    ip_hash: isAuthor ? "" : ipHash,
   };
 
   doc.items.unshift(entry);
@@ -260,7 +367,7 @@ export async function createModComment(
   await syncCommentsMetaForMod(repo, token, cleanId, doc);
 
   if (!isAuthor) {
-    _cooldownMap.set(`${cleanId}:${authorHash}`, Date.now());
+    _cooldownMap.set(`${cleanId}:${ipHash || authorHash}`, Date.now());
   }
 
   const sorted = sortCommentsForDisplay(doc.items);
@@ -351,6 +458,10 @@ export async function pinModComment(repo, token, { modId, commentId, pinned = tr
     total: sorted.length,
     comments: sorted.map((it) => sanitizeCommentForClient(it, "author_official")),
   };
+}
+
+export function _resetCommentsCooldownForTests() {
+  _cooldownMap.clear();
 }
 
 export async function toggleModCommentsEnabled(repo, token, { modId, enabled }) {

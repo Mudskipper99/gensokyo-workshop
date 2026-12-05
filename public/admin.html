@@ -187,10 +187,14 @@
           规则存储在 GitHub Release 数据资产（<code>workshop-data-v1</code>）中，保存后全网秒级同步且<b>不提交 Git commit，零 EdgeOne 构建耗时</b>。
         </p>
         <div id="modRulesSummary" class="findings-box" style="margin-bottom:12px;">正在读取当前过滤规则...</div>
-        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:13px;">
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:13px;">
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="modEnableBuiltinChk" checked />
             <span>启用内置公序良俗/色情赌博/辱骂基础词库</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="modEnableGibberishChk" checked />
+            <span>拦截无意义灌水/键盘乱敲/短语复读</span>
           </label>
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="modBlockUrlsChk" checked />
@@ -199,6 +203,12 @@
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="modBlockContactsChk" checked />
             <span>自动拦截加微/加QQ引流联系方式</span>
+          </label>
+        </div>
+        <div style="border:1px solid #fecaca;background:#fef2f2;border-radius:10px;padding:9px 12px;margin-bottom:12px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:700;color:#991b1b;">
+            <input type="checkbox" id="modGlobalPausedChk" />
+            <span>🚨 全站评论区紧急只读熔断（遭恶意刷屏 / CC 攻击时一键暂停玩家发新评论，仍可正常浏览旧评论）</span>
           </label>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px;">
@@ -226,6 +236,7 @@
           </div>
           <div id="modTestResult" style="font-size:12.5px;margin-top:6px;color:var(--muted);"></div>
         </div>
+        <div id="modBannedIpsBox" class="findings-box" style="margin-bottom:12px;">已拉黑匿名 IP 哈希：暂无</div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" id="btnSaveModRules" class="btn-primary" onclick="saveModerationRules()">💾 保存并立即全网生效</button>
         </div>
@@ -771,14 +782,38 @@
         box.innerHTML = items.map((c) => `
           <div class="finding-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
             <div>
-              <strong>${esc(c.nickname)}</strong> ${c.is_author ? '<span class="badge safe">👑 作者</span>' : ''} ${c.is_pinned ? '<span class="badge warn">📌 置顶</span>' : ''} · <small>${esc(String(c.created_at || "").slice(0, 16).replace("T", " "))}</small>
+              <strong>${esc(c.nickname)}</strong> ${c.is_author ? '<span class="badge safe">👑 作者</span>' : ''} ${c.is_pinned ? '<span class="badge warn">📌 置顶</span>' : ''} · <small>${esc(String(c.created_at || "").slice(0, 16).replace("T", " "))}</small>${c.ip_hash ? ` · <code style="font-size:11px;">IP#${esc(c.ip_hash)}</code>` : ''}
               <div style="margin-top:3px;white-space:pre-wrap;">${esc(c.content)}</div>
             </div>
-            <button class="btn-danger" style="padding:4px 8px;font-size:11.5px;" onclick="adminDeleteComment('${esc(modId)}', '${esc(c.id)}')">🗑️ 删除</button>
+            <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+              ${!c.is_author && c.ip_hash ? `<button class="btn-danger" style="padding:4px 8px;font-size:11.5px;" onclick="adminDeleteAndBanComment('${esc(modId)}', '${esc(c.id)}', '${esc(c.ip_hash)}')">🚫 删评并拉黑</button>` : ''}
+              <button class="btn-danger" style="padding:4px 8px;font-size:11.5px;" onclick="adminDeleteComment('${esc(modId)}', '${esc(c.id)}')">🗑️ 删除</button>
+            </div>
           </div>
         `).join("");
       } catch (e) {
         box.innerHTML = `<div style="color:#991b1b;">加载评论失败：${esc(e.message)}</div>`;
+      }
+    }
+
+    async function adminDeleteAndBanComment(modId, commentId, ipHash) {
+      if (!confirm(`确定删除该条评论并全站拉黑匿名 IP#${ipHash} 吗？`)) return;
+      try {
+        await apiAdmin("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "author_delete", mod_id: modId, comment_id: commentId }),
+        });
+        await apiAdmin("/api/admin/moderation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "ban_ip", ip_hash: ipHash }),
+        });
+        toast(`🚫 已删评并全站拉黑 IP#${ipHash}`);
+        await loadAdminModComments(modId);
+        if (currentTab === "moderation") await loadModerationConfig();
+      } catch (e) {
+        toast("❌ 操作失败：" + e.message);
       }
     }
 
@@ -974,11 +1009,46 @@
     function collectDraftModerationRules() {
       return {
         enable_builtin: document.getElementById("modEnableBuiltinChk").checked,
+        enable_gibberish_filter: document.getElementById("modEnableGibberishChk").checked,
         block_urls: document.getElementById("modBlockUrlsChk").checked,
         block_contacts: document.getElementById("modBlockContactsChk").checked,
+        global_comments_paused: document.getElementById("modGlobalPausedChk").checked,
         custom_block_words: parseLocalWordLines(document.getElementById("modCustomWordsInput").value).slice(0, 2000),
         allow_words: parseLocalWordLines(document.getElementById("modAllowWordsInput").value).slice(0, 500),
       };
+    }
+
+    function renderBannedIpsBox(list) {
+      const box = document.getElementById("modBannedIpsBox");
+      if (!box) return;
+      const arr = Array.isArray(list) ? list : [];
+      if (!arr.length) {
+        box.innerHTML = `<strong>已拉黑匿名 IP 哈希（0 个）：</strong><span style="color:var(--muted);">暂无封禁记录（可在「📦 已上架管理 -> 💬 评论管理」中一键删评并拉黑）</span>`;
+        return;
+      }
+      box.innerHTML = `<div style="margin-bottom:6px;"><strong>已拉黑匿名 IP 哈希（${arr.length} 个）：</strong></div>`
+        + `<div style="display:flex;flex-wrap:wrap;gap:6px;">`
+        + arr.map((h) =>
+            `<span class="badge danger" style="display:inline-flex;align-items:center;gap:6px;">`
+            + `<code>IP#${esc(h)}</code>`
+            + `<button type="button" class="btn-sec" style="padding:1px 6px;font-size:11px;" onclick="unbanIpHash('${esc(h)}')">解封</button>`
+            + `</span>`
+          ).join("")
+        + `</div>`;
+    }
+
+    async function unbanIpHash(ipHash) {
+      try {
+        const data = await apiAdmin("/api/admin/moderation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "unban_ip", ip_hash: ipHash }),
+        });
+        renderModerationSummary(data);
+        toast(`✅ 已解除拉黑 IP#${ipHash}`);
+      } catch (e) {
+        toast("❌ 解封失败：" + e.message);
+      }
     }
 
     function renderModerationSummary(data) {
@@ -988,12 +1058,15 @@
       const envCnt = Number((data && data.env_block_count) || 0);
       const customCnt = Array.isArray(r.custom_block_words) ? r.custom_block_words.length : 0;
       const allowCnt = Array.isArray(r.allow_words) ? r.allow_words.length : 0;
+      const banCnt = Array.isArray(r.banned_ip_hashes) ? r.banned_ip_hashes.length : 0;
       const upd = r.updated_at ? esc(r.updated_at) : "尚未自定义修改（使用内置规则）";
+      const pausedTag = r.global_comments_paused ? ' · <span class="badge danger">🚨 全站只读熔断中</span>' : '';
       box.innerHTML =
         `内置词库：<strong>${Number(st.total || 0)}</strong> 词（涉政/违法 ${Number(st.political_illegal || 0)} · 低俗/赌诈 ${Number(st.porn_scam || 0)} · 辱骂 ${Number(st.abuse || 0)}）`
         + ` · 环境变量 <code>COMMENT_BLOCK_WORDS</code>：<strong>${envCnt}</strong> 词`
-        + ` · 动态自定义词：<strong>${customCnt}</strong> 词 · 白名单放行词：<strong>${allowCnt}</strong> 词`
+        + ` · 动态自定义词：<strong>${customCnt}</strong> 词 · 白名单：<strong>${allowCnt}</strong> 词 · 黑名单 IP：<strong>${banCnt}</strong> 个${pausedTag}`
         + `<br/><small>最近更新：${upd}</small>`;
+      renderBannedIpsBox(r.banned_ip_hashes || []);
     }
 
     async function loadModerationConfig() {
@@ -1003,8 +1076,10 @@
         const data = await apiAdmin("/api/admin/moderation");
         const r = data.rules || {};
         document.getElementById("modEnableBuiltinChk").checked = r.enable_builtin !== false;
+        document.getElementById("modEnableGibberishChk").checked = r.enable_gibberish_filter !== false;
         document.getElementById("modBlockUrlsChk").checked = r.block_urls !== false;
         document.getElementById("modBlockContactsChk").checked = r.block_contacts !== false;
+        document.getElementById("modGlobalPausedChk").checked = Boolean(r.global_comments_paused);
         document.getElementById("modCustomWordsInput").value = (r.custom_block_words || []).join("\n");
         document.getElementById("modAllowWordsInput").value = (r.allow_words || []).join("\n");
         renderModerationSummary(data);

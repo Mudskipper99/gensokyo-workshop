@@ -18,18 +18,30 @@ import {
 } from "../../_lib/comments.js";
 import { getIndexJson } from "../../_lib/github.js";
 import { getExtraBlockWords } from "../../_lib/moderation.js";
+import {
+  checkBodySizeLimit,
+  checkSlidingRateLimit,
+  extractClientIp,
+  getIpPenaltyRemainingSec,
+  hashClientIp,
+  recordAbuseStrike,
+} from "../../_lib/rate_limit.js";
 
 export function onRequestOptions() {
   return optionsResponse();
 }
 
 function getClientIp(request) {
-  const hdrs = request.headers;
-  return String(
-    hdrs.get("x-forwarded-for") || hdrs.get("eo-connecting-ip") || hdrs.get("cf-connecting-ip") || ""
-  )
-    .split(",")[0]
-    .trim();
+  return extractClientIp(request);
+}
+
+function rateLimitResponse(message, retryAfterSec = 60, extra = {}) {
+  const resp = jsonResponse(
+    { ok: false, rate_limited: true, retry_after: retryAfterSec, ...extra, error: message },
+    429
+  );
+  resp.headers.set("Retry-After", String(Math.max(1, Math.floor(Number(retryAfterSec) || 60))));
+  return resp;
 }
 
 export async function onRequestGet(context) {
@@ -59,7 +71,14 @@ export async function onRequestGet(context) {
 }
 
 export async function onRequestPost(context) {
+  let reqIpHash = "";
+  let isPlayerWriteAction = false;
   try {
+    const sizeCheck = checkBodySizeLimit(context.request, 8192);
+    if (!sizeCheck.ok) {
+      return jsonResponse({ ok: false, error: sizeCheck.error }, sizeCheck.status);
+    }
+
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getEnv(context, "GITHUB_TOKEN", "");
     if (!token) {
@@ -75,11 +94,36 @@ export async function onRequestPost(context) {
     const modId = String(body.mod_id || body.id || "").trim();
     const clientId = String(body.client_id || "").trim().slice(0, 128);
     const fallbackIp = getClientIp(context.request);
+    reqIpHash = hashClientIp(fallbackIp);
     const extraBlockWords = getExtraBlockWords(context);
 
     const updateKey = String(body.update_key || "").trim();
     const authorId = String(body.author_id || "").trim();
     const masterKey = String(body.master_key || "").trim();
+
+    if (action === "create" || action === "delete_own") {
+      isPlayerWriteAction = true;
+      const penSec = getIpPenaltyRemainingSec(reqIpHash);
+      if (penSec > 0) {
+        return rateLimitResponse(`触发异常频繁/违规保护，请 ${penSec} 秒后再试`, penSec);
+      }
+      const ipWindows = [
+        { windowMs: 60 * 1000, maxHits: 4, blockMs: 60 * 1000 },
+        { windowMs: 10 * 60 * 1000, maxHits: 15, blockMs: 5 * 60 * 1000 },
+      ];
+      const ipLim = checkSlidingRateLimit("cmt_ip", reqIpHash || "anon", ipWindows);
+      if (!ipLim.ok) {
+        recordAbuseStrike(reqIpHash);
+        return rateLimitResponse(`操作过于频繁，请 ${ipLim.retryAfterSec} 秒后再试`, ipLim.retryAfterSec);
+      }
+      if (clientId) {
+        const cidLim = checkSlidingRateLimit("cmt_cid", clientId, ipWindows);
+        if (!cidLim.ok) {
+          recordAbuseStrike(reqIpHash);
+          return rateLimitResponse(`账号操作过于频繁，请 ${cidLim.retryAfterSec} 秒后再试`, cidLim.retryAfterSec);
+        }
+      }
+    }
 
     if (action === "create") {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
@@ -126,7 +170,10 @@ export async function onRequestPost(context) {
         if (!adminOk && !verifyModCredential(targetMod, { updateKey, authorId, masterKey })) {
           return jsonResponse({ ok: false, error: "创作者更新码校验失败，无权维护该 MOD 评论区" }, 403);
         }
-        const res = await getModComments(repo, token, modId, { forceRefresh: true });
+        const res = await getModComments(repo, token, modId, {
+          forceRefresh: true,
+          includeIpHash: adminOk,
+        });
         return jsonResponse({
           ok: true,
           action: "author_list",
@@ -229,9 +276,16 @@ export async function onRequestPost(context) {
     return jsonResponse({ ok: false, error: `不支持的评论操作: ${action}` }, 400);
   } catch (err) {
     const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
-    return jsonResponse(
+    if (isPlayerWriteAction && (status === 429 || (err && err.blocked))) {
+      recordAbuseStrike(reqIpHash);
+    }
+    const resp = jsonResponse(
       { ok: false, blocked: Boolean(err && err.blocked), category: (err && err.category) || "", error: (err && err.message) || String(err) },
       status
     );
+    if (status === 429 || (err && err.retryAfter)) {
+      resp.headers.set("Retry-After", String(Math.max(1, Math.floor(Number((err && err.retryAfter) || 20)))));
+    }
+    return resp;
   }
 }
