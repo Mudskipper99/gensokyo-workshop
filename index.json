@@ -1,8 +1,73 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T19:49:50.945Z",
+  "updated_at": "2026-12-05T20:40:10.067Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-mod-nxjafg",
+      "title": "东方沙盒_AI优化代理MOD_测试版",
+      "version": "V0.3.7",
+      "author": "清影",
+      "category": "gameplay",
+      "description": "###由于作者的XX操作，出现一堆问题，但是还是及时修复了，让大家重复下载不好意思了（揍自己），后续会积极维护的，如有问题请在群里提交日志反馈###\n东方沙盒 AI优化代理MOD V0.3.6 测试版\n让 AI 回合更稳、更流畅，也更懂规则。\n\nV0.3.7 是面向游戏 1.2.4 的测试发布版。重点解决 Prefill 正文只显示 `{`、正文被整体缓冲到模型结束、\n人工确认没有即时生效，以及 PC/Android 动作按钮在小屏上被裁切的问题。\n\n内置高重复剧情检测、对象立绘恢复、防截断、正文格式和 AI 文风贴合等可选功能。实验性功能默认关闭，可避免干扰在线模型和其他 MOD。未知字段、其他 MOD 的提示词与脚本，以及游戏中人物、物品和状态数据都会尽量原样保留。简易诊断仅保存在内存，不记录 API Key、Authorization 或完整剧情。\n\n## 本版重点\n\n- Prefill 回合按完整句实时显示正文，不再等整轮结束才出现。\n- 最后一个未完成半句暂不显示，流结束后再做最终结构判定和截断。\n- 模型直接回显完整 JSON 时，自动定位 `narrative` 字段并恢复流式显示。\n- 最终正文为空时从原始流恢复，禁止把 `{\"narrative\":\"\"...}` 提交给游戏。\n- 最终尾部必须能与游戏 Prefill、实际发送正文拼成合法 JSON。\n- 人工确认开关勾选或取消后立即更新运行代理，不需要保存并重启。\n- PC 与 Android 共用 2/3/6 列自适应按钮、触控滚动和窗口边界钳制。\n- 诊断目录在 Android 上使用实际可定位的 `user://mods/th_ai_proxy_diagnostics`。\n\n## 稳定策略\n\n- 只修复明确的回合程序和 JSON 结构，不根据正文猜测人物、物品、数值或结算。\n- 最终截断只移除未完成尾句，不改写已经完整生成的剧情内容。\n- 已显示到游戏的完整句不会被事后替换或撤回。\n- 未知顶层字段、未知嵌套字段和其他 MOD 的对象型立绘继续保留。\n- 请求契约只追加带独立标记的短段落，不覆盖其他 MOD 的提示词。",
+      "changelog": "",
+      "filename": "东方沙盒_AI优化代理MOD_V0.3.7测试版 .pck",
+      "size": 495884,
+      "sha256": "0ed212a02a801edc47eed62d35d9d84aeb10e8f3038f599b5da6fb3e262f739f",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.7-vmhrq/ai-mod-nxjafg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.3.7-vmhrq",
+      "release_tag": "mod-ai-mod-nxjafg-V0.3.7-vmhrq",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.7-vmhrq/manual_avm126wgq.txt",
+      "manual_type": "txt",
+      "manual_filename": "玩家使用说明.txt",
+      "manual_size": 7217,
+      "mobile_package": {
+        "filename": "东方沙盒_AI优化代理MOD_V0.3.7测试版 .pck",
+        "asset_name": "mobile__ai-mod-nxjafg_mfqf.pck",
+        "size": 495884,
+        "sha256": "0ed212a02a801edc47eed62d35d9d84aeb10e8f3038f599b5da6fb3e262f739f",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.7-vmhrq/mobile__ai-mod-nxjafg_mfqf.pck",
+        "release_tag": "mod-ai-mod-nxjafg-V0.3.7-vmhrq",
+        "autoloads": [
+          "THAIProxyModUI.gd"
+        ],
+        "security_level": "danger",
+        "security_badge": "🔴 高危预警·需严审",
+        "zero_network": false,
+        "capabilities": [
+          "纯明文源码",
+          "含网络/外链能力",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+        "updated_at": "2026-12-05T20:40:08.599Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "THAIProxyModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
+      "key_scheme": "author_v2",
+      "author_id": "清影",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-11-30T11:51:04.166Z",
+      "updated_at": "2026-12-05T20:40:05.491Z"
+    },
     {
       "id": "mod-fqgovq",
       "title": "幻想美食纪行",
@@ -92,71 +157,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-05T17:38:37.227Z",
       "updated_at": "2026-12-05T19:39:48.908Z"
-    },
-    {
-      "id": "ai-mod-nxjafg",
-      "title": "东方沙盒_AI优化代理MOD_hotfix2测试版",
-      "version": "V0.3.6hotfix2",
-      "author": "清影",
-      "category": "gameplay",
-      "description": "###由于作者的XX操作导致热修1问题很多，现在发布热修2，请尽快更新，如有问题及时反馈###\n东方沙盒 AI优化代理MOD V0.3.6 测试版\n让 AI 回合更稳、更流畅，也更懂规则。\n\nV0.3.6 是一次面向游戏 1.2.4 的流式稳定性与兼容性更新。它继续工作在游戏和\n模型接口之间，负责识别回合 JSON、校正明确结构问题，并把安全、兼容的响应交还\n游戏；不会保存 API Key，也不会删除其他 MOD 的提示词、脚本或未知字段。\n\n内置高重复剧情检测、对象立绘恢复、防截断、正文格式和 AI 文风贴合等可选功能。实验性功能默认关闭，可避免干扰在线模型和其他 MOD。未知字段、其他 MOD 的提示词与脚本，以及游戏中人物、物品和状态数据都会尽量原样保留。简易诊断仅保存在内存，不记录 API Key、Authorization 或完整剧情。\n\n## 本版重点\n\n- 带 Assistant Prefill 的回合改为边生成边显示安全正文，结算字段在结束前统一\n  校对；已显示正文不会事后撤回或重复发送。\n- 最终交付前校验“游戏预填 + 已发送正文 + 结算尾部”，失败时保留已解析字段并\n  使用安全尾部，避免游戏收到 200 状态坏 JSON。\n- 对象型、数组型、数字型和分层立绘继续按本回合菜单唯一恢复；未知角色键和\n  未知扩展值原样保留。\n- 代理启动时只读扫描其他 MOD 的小型 JSON 与 GDScript 结构，临时立绘候选可用于\n  识别模型已经返回的值。扫描不执行其他 MOD 代码，不保存正文和私密配置，退出后\n  随内存释放。\n- 请求优化只追加独立标记段；普通文本、非回合 JSON、其他 MOD 提示词、Hook、\n  工具、响应格式和未知数据继续透传或保留。\n- 默认继续关闭空正文补写、正文格式优化、本地模型体验、防截断和模型复审，\n  高重复整段重写只在明确高风险时触发。\n- 代理面板继续支持右侧栏/悬浮胶囊双模式、低频状态刷新、固定滚动区和滚轮/\n  触屏防穿透，并保留只读内存的简易修复日志。",
-      "changelog": "",
-      "filename": "东方沙盒_AI优化代理MOD_V0.3.6hotfix2测试版.pck",
-      "size": 487164,
-      "sha256": "3d91ca3ba69d751f0fc82fe0a00902f6be69061e13ce36c7e8a91a6975d2e71e",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.6hotfix2-t4aaa/ai-mod-nxjafg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.3.6hotfix2-t4aaa",
-      "release_tag": "mod-ai-mod-nxjafg-V0.3.6hotfix2-t4aaa",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.6hotfix2-t4aaa/manual_at3qrvjng.txt",
-      "manual_type": "txt",
-      "manual_filename": "玩家使用说明.txt",
-      "manual_size": 14166,
-      "mobile_package": {
-        "filename": "东方沙盒_AI优化代理MOD_V0.3.6hotfix2测试版.pck",
-        "asset_name": "mobile__ai-mod-nxjafg_47tl.pck",
-        "size": 487164,
-        "sha256": "3d91ca3ba69d751f0fc82fe0a00902f6be69061e13ce36c7e8a91a6975d2e71e",
-        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.6hotfix2-t4aaa/mobile__ai-mod-nxjafg_47tl.pck",
-        "release_tag": "mod-ai-mod-nxjafg-V0.3.6hotfix2-t4aaa",
-        "autoloads": [
-          "THAIProxyModUI.gd"
-        ],
-        "security_level": "danger",
-        "security_badge": "🔴 高危预警·需严审",
-        "zero_network": false,
-        "capabilities": [
-          "纯明文源码",
-          "含网络/外链能力",
-          "本地存档/配置读写"
-        ],
-        "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-        "updated_at": "2026-12-05T19:29:59.396Z"
-      },
-      "dual_platform": true,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "THAIProxyModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
-      "key_scheme": "author_v2",
-      "author_id": "清影",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-11-30T11:51:04.166Z",
-      "updated_at": "2026-12-05T19:29:56.561Z"
     },
     {
       "id": "mod-w4cohq",
