@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:19:55.203Z",
+  "updated_at": "2026-12-05T11:32:28.192Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-w4cohq",
+      "title": "自定义魔法",
+      "version": "v1.0",
+      "author": "Tarmer",
+      "category": "gameplay",
+      "description": "觉得魔法的存在感略显薄弱？试试自定义魔法吧！主要提供了数个固定的魔法以及自由创造魔法的能力，只要灵魔大于等于30即可完全启用本MOD！",
+      "changelog": "",
+      "filename": "魔法MOD.pck",
+      "size": 190249,
+      "sha256": "2d7a054829c3bfc5cb6fab8d5288a4238e3aefb7be026755e80582920ec55cc3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-w4cohq-v1.0-c262s/mod-w4cohq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-w4cohq-v1.0-c262s",
+      "release_tag": "mod-mod-w4cohq-v1.0-c262s",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-w4cohq-v1.0-c262s/cover_ac0vpf03s.png",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-w4cohq-v1.0-c262s/manual_ac1txpt21.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "MAGIC_MOD.pdf",
+      "manual_size": 1155820,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "GensokyoMagicUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "d0c92299f273b560080f2d3ed4a23925ba49bb6613f5ce01fe3ca6a8fdb1ab8f",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-05T11:30:57.629Z",
+      "updated_at": "2026-12-05T11:32:24.637Z"
+    },
     {
       "id": "mod-i8c4bg",
       "title": "悬浮按钮收纳器",
