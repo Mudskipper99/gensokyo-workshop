@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T16:14:23.941Z",
+  "updated_at": "2026-12-05T16:18:09.284Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -29,18 +29,7 @@
       "autoloads": [
         "DirectorModeUI.gd"
       ],
-      "dependencies": [
-        {
-          "mod_id": "mod-siwnog",
-          "title": "祸灵梦幻入",
-          "autoloads": [
-            "KahureimuGate.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
+      "dependencies": [],
       "security_level": "danger",
       "security_badge": "🔴 高危预警·需严审",
       "zero_network": false,
@@ -55,7 +44,7 @@
       "author_id": "",
       "reviewer_note": "whitelist-auto",
       "created_at": "2026-12-03T16:05:23.903Z",
-      "updated_at": "2026-12-05T16:14:21.157Z"
+      "updated_at": "2026-12-05T16:18:09.284Z"
     },
     {
       "id": "mod-nzrmnw",
