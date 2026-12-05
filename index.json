@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:53:13.226Z",
+  "updated_at": "2026-12-05T03:13:02.710Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "acgn-mod-ybxq",
+      "title": "ACGN题库MOD",
+      "version": "v1.0",
+      "author": "小特",
+      "category": "gameplay",
+      "description": "",
+      "changelog": "",
+      "filename": "ACGN题库MOD_v1.0.pck",
+      "size": 753162,
+      "sha256": "95585a5a3dea8f7e919d0aba80b8648705ae0c41da4eae8abc0ccb02824c7f56",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-acgn-mod-ybxq-v1.0-u7wpx/acgn-mod-ybxq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-acgn-mod-ybxq-v1.0-u7wpx",
+      "release_tag": "mod-acgn-mod-ybxq-v1.0-u7wpx",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-acgn-mod-ybxq-v1.0-u7wpx/cover_9u7jczrwc.webp",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "AcgnQuizModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 14 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "a488aee63a3fedb0908598a4ab5e6b199683a2338e4f216605a448761cc81917",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-05T03:12:40.017Z",
+      "updated_at": "2026-12-05T03:12:59.455Z"
+    },
     {
       "id": "mod-tvkl5w",
       "title": "人物跟随修复",
