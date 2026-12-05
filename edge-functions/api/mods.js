@@ -1,6 +1,8 @@
 import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { getCommentsMeta } from "../../_lib/comments.js";
 import { getIndexJson } from "../../_lib/github.js";
-import { getReleaseDownloadCounts, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
+import { aggregateReleaseDownloads, fetchCachedReleases, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
+import { applyPlatformViewToMod, detectClientPlatform } from "../../_lib/workshop_ops.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -18,6 +20,7 @@ export async function onRequestGet(context) {
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const nocache = reqUrl.searchParams.get("nocache") === "1";
+    const platform = detectClientPlatform(context.request, reqUrl);
 
     const loadIndex = async () => {
       let idx = null;
@@ -49,30 +52,42 @@ export async function onRequestGet(context) {
       return idx;
     };
 
-    const [data, releaseDownloads, statsRes] = await Promise.all([
+    const [data, rawReleases, statsRes, commentsMeta] = await Promise.all([
       loadIndex(),
-      getReleaseDownloadCounts(repo, token, { forceRefresh: nocache }),
+      fetchCachedReleases(repo, token, { forceRefresh: nocache }),
       getStatsJson(repo, token, { forceRefresh: nocache }),
+      getCommentsMeta(repo, token, { forceRefresh: nocache }),
     ]);
+
+    const knownIds = data.mods.map((m) => m && m.id).filter(Boolean);
+    const finalReleaseDl = aggregateReleaseDownloads(rawReleases, knownIds);
 
     const q = (reqUrl.searchParams.get("q") || "").trim().toLowerCase();
     const category = (reqUrl.searchParams.get("category") || "").trim().toLowerCase();
     const safety = (reqUrl.searchParams.get("safety") || "").trim().toLowerCase();
+    const dualOnly = reqUrl.searchParams.get("dual_only") === "1";
     const sortBy = (reqUrl.searchParams.get("sort") || "").trim().toLowerCase();
+
+    const cmtMap = (commentsMeta && commentsMeta.mods) || {};
 
     let mods = mergeStatsIntoMods(
       data.mods.map((m) => {
         const copy = { ...m };
         delete copy.update_key_hash;
-        return copy;
+        const cmeta = cmtMap[copy.id] || null;
+        copy.comment_count = cmeta ? Math.max(0, Number(cmeta.count || 0) || 0) : 0;
+        copy.comments_enabled = cmeta ? Boolean(cmeta.enabled) : true;
+        return applyPlatformViewToMod(copy, platform);
       }),
-      releaseDownloads,
+      finalReleaseDl,
       statsRes && statsRes.stats
     );
 
     if (q) {
       mods = mods.filter((m) => {
-        const hay = [m.title, m.author, m.description, m.filename, ...(m.autoloads || [])]
+        const mobileFn = m.mobile_package && m.mobile_package.filename ? m.mobile_package.filename : "";
+        const pcFn = m.pc_package && m.pc_package.filename ? m.pc_package.filename : "";
+        const hay = [m.title, m.author, m.description, m.filename, pcFn, mobileFn, ...(m.autoloads || [])]
           .join(" ")
           .toLowerCase();
         return hay.includes(q);
@@ -83,6 +98,9 @@ export async function onRequestGet(context) {
     }
     if (safety === "safe" || safety === "zero_network") {
       mods = mods.filter((m) => m.security_level === "safe" || m.zero_network === true);
+    }
+    if (dualOnly) {
+      mods = mods.filter((m) => Boolean(m.dual_platform));
     }
 
     if (sortBy === "downloads") {
@@ -97,6 +115,7 @@ export async function onRequestGet(context) {
       JSON.stringify({
         ok: true,
         repo,
+        client_platform: platform,
         updated_at: data.updated_at || "",
         gateway_limits: {
           max_direct_mb: 25,
@@ -112,7 +131,8 @@ export async function onRequestGet(context) {
         status: 200,
         headers: corsHeaders({
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": nocache ? "no-store" : "public, max-age=20, s-maxage=45",
+          Vary: "User-Agent",
+          "Cache-Control": nocache ? "no-store" : "private, max-age=15",
         }),
       }
     );

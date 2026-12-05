@@ -17,6 +17,91 @@ function sanitizeTagPart(str) {
     .slice(0, 32) || "v1";
 }
 
+export function isMobilePckAssetName(name) {
+  return /^mobile__[^/]+\.pck$/i.test(String(name || "").trim());
+}
+
+export function makeSafeMobileAssetName(modId, _origFilename = "") {
+  const safeId = sanitizeTagPart(modId || "mod");
+  const shortTs = Date.now().toString(36).slice(-4);
+  return `mobile__${safeId}_${shortTs}.pck`;
+}
+
+export function hasValidMobilePackage(mod) {
+  return Boolean(
+    mod &&
+      mod.mobile_package &&
+      typeof mod.mobile_package === "object" &&
+      String(mod.mobile_package.download_url || "").trim()
+  );
+}
+
+export function detectClientPlatform(request, reqUrl = null) {
+  try {
+    const urlObj = reqUrl || new URL(request.url);
+    const pParam = String(
+      urlObj.searchParams.get("platform") || urlObj.searchParams.get("variant") || ""
+    )
+      .trim()
+      .toLowerCase();
+    if (pParam === "android" || pParam === "mobile" || pParam === "phone") return "mobile";
+    if (pParam === "pc" || pParam === "desktop" || pParam === "windows") return "pc";
+  } catch {
+    // ignore
+  }
+  const ua = String((request && request.headers && request.headers.get("user-agent")) || "").trim();
+  const uaLow = ua.toLowerCase();
+  if (
+    uaLow.includes("gensokyomobilehub") ||
+    uaLow.includes("touhousandboxbuiltin-android") ||
+    uaLow.includes("gensokyoscrollframework-android")
+  ) {
+    return "mobile";
+  }
+  if (uaLow.includes("gensokyoscrollframework-workshop") || uaLow.includes("touhoumodloaderv21")) {
+    return "pc";
+  }
+  if (/android|iphone|ipad|ipod|harmonyos|mobile/i.test(uaLow)) {
+    return "mobile";
+  }
+  return "pc";
+}
+
+export function applyPlatformViewToMod(mod, platform = "pc") {
+  const copy = { ...(mod || {}) };
+  const hasMobile = hasValidMobilePackage(copy);
+  const pcPkg = {
+    filename: String(copy.filename || ""),
+    size: Math.max(0, Number(copy.size || 0) || 0),
+    sha256: String(copy.sha256 || "").toLowerCase(),
+    download_url: String(copy.download_url || ""),
+  };
+  copy.dual_platform = hasMobile;
+  copy.pc_package = pcPkg;
+  copy.mobile_package = hasMobile ? { ...copy.mobile_package } : null;
+
+  if (platform === "mobile" && hasMobile) {
+    const mp = copy.mobile_package;
+    copy.filename = String(mp.filename || copy.filename || "");
+    copy.size = Math.max(0, Number(mp.size || copy.size || 0) || 0);
+    copy.sha256 = String(mp.sha256 || copy.sha256 || "").toLowerCase();
+    copy.download_url = String(mp.download_url || copy.download_url || "");
+    copy.active_variant = "mobile";
+  } else {
+    copy.active_variant = "pc";
+  }
+  return copy;
+}
+
+const AUDIT_RANK = { safe: 1, warn: 2, danger: 3, blocked: 4 };
+
+export function mergeAuditSeverity(levelA, levelB) {
+  const la = String(levelA || "safe").trim().toLowerCase();
+  const lb = String(levelB || "").trim().toLowerCase();
+  if (!lb) return la || "warn";
+  return (AUDIT_RANK[lb] || 2) > (AUDIT_RANK[la] || 2) ? lb : la;
+}
+
 export function normalizeDependencies(rawList, indexMods = [], selfModId = "") {
   if (!Array.isArray(rawList)) return [];
   const modsById = new Map();
@@ -126,9 +211,9 @@ export function findPckAsset(assets, submissionObj = {}) {
   const list = Array.isArray(assets) ? assets : [];
   const candidates = [submissionObj.asset_name, submissionObj.filename]
     .map((x) => String(x || "").trim())
-    .filter(Boolean);
+    .filter((x) => x && !isMobilePckAssetName(x));
   for (const name of candidates) {
-    const exact = list.find((a) => a.name === name);
+    const exact = list.find((a) => a.name === name && !isMobilePckAssetName(a.name));
     if (exact) return exact;
   }
   return (
@@ -136,18 +221,50 @@ export function findPckAsset(assets, submissionObj = {}) {
       (a) =>
         a.name &&
         a.name.toLowerCase().endsWith(".pck") &&
-        !a.name.startsWith("__part_")
+        !a.name.startsWith("__part_") &&
+        !a.name.startsWith("__mpart_") &&
+        !isMobilePckAssetName(a.name)
     ) || null
   );
 }
 
+export function findMobilePckAsset(assets, submissionObj = {}) {
+  const list = Array.isArray(assets) ? assets : [];
+  const cand = String(submissionObj.mobile_asset_name || "").trim();
+  if (cand) {
+    const exact = list.find((a) => a.name === cand);
+    if (exact) return exact;
+  }
+  return list.find((a) => a && isMobilePckAssetName(a.name)) || null;
+}
+
 export function makeSafeReleaseAssetName(modId, origFilename) {
   const base = String(origFilename || "").trim();
-  if (/^[A-Za-z0-9._-]+$/.test(base) && base.toLowerCase().endsWith(".pck")) {
+  if (/^[A-Za-z0-9._-]+$/.test(base) && base.toLowerCase().endsWith(".pck") && !isMobilePckAssetName(base)) {
     return base;
   }
   const safeId = sanitizeTagPart(modId || "mod");
   return `${safeId}.pck`;
+}
+
+export function buildMobilePackageRecord(submissionObj, mobileAsset, releaseTag) {
+  if (!mobileAsset || !mobileAsset.browser_download_url) return null;
+  const mAudit = submissionObj.mobile_server_audit || {};
+  return {
+    filename: String(submissionObj.mobile_filename || mobileAsset.name || "mobile.pck").trim(),
+    asset_name: String(mobileAsset.name || submissionObj.mobile_asset_name || "").trim(),
+    size: Math.max(0, Number(submissionObj.mobile_size || mobileAsset.size || 0) || 0),
+    sha256: String(submissionObj.mobile_sha256 || "").toLowerCase(),
+    download_url: String(mobileAsset.browser_download_url || "").trim(),
+    release_tag: String(releaseTag || "").trim(),
+    autoloads: Array.isArray(mAudit.autoloads) ? mAudit.autoloads : [],
+    security_level: mAudit.level || "warn",
+    security_badge: mAudit.badge || "🟡 待复核",
+    zero_network: Boolean(mAudit.zero_network),
+    capabilities: Array.isArray(mAudit.capabilities) ? mAudit.capabilities : [],
+    audit_summary: mAudit.summary || "",
+    updated_at: new Date().toISOString(),
+  };
 }
 
 export async function publishSubmissionRelease(repo, token, release, submissionObj, reviewerNote = "") {
@@ -156,19 +273,59 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
   let downloadUrl = "";
   let releaseTag = "";
   let releaseUrl = "";
+  let mediaReleaseTag = "";
   let coverUrl = "";
   let manualUrl = "";
   let manualType = String(submissionObj.pending_manual_type || "").trim().toLowerCase();
   let manualFilename = String(submissionObj.pending_manual_filename || "").trim();
   let manualSize = Math.max(0, Number(submissionObj.pending_manual_size || 0) || 0);
   const coverFit = normalizeCoverFit(submissionObj.cover_fit);
+  let mobilePackage = null;
 
   if (submissionObj.mode === "external") {
     downloadUrl = String(submissionObj.external_url || "").trim();
     if (!downloadUrl.startsWith("https://")) {
       throw new Error("外链投稿下载地址必须为 https://");
     }
-    if (release && release.id) {
+    const assets = Array.isArray(release && release.assets) ? release.assets : [];
+    const mobileAssetPre = findMobilePckAsset(assets, submissionObj);
+    const coverAssetPre = assets.find((a) => isCoverAssetName(a.name));
+    const manualAssetPre = assets.find((a) => isManualAssetName(a.name));
+    const hasKeepAssets = Boolean(mobileAssetPre || coverAssetPre || manualAssetPre);
+
+    if (release && release.id && hasKeepAssets) {
+      const garbageAssets = assets.filter(
+        (a) =>
+          a.name === "submission.json" ||
+          (a.name && (a.name.startsWith("__part_") || a.name.startsWith("__mpart_")))
+      );
+      await Promise.all(
+        garbageAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false))
+      );
+      const shortTs = Date.now().toString(36).slice(-5);
+      mediaReleaseTag = `media-${sanitizeTagPart(modId)}-${shortTs}`;
+      const publishedRel = await updateRelease(repo, token, release.id, {
+        tag_name: mediaReleaseTag,
+        name: `[附件/手机版] ${submissionObj.title} ${submissionObj.version}`,
+        body: `MOD ${modId} 手机优化版与媒体附件`,
+        draft: false,
+        prerelease: false,
+      });
+      const pubAssets = Array.isArray(publishedRel.assets) ? publishedRel.assets : [];
+      const pubMobile = findMobilePckAsset(pubAssets, submissionObj) || mobileAssetPre;
+      if (pubMobile) {
+        mobilePackage = buildMobilePackageRecord(submissionObj, pubMobile, mediaReleaseTag);
+      }
+      const pubCover = pubAssets.find((a) => isCoverAssetName(a.name)) || coverAssetPre;
+      if (pubCover && pubCover.browser_download_url) coverUrl = pubCover.browser_download_url;
+      const pubManual = pubAssets.find((a) => isManualAssetName(a.name)) || manualAssetPre;
+      if (pubManual && pubManual.browser_download_url) {
+        manualUrl = pubManual.browser_download_url;
+        if (!manualType) manualType = String(pubManual.name || "").toLowerCase().endsWith(".pdf") ? "pdf" : "txt";
+        if (!manualFilename) manualFilename = pubManual.name || "";
+        if (!manualSize) manualSize = Math.max(0, Number(pubManual.size || 0) || 0);
+      }
+    } else if (release && release.id) {
       await deleteRelease(repo, token, release.id);
       if (release.tag_name) {
         await deleteGitTag(repo, token, release.tag_name).catch(() => {});
@@ -181,7 +338,9 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
       throw new Error(`Draft Release 中未找到目标 .pck 资产 (期望: ${submissionObj.filename || "mod.pck"})`);
     }
     const garbageAssets = assets.filter(
-      (a) => a.name === "submission.json" || (a.name && a.name.startsWith("__part_"))
+      (a) =>
+        a.name === "submission.json" ||
+        (a.name && (a.name.startsWith("__part_") || a.name.startsWith("__mpart_")))
     );
     await Promise.all(
       garbageAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false))
@@ -194,12 +353,16 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
           .map((d) => `${d.title}[${d.required ? "必需" : "联动"}${d.external ? "/外部" : ""}]`)
           .join("、")}`
       : "";
+    const mobileLine = submissionObj.has_mobile && submissionObj.mobile_filename
+      ? `- 手机优化版：\`${submissionObj.mobile_filename}\` (SHA-256: \`${submissionObj.mobile_sha256 || ""}\`)`
+      : "";
     const bodyText = [
       `## ${submissionObj.title} (${submissionObj.version})`,
       `- 作者：${submissionObj.author}`,
       `- 分类：${submissionObj.category}`,
       `- 安全评级：${(submissionObj.server_audit && submissionObj.server_audit.badge) || "已审核"}`,
       `- SHA-256：\`${submissionObj.sha256}\``,
+      mobileLine,
       depsLine,
       "",
       submissionObj.description || "",
@@ -219,6 +382,11 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     const pubPck = findPckAsset(pubAssets, submissionObj) || pckAsset;
     downloadUrl = pubPck.browser_download_url;
     releaseUrl = publishedRel.html_url || "";
+
+    const pubMobile = findMobilePckAsset(pubAssets, submissionObj);
+    if (pubMobile) {
+      mobilePackage = buildMobilePackageRecord(submissionObj, pubMobile, releaseTag);
+    }
 
     const pendingCoverName = String(submissionObj.pending_cover_asset || "").trim();
     const coverAsset =
@@ -263,13 +431,15 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     download_url: downloadUrl,
     release_url: releaseUrl,
     release_tag: releaseTag,
-    media_release_tag: "",
+    media_release_tag: mediaReleaseTag,
     cover_url: coverUrl,
     cover_fit: coverFit,
     manual_url: manualUrl,
     manual_type: manualUrl ? (manualType || "pdf") : "",
     manual_filename: manualUrl ? manualFilename : "",
     manual_size: manualUrl ? manualSize : 0,
+    mobile_package: mobilePackage,
+    dual_platform: Boolean(mobilePackage && mobilePackage.download_url),
     godot_version: audit.godot_version || "",
     autoloads: Array.isArray(audit.autoloads) ? audit.autoloads : [],
     dependencies: normalizeDependencies(submissionObj.dependencies, [], modId),
@@ -312,10 +482,9 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
           if (!submissionObj.cover_fit_provided && old.cover_fit) {
             newEntry.cover_fit = normalizeCoverFit(old.cover_fit);
           }
-          if (old.media_release_tag) {
-            newEntry.media_release_tag = old.media_release_tag;
-          } else if (old.release_tag) {
-            newEntry.media_release_tag = old.release_tag;
+          if (!newEntry.media_release_tag) {
+            if (old.media_release_tag) newEntry.media_release_tag = old.media_release_tag;
+            else if (old.release_tag) newEntry.media_release_tag = old.release_tag;
           }
         } else if (submissionObj.clear_cover) {
           newEntry.cover_url = "";
@@ -334,6 +503,13 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
           newEntry.manual_type = "";
           newEntry.manual_filename = "";
           newEntry.manual_size = 0;
+        }
+        if (!newEntry.mobile_package && !submissionObj.clear_mobile && hasValidMobilePackage(old)) {
+          newEntry.mobile_package = { ...old.mobile_package };
+          newEntry.dual_platform = true;
+        } else if (submissionObj.clear_mobile && !newEntry.mobile_package) {
+          newEntry.mobile_package = null;
+          newEntry.dual_platform = false;
         }
         if (!depsProvided && Array.isArray(old.dependencies)) {
           newEntry.dependencies = normalizeDependencies(old.dependencies, list, modId);

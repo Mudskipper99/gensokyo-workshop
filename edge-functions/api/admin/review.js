@@ -10,6 +10,7 @@ import {
 } from "../../../_lib/github.js";
 import { extractScriptFromPck } from "../../../_lib/pck_audit.js";
 import {
+  findMobilePckAsset,
   findPckAsset,
   normalizeDependencies,
   publishSubmissionRelease,
@@ -83,6 +84,7 @@ export async function onRequestPost(context) {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id" }, 400);
       let removed = null;
       let removedTag = "";
+      let removedMediaTag = "";
       await putIndexJson(
         repo,
         token,
@@ -92,6 +94,7 @@ export async function onRequestPost(context) {
           if (target) {
             removed = target.title || modId;
             removedTag = target.release_tag || "";
+            removedMediaTag = target.media_release_tag || "";
           }
           idx.mods = list.filter((m) => m.id !== modId);
           return idx;
@@ -102,12 +105,15 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: `未找到已上架 MOD: ${modId}` }, 404);
       }
       // 顺带清理对应的公开 Release 与 Git Tag，避免仓库堆积废弃附件
-      if (removedTag) {
+      const tagsToClean = Array.from(new Set([removedTag, removedMediaTag].filter(Boolean)));
+      if (tagsToClean.length) {
         try {
           const allRel = await listReleases(repo, token, 50);
-          const rel = allRel.find((r) => r.tag_name === removedTag);
-          if (rel) await deleteRelease(repo, token, rel.id).catch(() => {});
-          await deleteGitTag(repo, token, removedTag).catch(() => {});
+          for (const t of tagsToClean) {
+            const rel = allRel.find((r) => r.tag_name === t);
+            if (rel) await deleteRelease(repo, token, rel.id).catch(() => {});
+            await deleteGitTag(repo, token, t).catch(() => {});
+          }
         } catch {
           // ignore cleanup failure
         }
@@ -187,12 +193,15 @@ export async function onRequestPost(context) {
     if (action === "get_source") {
       const releaseId = body.release_id;
       const filePath = String(body.file_path || "").trim();
+      const variant = String(body.variant || "pc").trim().toLowerCase() === "mobile" ? "mobile" : "pc";
       if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
       const release = await getReleaseById(repo, token, releaseId);
       const subObj = await readSubmissionFromRelease(repo, token, release);
-      const pckAsset = findPckAsset(release.assets, subObj || {});
+      const pckAsset = variant === "mobile"
+        ? findMobilePckAsset(release.assets, subObj || {})
+        : findPckAsset(release.assets, subObj || {});
       if (!pckAsset) {
-        return jsonResponse({ ok: false, error: "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
+        return jsonResponse({ ok: false, error: variant === "mobile" ? "该草稿不含手机优化版 .pck 资产" : "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
       }
       const pckBuf = await downloadReleaseAsset(repo, token, pckAsset.id, 25000);
       const extracted = extractScriptFromPck(pckBuf, filePath);
@@ -201,6 +210,7 @@ export async function onRequestPost(context) {
 
     if (action === "download_pck") {
       const releaseId = body.release_id;
+      const variant = String(body.variant || "pc").trim().toLowerCase() === "mobile" ? "mobile" : "pc";
       if (!releaseId) return jsonResponse({ ok: false, error: "缺少 release_id" }, 400);
       const release = await getReleaseById(repo, token, releaseId);
       let subObj = null;
@@ -209,11 +219,16 @@ export async function onRequestPost(context) {
       } catch {
         subObj = null;
       }
-      const pckAsset = findPckAsset(release.assets, subObj || {});
+      const pckAsset = variant === "mobile"
+        ? findMobilePckAsset(release.assets, subObj || {})
+        : findPckAsset(release.assets, subObj || {});
       if (!pckAsset) {
-        return jsonResponse({ ok: false, error: "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
+        return jsonResponse({ ok: false, error: variant === "mobile" ? "该草稿不含手机优化版 .pck 资产" : "该草稿不含 .pck 资产（可能为外链投稿）" }, 404);
       }
-      const downloadName = String((subObj && subObj.filename) || pckAsset.name || "mod.pck")
+      const rawName = variant === "mobile"
+        ? ((subObj && subObj.mobile_filename) || pckAsset.name || "mobile.pck")
+        : ((subObj && subObj.filename) || pckAsset.name || "mod.pck");
+      const downloadName = String(rawName)
         .replace(/[\\/:*?"<>|\r\n]+/g, "_")
         .trim() || "mod.pck";
       const encName = encodeURIComponent(downloadName);

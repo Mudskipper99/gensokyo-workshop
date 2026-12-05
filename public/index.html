@@ -170,6 +170,80 @@
     .badge.safe { background: #e6f6ec; color: #166534; border: 1px solid #86efac; }
     .badge.warn { background: #fff4e5; color: #9a3412; border: 1px solid #fdba74; }
     .badge.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .badge.dual { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; margin-left: 4px; }
+    .dl-btn-alt {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fffaf0;
+      color: #5b3a1c;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dl-btn-alt:hover { border-color: var(--red); color: var(--red); }
+    .cmt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid rgba(186, 144, 78, 0.48);
+      background: rgba(255, 252, 245, 0.85);
+      color: #6b5848;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cmt-btn:hover { border-color: #0284c7; color: #0369a1; background: #f0f9ff; }
+    .web-cmt-list {
+      flex: 1;
+      min-height: 120px;
+      max-height: 46vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+    .web-cmt-item {
+      background: #fffdf7;
+      border: 1px solid rgba(186, 144, 78, 0.4);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .web-cmt-item.is-pinned { border-color: #d97706; background: #fffbeb; }
+    .web-cmt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .web-cmt-author { font-weight: 700; color: #361e16; }
+    .web-cmt-body { font-size: 13px; line-height: 1.5; color: #2b1d15; white-space: pre-wrap; word-break: break-word; }
+    .web-cmt-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(186, 144, 78, 0.4);
+    }
+    .web-cmt-form input, .web-cmt-form textarea {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fffdf7;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
     .dep-strip {
       display: flex;
       flex-wrap: wrap;
@@ -468,6 +542,10 @@
         <input type="checkbox" id="safeOnlyChk" onchange="renderList()" />
         <span>仅看 🟢 零联网绿标</span>
       </label>
+      <label class="chk-safe">
+        <input type="checkbox" id="dualOnlyChk" onchange="renderList()" />
+        <span>📱 仅看双端通用</span>
+      </label>
       <button class="btn" style="color:#4a2b17;border-color:var(--border);background:#fff9eb;" onclick="loadMods(true)">🔄 刷新</button>
     </div>
 
@@ -510,11 +588,46 @@
     </div>
   </div>
 
+  <div id="webCommentsModal" class="web-modal-backdrop hidden" onclick="if(event.target===this) closeWebCommentsModal()">
+    <div class="web-modal-card" style="width:min(680px,95vw);">
+      <div class="web-modal-head">
+        <div>
+          <h3 id="webCmtTitle">💬 MOD 评论区</h3>
+          <small id="webCmtSub" style="font-size:11.5px;color:var(--muted);">文明交流，系统自动过滤违反公序良俗内容</small>
+        </div>
+        <div class="web-modal-tools">
+          <button type="button" class="web-mini-btn" onclick="reloadWebComments()">🔄 刷新</button>
+          <button type="button" class="web-mini-btn" onclick="closeWebCommentsModal()">✕ 关闭</button>
+        </div>
+      </div>
+      <div id="webCmtList" class="web-cmt-list"></div>
+      <div id="webCmtClosedHint" class="hidden" style="font-size:12.5px;color:#9a3412;background:#fff4e5;border:1px solid #fdba74;padding:8px 10px;border-radius:8px;">
+        作者已暂时关闭该 MOD 的新评论发表（仍可浏览历史评论）。
+      </div>
+      <div id="webCmtForm" class="web-cmt-form">
+        <div id="webCmtReplyBanner" class="hidden" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#fef3c7;padding:4px 8px;border-radius:6px;">
+          <span id="webCmtReplyText"></span>
+          <button type="button" class="web-mini-btn" onclick="clearWebReplyTarget()">取消回复</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="webCmtNick" maxlength="24" placeholder="你的昵称（可选，默认幻想乡旅人）" style="flex:1 1 180px;" />
+          <span id="webCmtStatus" style="font-size:12px;color:#9a3412;"></span>
+        </div>
+        <textarea id="webCmtBody" rows="3" maxlength="300" placeholder="写下使用体验、反馈或提问（2~300字，禁止广告、辱骂与违规词）..."></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <small style="font-size:11.5px;color:var(--muted);">免注册评论 · 支持删除自己发过的评论</small>
+          <button type="button" id="webCmtSubmitBtn" class="dl-btn" style="border:none;cursor:pointer;" onclick="submitWebComment()">💬 发表评论</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     let allMods = [];
     let usingFallbackSource = false;
     const DEFAULT_REPO_NAME = "Mudskipper99/gensokyo-workshop";
     const FALLBACK_MIRROR_PREFIX = "https://gh-proxy.com/";
+    const IS_MOBILE_BROWSER = /android|iphone|ipad|ipod|harmonyos|mobile/i.test(navigator.userAgent || "");
 
     function wrapFallbackUrl(rawUrl) {
       const u = String(rawUrl || "").trim();
@@ -524,12 +637,17 @@
 
     function resolveModActionUrls(m) {
       const v = encodeURIComponent(m.updated_at || m.cover_url || m.manual_url || "");
+      const pcRaw = (m.pc_package && m.pc_package.download_url) || m.download_url || "";
+      const mobRaw = (m.mobile_package && m.mobile_package.download_url) || "";
       if (usingFallbackSource) {
-        const dl = wrapFallbackUrl(m.download_url);
+        const dlPc = wrapFallbackUrl(pcRaw);
+        const dlMob = wrapFallbackUrl(mobRaw || pcRaw);
         const cov = wrapFallbackUrl(m.cover_url);
         const man = wrapFallbackUrl(m.manual_url);
         return {
-          dlHref: dl || "#",
+          dlHref: (IS_MOBILE_BROWSER && mobRaw) ? dlMob : (dlPc || "#"),
+          dlPcHref: dlPc || "#",
+          dlMobileHref: dlMob || dlPc || "#",
           coverSrc: cov,
           coverRaw: cov,
           coverDl: cov,
@@ -541,6 +659,8 @@
       const encId = encodeURIComponent(m.id);
       return {
         dlHref: `/api/download?id=${encId}`,
+        dlPcHref: `/api/download?id=${encId}&variant=pc`,
+        dlMobileHref: `/api/download?id=${encId}&variant=mobile`,
         coverSrc: `/api/media?id=${encId}&kind=cover&v=${v}`,
         coverRaw: `/api/media?id=${encId}&kind=cover&v=${v}`,
         coverDl: `/api/media?id=${encId}&kind=cover&download=1&v=${v}`,
@@ -703,12 +823,16 @@
       const cat = document.getElementById("catFilter").value;
       const sortBy = (document.getElementById("sortFilter") || {}).value || "newest";
       const safeOnly = document.getElementById("safeOnlyChk").checked;
+      const dualOnly = Boolean((document.getElementById("dualOnlyChk") || {}).checked);
       const likedMap = getLikedMap();
       const list = allMods.filter((m) => {
         if (cat !== "all" && String(m.category || "other") !== cat) return false;
         if (safeOnly && m.security_level !== "safe" && !m.zero_network) return false;
+        if (dualOnly && !(m.dual_platform || (m.mobile_package && m.mobile_package.download_url))) return false;
         if (q) {
-          const hay = [m.title, m.author, m.description, m.filename].join(" ").toLowerCase();
+          const pcFn = (m.pc_package && m.pc_package.filename) || "";
+          const mobFn = (m.mobile_package && m.mobile_package.filename) || "";
+          const hay = [m.title, m.author, m.description, m.filename, pcFn, mobFn].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -750,6 +874,16 @@
         const isLiked = Boolean(likedMap[m.id]);
         const likes = Math.max(0, Math.floor(Number(m.likes || 0) || 0));
         const downloads = Math.max(0, Math.floor(Number(m.downloads || 0) || 0));
+        const commentCount = Math.max(0, Math.floor(Number(m.comment_count || 0) || 0));
+        const isDual = Boolean(m.dual_platform || (m.mobile_package && m.mobile_package.download_url));
+        const dualBadgeHtml = isDual
+          ? `<span class="badge dual" title="已提供手机优化版：${esc((m.mobile_package && m.mobile_package.filename) || "")}">📱 双端通用</span>`
+          : "";
+        const dlButtonsHtml = isDual
+          ? (IS_MOBILE_BROWSER
+              ? `<a class="dl-btn" href="${urls.dlMobileHref}">📱 下载手机版</a><a class="dl-btn-alt" href="${urls.dlPcHref}" title="下载 PC 版">💻 PC</a>`
+              : `<a class="dl-btn" href="${urls.dlPcHref}">📥 下载 PC 版</a><a class="dl-btn-alt" href="${urls.dlMobileHref}" title="下载手机优化版">📱 手机版</a>`)
+          : `<a class="dl-btn" href="${dlHref}">📥 下载 .pck</a>`;
         const hasCover = Boolean(m.cover_url);
         const hasManual = Boolean(m.manual_url);
         const coverSrc = urls.coverSrc;
@@ -774,7 +908,7 @@
                   <span>${esc(CAT_MAP[m.category] || m.category)}</span>
                   <span>${fmtSize(m.size)}</span>
                 </div>
-                <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span></div>
+                <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span>${dualBadgeHtml}</div>
               </div>
               <div class="cover-thumb${coverFitCls}" onclick="openWebCoverLightbox('${esc(m.id)}')" title="点击查看封面原图">
                 <img src="${coverSrc}" alt="${esc(m.title)} 封面" loading="lazy" />
@@ -792,7 +926,7 @@
               <span>分类：${esc(CAT_MAP[m.category] || m.category)}</span>
               <span>${fmtSize(m.size)}</span>
             </div>
-            <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span></div>
+            <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span>${dualBadgeHtml}</div>
           `;
         return `
           <article class="card">
@@ -806,12 +940,15 @@
             <div class="card-foot">
               <span class="card-filename" title="${esc(m.filename)}">${esc(m.filename)}</span>
               <div class="card-stats">
+                <button type="button" class="cmt-btn" onclick="openWebCommentsModal('${esc(m.id)}')" title="查看或发表评论">
+                  💬 <span class="cmt-num">${fmtCount(commentCount)}</span>
+                </button>
                 <button type="button" class="like-btn${isLiked ? " is-liked" : ""}" onclick="toggleLike('${esc(m.id)}', this)" title="${isLiked ? "取消点赞" : "点赞"}">
                   ${heartSvg(isLiked)}<span class="like-num">${fmtCount(likes)}</span>
                 </button>
                 <span class="dl-stat" title="累计下载 ${downloads} 次">${DL_ICON_SVG}<span>${fmtCount(downloads)}</span></span>
               </div>
-              <a class="dl-btn" href="${dlHref}">📥 下载 .pck</a>
+              ${dlButtonsHtml}
             </div>
           </article>
         `;
@@ -951,10 +1088,168 @@
       } catch {}
     }
 
+    let _webCmtModId = "";
+    let _webCmtReplyTo = "";
+
+    function openWebCommentsModal(modId) {
+      const m = allMods.find((x) => x.id === modId);
+      if (!m) return;
+      _webCmtModId = modId;
+      _webCmtReplyTo = "";
+      document.getElementById("webCmtTitle").textContent = `💬 ${m.title} · 评论区`;
+      document.getElementById("webCmtSub").textContent = `作者：${m.author || "匿名"} · 文明交流，系统自动过滤违规词`;
+      const nickInput = document.getElementById("webCmtNick");
+      try { nickInput.value = localStorage.getItem("gsk_ws_cmt_nick") || ""; } catch {}
+      document.getElementById("webCmtStatus").textContent = "";
+      clearWebReplyTarget();
+      document.getElementById("webCommentsModal").classList.remove("hidden");
+      reloadWebComments();
+    }
+
+    function closeWebCommentsModal() {
+      document.getElementById("webCommentsModal").classList.add("hidden");
+      _webCmtModId = "";
+    }
+
+    function setWebReplyTarget(cmtId, nick) {
+      _webCmtReplyTo = cmtId || "";
+      const b = document.getElementById("webCmtReplyBanner");
+      const t = document.getElementById("webCmtReplyText");
+      if (_webCmtReplyTo && b && t) {
+        t.textContent = `↩️ 正在回复 @${nick || "幻想乡旅人"}`;
+        b.classList.remove("hidden");
+      }
+    }
+
+    function clearWebReplyTarget() {
+      _webCmtReplyTo = "";
+      const b = document.getElementById("webCmtReplyBanner");
+      if (b) b.classList.add("hidden");
+    }
+
+    async function reloadWebComments() {
+      if (!_webCmtModId) return;
+      const listEl = document.getElementById("webCmtList");
+      listEl.innerHTML = `<div class="empty" style="padding:20px;">正在读取评论...</div>`;
+      try {
+        const res = await fetchJsonStrict(
+          `/api/comments?mod_id=${encodeURIComponent(_webCmtModId)}&client_id=${encodeURIComponent(getClientId())}&nocache=1&_t=${Date.now()}`
+        );
+        renderWebCommentsPayload(res);
+      } catch (e) {
+        listEl.innerHTML = `<div class="empty" style="padding:20px;">加载评论失败：${esc((e && e.message) || e)}</div>`;
+      }
+    }
+
+    function renderWebCommentsPayload(res) {
+      const enabled = res.comments_enabled !== false;
+      const items = Array.isArray(res.comments) ? res.comments : [];
+      const closedHint = document.getElementById("webCmtClosedHint");
+      const formEl = document.getElementById("webCmtForm");
+      if (closedHint) closedHint.classList.toggle("hidden", enabled);
+      if (formEl) formEl.classList.toggle("hidden", !enabled);
+
+      const mod = allMods.find((x) => x.id === _webCmtModId);
+      if (mod) {
+        mod.comment_count = Number(res.total || items.length || 0);
+        mod.comments_enabled = enabled;
+        renderList();
+      }
+
+      const listEl = document.getElementById("webCmtList");
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty" style="padding:22px;">暂无评论，欢迎抢沙发~</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map((c) => {
+        const pinBadge = c.is_pinned ? `<span class="badge warn">📌 置顶</span>` : "";
+        const authBadge = c.is_author ? `<span class="badge safe">👑 作者</span>` : "";
+        const timeStr = String(c.created_at || "").slice(0, 16).replace("T", " ");
+        const replyLine = c.reply_to_nickname ? `<div style="font-size:11.5px;color:#854d0e;">↩️ 回复 @${esc(c.reply_to_nickname)}</div>` : "";
+        const delBtn = c.is_mine ? `<button type="button" class="web-mini-btn" onclick="deleteOwnWebComment('${esc(c.id)}')">🗑️ 删除</button>` : "";
+        return `
+          <div class="web-cmt-item${c.is_pinned ? " is-pinned" : ""}">
+            <div class="web-cmt-head">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="web-cmt-author">${esc(c.nickname)}</span>${authBadge}${pinBadge}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:11px;color:var(--muted);">${esc(timeStr)}</span>
+                ${enabled ? `<button type="button" class="web-mini-btn" onclick="setWebReplyTarget('${esc(c.id)}', '${esc(c.nickname)}')">回复</button>` : ""}
+                ${delBtn}
+              </div>
+            </div>
+            ${replyLine}
+            <div class="web-cmt-body">${esc(c.content)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitWebComment() {
+      if (!_webCmtModId) return;
+      const nick = (document.getElementById("webCmtNick").value || "").trim();
+      const content = (document.getElementById("webCmtBody").value || "").trim();
+      const statusEl = document.getElementById("webCmtStatus");
+      const btn = document.getElementById("webCmtSubmitBtn");
+      try { if (nick) localStorage.setItem("gsk_ws_cmt_nick", nick); } catch {}
+      btn.disabled = true;
+      statusEl.textContent = "正在发表...";
+      try {
+        const r = await fetch("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "create",
+            mod_id: _webCmtModId,
+            client_id: getClientId(),
+            nickname: nick,
+            content,
+            reply_to: _webCmtReplyTo,
+          }),
+        });
+        const data = await r.json();
+        if (!r.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || `HTTP ${r.status}`);
+        }
+        document.getElementById("webCmtBody").value = "";
+        clearWebReplyTarget();
+        statusEl.textContent = "✅ 已发表";
+        renderWebCommentsPayload(data);
+      } catch (e) {
+        statusEl.textContent = "❌ " + ((e && e.message) || e);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteOwnWebComment(cmtId) {
+      if (!_webCmtModId || !cmtId) return;
+      if (!confirm("确定删除自己发的这条评论吗？")) return;
+      try {
+        const r = await fetch("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "delete_own",
+            mod_id: _webCmtModId,
+            comment_id: cmtId,
+            client_id: getClientId(),
+          }),
+        });
+        const data = await r.json();
+        if (!r.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${r.status}`);
+        renderWebCommentsPayload(data);
+      } catch (e) {
+        document.getElementById("webCmtStatus").textContent = "❌ " + ((e && e.message) || e);
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeWebCoverLightbox();
         closeWebManualModal();
+        closeWebCommentsModal();
       }
     });
 

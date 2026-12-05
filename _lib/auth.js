@@ -207,7 +207,7 @@ export function corsHeaders(extra = {}) {
   return {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Filename, X-Update-Key, X-Author-Id, X-Master-Key, X-Mod-Id, X-Media-Kind, X-Cover-Fit",
+    "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Filename, X-Update-Key, X-Author-Id, X-Master-Key, X-Mod-Id, X-Media-Kind, X-Cover-Fit, X-Mod-Variant",
     ...extra,
   };
 }

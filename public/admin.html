@@ -174,12 +174,62 @@
       <div class="tabs">
         <button id="tabBtnPending" class="tab-btn active" onclick="switchAdminTab('pending')">📥 待审核投稿 (<span id="pendingCount">0</span>)</button>
         <button id="tabBtnPublished" class="tab-btn" onclick="switchAdminTab('published')">📦 已上架管理 (<span id="publishedCount">0</span>)</button>
+        <button id="tabBtnModeration" class="tab-btn" onclick="switchAdminTab('moderation')">🛡️ 评论屏蔽词</button>
         <button id="tabBtnFramework" class="tab-btn" onclick="switchAdminTab('framework')">🚀 发布框架热更新</button>
         <button class="btn-sec" onclick="loadDashboard()">🔄 刷新队列</button>
       </div>
 
       <div id="pendingView" class="panel"></div>
       <div id="publishedView" class="panel hidden"></div>
+      <div id="moderationView" class="panel hidden">
+        <h2 style="font-size:16px;margin-bottom:8px;">🛡️ 评论区屏蔽词与白名单管理（零构建实时生效）</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+          规则存储在 GitHub Release 数据资产（<code>workshop-data-v1</code>）中，保存后全网秒级同步且<b>不提交 Git commit，零 EdgeOne 构建耗时</b>。
+        </p>
+        <div id="modRulesSummary" class="findings-box" style="margin-bottom:12px;">正在读取当前过滤规则...</div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:13px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="modEnableBuiltinChk" checked />
+            <span>启用内置公序良俗/色情赌博/辱骂基础词库</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="modBlockUrlsChk" checked />
+            <span>自动拦截外部网址（http/www）</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="modBlockContactsChk" checked />
+            <span>自动拦截加微/加QQ引流联系方式</span>
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+              <span style="font-size:12.5px;font-weight:700;">自定义屏蔽词（每行一个或英文逗号分隔，上限 2000 条）</span>
+              <label class="btn-sec" style="padding:4px 9px;font-size:11.5px;cursor:pointer;">
+                📂 导入本地 .txt 词库（自动去重合并）
+                <input type="file" id="modTxtImportInput" accept=".txt,text/plain" style="display:none;" onchange="onModTxtImported(this)" />
+              </label>
+            </div>
+            <textarea id="modCustomWordsInput" rows="8" style="width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-family:inherit;font-size:13px;" placeholder="例如：&#10;私服外挂&#10;代充折扣&#10;引流广告词"></textarea>
+          </div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">东方二创防误伤白名单（放行词，上限 500 条）</div>
+            <textarea id="modAllowWordsInput" rows="8" style="width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:#fffdf8;font-family:inherit;font-size:13px;" placeholder="例如：&#10;病娇妹红&#10;催眠术&#10;妖怪之山&#10;死神小町"></textarea>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">评论中出现的白名单词组会被先行剥离，避免外部大词库误伤东方角色与剧情术语。</div>
+          </div>
+        </div>
+        <div style="border:1px dashed var(--border);border-radius:10px;padding:10px 12px;background:#fffaf0;margin-bottom:12px;">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">🧪 试测当前草稿过滤效果</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="modTestContentInput" placeholder="输入一句玩家评论测试是否会被拦截..." style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter')testModerationRule()" />
+            <button type="button" class="btn-sec" onclick="testModerationRule()">检测命中</button>
+          </div>
+          <div id="modTestResult" style="font-size:12.5px;margin-top:6px;color:var(--muted);"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="btnSaveModRules" class="btn-primary" onclick="saveModerationRules()">💾 保存并立即全网生效</button>
+        </div>
+      </div>
       <div id="frameworkView" class="panel hidden">
         <h2 style="font-size:16px;margin-bottom:8px;">🚀 一键发布《东方幻想绘卷框架》热更新补丁</h2>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
@@ -294,10 +344,13 @@
       currentTab = tab;
       document.getElementById("tabBtnPending").classList.toggle("active", tab === "pending");
       document.getElementById("tabBtnPublished").classList.toggle("active", tab === "published");
+      document.getElementById("tabBtnModeration").classList.toggle("active", tab === "moderation");
       document.getElementById("tabBtnFramework").classList.toggle("active", tab === "framework");
       document.getElementById("pendingView").classList.toggle("hidden", tab !== "pending");
       document.getElementById("publishedView").classList.toggle("hidden", tab !== "published");
+      document.getElementById("moderationView").classList.toggle("hidden", tab !== "moderation");
       document.getElementById("frameworkView").classList.toggle("hidden", tab !== "framework");
+      if (tab === "moderation") loadModerationConfig();
       if (tab === "framework") loadCurrentFrameworkInfo();
     }
 
@@ -501,14 +554,41 @@
 
         const gdFiles = (audit.files || []).filter((fp) => /\.(gd|remap|cfg)$/i.test(fp));
         const chips = gdFiles.slice(0, 24).map((fp) =>
-          `<span class="file-chip" onclick="inspectScript('${esc(s.release_id)}', '${esc(fp)}')">📄 ${esc(fp)}</span>`
+          `<span class="file-chip" onclick="inspectScript('${esc(s.release_id)}', '${esc(fp)}', 'pc')">📄 ${esc(fp)}</span>`
         ).join("");
+
+        const hasMob = Boolean(s.has_mobile_pck || s.has_mobile || s.mobile_filename);
+        const mAudit = s.mobile_server_audit || {};
+        const mFindings = mAudit.findings || [];
+        const mfHtml = mFindings.length
+          ? mFindings.map((f) => `
+              <div class="finding-item">
+                <strong>[${esc(f.severity)}] ${esc(f.label)}</strong> · ${esc(f.file)}${f.line ? `:${f.line}` : ""}
+                ${f.snippet ? `<code class="snippet-code">${esc(f.snippet)}</code>` : ""}
+              </div>`).join("")
+          : `<div style="color:#166534;font-weight:600;">✅ 手机优化版未检出高危静态风险。</div>`;
+        const mGdFiles = (mAudit.files || []).filter((fp) => /\.(gd|remap|cfg)$/i.test(fp));
+        const mChips = mGdFiles.slice(0, 24).map((fp) =>
+          `<span class="file-chip" onclick="inspectScript('${esc(s.release_id)}', '${esc(fp)}', 'mobile')">📱 ${esc(fp)}</span>`
+        ).join("");
+        const mobileBlockHtml = hasMob
+          ? `
+            <div class="findings-box" style="margin-top:8px;border-color:#7dd3fc;background:#f0f9ff;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong>📱 附带手机优化版：${esc(s.mobile_filename || "mobile.pck")} (${fmtSize(s.mobile_size)})</strong>
+                <span class="badge ${mAudit.level === "safe" ? "safe" : mAudit.level === "danger" ? "danger" : "warn"}">${esc(mAudit.badge || "待审")}</span>
+              </div>
+              ${mfHtml}
+              ${mChips ? `<div class="files-strip" style="margin-top:6px;">${mChips}</div>` : ""}
+            </div>
+          `
+          : "";
 
         return `
           <div class="sub-card" id="sub-${esc(s.release_id)}">
             <div class="sub-head">
               <div>
-                <div class="sub-title">${esc(s.title)} <span style="font-weight:400;color:#6c5949;">${esc(s.version)}</span> ${s.is_update ? '<span class="badge warn">版本更新</span>' : ''}</div>
+                <div class="sub-title">${esc(s.title)} <span style="font-weight:400;color:#6c5949;">${esc(s.version)}</span> ${s.is_update ? '<span class="badge warn">版本更新</span>' : ''} ${hasMob ? '<span class="badge safe">📱 双端投稿</span>' : ''}</div>
                 <div class="meta">
                   <span>作者：${esc(s.author)}</span>
                   <span>ID：${esc(s.mod_id)}</span>
@@ -524,12 +604,15 @@
             ${s.external_url ? `<div style="font-size:12.5px;color:#8b1e1b;">🔗 外链地址：${esc(s.external_url)}</div>` : ""}
             <div class="findings-box">${fHtml}</div>
             ${chips ? `<div style="font-size:12px;color:var(--muted);">点击脚本文件名在线查看全文源码：</div><div class="files-strip">${chips}</div>` : ""}
+            ${mobileBlockHtml}
             <pre id="code-${esc(s.release_id)}" class="code-viewer hidden"></pre>
             <div class="actions">
               <button class="btn-ok" onclick="reviewAction('approve', '${esc(s.release_id)}')">✅ 批准上架</button>
               <button class="btn-danger" onclick="reviewAction('reject', '${esc(s.release_id)}')">🗑️ 驳回并删除</button>
-              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadPendingPck('${esc(s.release_id)}', '${esc(s.filename || 'mod.pck')}')">📥 下载 .pck</button>` : (s.external_url ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="${esc(s.external_url)}" target="_blank" rel="noopener">🔗 打开外链 .pck</a>` : "")}
-              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadAllSourceMd('${esc(s.release_id)}', '${esc(s.title)}', '${esc(s.filename || '')}')">📄 下载源码审毒 MD</button>` : ""}
+              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadPendingPck('${esc(s.release_id)}', '${esc(s.filename || 'mod.pck')}', 'pc')">📥 下载 .pck</button>` : (s.external_url ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="${esc(s.external_url)}" target="_blank" rel="noopener">🔗 打开外链 .pck</a>` : "")}
+              ${s.mode !== "external" ? `<button class="btn-sec" onclick="downloadAllSourceMd('${esc(s.release_id)}', '${esc(s.title)}', '${esc(s.filename || '')}', 'pc')">📄 下载源码审毒 MD</button>` : ""}
+              ${hasMob ? `<button class="btn-sec" onclick="downloadPendingPck('${esc(s.release_id)}', '${esc(s.mobile_filename || 'mobile.pck')}', 'mobile')">📱 下载手机版 .pck</button>` : ""}
+              ${hasMob ? `<button class="btn-sec" onclick="downloadAllSourceMd('${esc(s.release_id)}', '${esc(s.title)} (手机版)', '${esc(s.mobile_filename || '')}', 'mobile')">📱 导出手机版审毒 MD</button>` : ""}
             </div>
           </div>
         `;
@@ -558,23 +641,29 @@
         <div class="sub-card">
           <div class="sub-head">
             <div>
-              <div class="sub-title">${esc(m.title)} (${esc(m.version)})</div>
+              <div class="sub-title">${esc(m.title)} (${esc(m.version)}) ${m.dual_platform ? '<span class="badge safe">📱 双端通用</span>' : ''}</div>
               <div class="meta">
                 <span>ID：${esc(m.id)}</span>
                 <span>作者：${esc(m.author)}</span>
                 <span>分类：${esc(m.category || "gameplay")}</span>
                 <span>${esc(m.security_badge || "")}</span>
                 <span>${fmtSize(m.size)}</span>
+                ${m.mobile_package && m.mobile_package.filename ? `<span>📱 手机版：${esc(m.mobile_package.filename)} (${fmtSize(m.mobile_package.size)})</span>` : ''}
               </div>
               ${renderDepsChips(m.dependencies)}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${m.mode === "external" && m.download_url
                 ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="${esc(m.download_url)}" target="_blank" rel="noopener">🔗 外链 .pck</a>`
-                : `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="/api/download?id=${encodeURIComponent(m.id)}" download="${esc(m.filename || 'mod.pck')}">📥 下载 .pck</a>`}
+                : `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="/api/download?id=${encodeURIComponent(m.id)}&variant=pc" download="${esc(m.filename || 'mod.pck')}">📥 下载 .pck</a>`}
+              ${m.dual_platform ? `<a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="/api/download?id=${encodeURIComponent(m.id)}&variant=mobile" download="${esc((m.mobile_package && m.mobile_package.filename) || 'mobile.pck')}">📱 下载手机版</a>` : ''}
+              <button class="btn-sec" onclick="toggleAdminComments('${esc(m.id)}')">💬 评论管理</button>
               <button class="btn-sec" onclick="toggleAdminEditMeta('${esc(m.id)}')">✏️ 编辑信息</button>
               <button class="btn-danger" onclick="takedownMod('${esc(m.id)}', '${esc(m.title)}')">⬇️ 下架</button>
             </div>
+          </div>
+          <div id="cmt-box-${esc(m.id)}" class="findings-box hidden" style="margin-top:10px;">
+            <div style="color:var(--muted);">点击「💬 评论管理」读取评论...</div>
           </div>
           <div id="edit-box-${esc(m.id)}" class="findings-box hidden" style="margin-top:10px;">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px;">
@@ -639,19 +728,72 @@
       }
     }
 
-    async function inspectScript(releaseId, filePath) {
+    async function inspectScript(releaseId, filePath, variant = "pc") {
       const pre = document.getElementById("code-" + releaseId);
       pre.classList.remove("hidden");
-      pre.textContent = `正在读取 ${filePath} ...`;
+      pre.textContent = `正在读取 ${filePath} (${variant}) ...`;
       try {
         const res = await apiAdmin("/api/admin/review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "get_source", release_id: releaseId, file_path: filePath }),
+          body: JSON.stringify({ action: "get_source", release_id: releaseId, file_path: filePath, variant }),
         });
         pre.textContent = `// === ${res.path} (${res.size} bytes) ===\n\n${res.content}`;
       } catch (e) {
         pre.textContent = "读取源码失败：" + e.message;
+      }
+    }
+
+    async function toggleAdminComments(modId) {
+      const box = document.getElementById("cmt-box-" + modId);
+      if (!box) return;
+      const nowHidden = box.classList.toggle("hidden");
+      if (!nowHidden) {
+        await loadAdminModComments(modId);
+      }
+    }
+
+    async function loadAdminModComments(modId) {
+      const box = document.getElementById("cmt-box-" + modId);
+      if (!box) return;
+      box.innerHTML = `<div style="color:var(--muted);">正在加载评论列表...</div>`;
+      try {
+        const data = await apiAdmin("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "author_list", mod_id: modId }),
+        });
+        const items = Array.isArray(data.comments) ? data.comments : [];
+        if (!items.length) {
+          box.innerHTML = `<div style="color:var(--muted);">该 MOD 暂无玩家评论。</div>`;
+          return;
+        }
+        box.innerHTML = items.map((c) => `
+          <div class="finding-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <strong>${esc(c.nickname)}</strong> ${c.is_author ? '<span class="badge safe">👑 作者</span>' : ''} ${c.is_pinned ? '<span class="badge warn">📌 置顶</span>' : ''} · <small>${esc(String(c.created_at || "").slice(0, 16).replace("T", " "))}</small>
+              <div style="margin-top:3px;white-space:pre-wrap;">${esc(c.content)}</div>
+            </div>
+            <button class="btn-danger" style="padding:4px 8px;font-size:11.5px;" onclick="adminDeleteComment('${esc(modId)}', '${esc(c.id)}')">🗑️ 删除</button>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = `<div style="color:#991b1b;">加载评论失败：${esc(e.message)}</div>`;
+      }
+    }
+
+    async function adminDeleteComment(modId, commentId) {
+      if (!confirm("确定永久删除该条违规或不当评论吗？")) return;
+      try {
+        await apiAdmin("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "author_delete", mod_id: modId, comment_id: commentId }),
+        });
+        toast("🗑️ 已删除该评论");
+        await loadAdminModComments(modId);
+      } catch (e) {
+        toast("❌ 删除评论失败：" + e.message);
       }
     }
 
@@ -668,7 +810,7 @@
       }, 1500);
     }
 
-    async function downloadPendingPck(releaseId, filename = "") {
+    async function downloadPendingPck(releaseId, filename = "", variant = "pc") {
       toast("正在通过安全通道拉取待审 .pck 文件...");
       try {
         const r = await fetch("/api/admin/review", {
@@ -677,7 +819,7 @@
             "X-Admin-Secret": adminSecret,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ action: "download_pck", release_id: releaseId }),
+          body: JSON.stringify({ action: "download_pck", release_id: releaseId, variant }),
         });
         if (!r.ok) {
           const rawText = await r.text();
@@ -761,13 +903,13 @@
       return headerLines.join("\n") + bodyParts.join("\n");
     }
 
-    async function downloadAllSourceMd(releaseId, title, filename = "") {
+    async function downloadAllSourceMd(releaseId, title, filename = "", variant = "pc") {
       toast("正在提取全部源码并生成审毒 Markdown...");
       try {
         const res = await apiAdmin("/api/admin/review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "get_source", release_id: releaseId }),
+          body: JSON.stringify({ action: "get_source", release_id: releaseId, variant }),
         });
         const scripts = res.scripts || [];
         if (!scripts.length) {
@@ -812,6 +954,140 @@
         await loadDashboard();
       } catch (e) {
         toast("❌ 下架失败：" + e.message);
+      }
+    }
+
+    function parseLocalWordLines(text) {
+      const seen = new Set();
+      const out = [];
+      for (const part of String(text || "").split(/[,，;；\r\n]+/)) {
+        const w = part.trim();
+        if (w.length < 2 || w.length > 40) continue;
+        const k = w.toLowerCase();
+        if (seen.has(k)) continue;
+        seen.add(k);
+        out.push(w);
+      }
+      return out;
+    }
+
+    function collectDraftModerationRules() {
+      return {
+        enable_builtin: document.getElementById("modEnableBuiltinChk").checked,
+        block_urls: document.getElementById("modBlockUrlsChk").checked,
+        block_contacts: document.getElementById("modBlockContactsChk").checked,
+        custom_block_words: parseLocalWordLines(document.getElementById("modCustomWordsInput").value).slice(0, 2000),
+        allow_words: parseLocalWordLines(document.getElementById("modAllowWordsInput").value).slice(0, 500),
+      };
+    }
+
+    function renderModerationSummary(data) {
+      const box = document.getElementById("modRulesSummary");
+      const r = (data && data.rules) || {};
+      const st = (data && data.builtin_stats) || {};
+      const envCnt = Number((data && data.env_block_count) || 0);
+      const customCnt = Array.isArray(r.custom_block_words) ? r.custom_block_words.length : 0;
+      const allowCnt = Array.isArray(r.allow_words) ? r.allow_words.length : 0;
+      const upd = r.updated_at ? esc(r.updated_at) : "尚未自定义修改（使用内置规则）";
+      box.innerHTML =
+        `内置词库：<strong>${Number(st.total || 0)}</strong> 词（涉政/违法 ${Number(st.political_illegal || 0)} · 低俗/赌诈 ${Number(st.porn_scam || 0)} · 辱骂 ${Number(st.abuse || 0)}）`
+        + ` · 环境变量 <code>COMMENT_BLOCK_WORDS</code>：<strong>${envCnt}</strong> 词`
+        + ` · 动态自定义词：<strong>${customCnt}</strong> 词 · 白名单放行词：<strong>${allowCnt}</strong> 词`
+        + `<br/><small>最近更新：${upd}</small>`;
+    }
+
+    async function loadModerationConfig() {
+      const box = document.getElementById("modRulesSummary");
+      box.textContent = "正在读取当前动态屏蔽词配置...";
+      try {
+        const data = await apiAdmin("/api/admin/moderation");
+        const r = data.rules || {};
+        document.getElementById("modEnableBuiltinChk").checked = r.enable_builtin !== false;
+        document.getElementById("modBlockUrlsChk").checked = r.block_urls !== false;
+        document.getElementById("modBlockContactsChk").checked = r.block_contacts !== false;
+        document.getElementById("modCustomWordsInput").value = (r.custom_block_words || []).join("\n");
+        document.getElementById("modAllowWordsInput").value = (r.allow_words || []).join("\n");
+        renderModerationSummary(data);
+      } catch (e) {
+        box.textContent = "读取屏蔽词配置失败：" + e.message;
+      }
+    }
+
+    async function onModTxtImported(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      try {
+        const txt = await file.text();
+        const area = document.getElementById("modCustomWordsInput");
+        const existing = parseLocalWordLines(area.value);
+        const imported = parseLocalWordLines(txt);
+        const merged = parseLocalWordLines(existing.concat(imported).join("\n"));
+        const capped = merged.slice(0, 2000);
+        area.value = capped.join("\n");
+        const added = Math.max(0, capped.length - existing.length);
+        toast(`📂 已合并导入 ${imported.length} 条（新增去重后 ${added} 条，共 ${capped.length}/2000 条），别忘了点右下角保存！`);
+      } catch (e) {
+        toast("❌ 读取 .txt 词库失败：" + e.message);
+      } finally {
+        if (input) input.value = "";
+      }
+    }
+
+    async function testModerationRule() {
+      const content = document.getElementById("modTestContentInput").value.trim();
+      const outEl = document.getElementById("modTestResult");
+      if (!content) {
+        outEl.style.color = "#b45309";
+        outEl.textContent = "请输入一段测试评论文字再检测~";
+        return;
+      }
+      outEl.style.color = "var(--muted)";
+      outEl.textContent = "检测中...";
+      try {
+        const data = await apiAdmin("/api/admin/moderation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "test",
+            content,
+            rules: collectDraftModerationRules(),
+          }),
+        });
+        const r = data.result || {};
+        if (r.ok) {
+          outEl.style.color = "#166534";
+          outEl.textContent = "✅ 放行通过：该评论未触发当前拦截规则。";
+        } else {
+          outEl.style.color = "#b91c1c";
+          const hit = r.matched_term ? `（命中：${r.matched_term}）` : "";
+          outEl.textContent = `🚫 已被拦截 [${r.category || "blocked"}]${hit}：${r.error || ""}`;
+        }
+      } catch (e) {
+        outEl.style.color = "#b91c1c";
+        outEl.textContent = "❌ 测试失败：" + e.message;
+      }
+    }
+
+    async function saveModerationRules() {
+      const btn = document.getElementById("btnSaveModRules");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在保存...";
+      try {
+        const data = await apiAdmin("/api/admin/moderation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save",
+            ...collectDraftModerationRules(),
+          }),
+        });
+        renderModerationSummary(data);
+        toast("🎉 " + (data.message || "屏蔽词规则保存成功！"));
+      } catch (e) {
+        toast("❌ 保存失败：" + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 保存并立即全网生效";
       }
     }
 

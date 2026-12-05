@@ -1,6 +1,6 @@
 import { checkAdminSecret, getEnv, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
 import { getIndexJson, listReleases } from "../../../_lib/github.js";
-import { findPckAsset, readSubmissionFromRelease } from "../../../_lib/workshop_ops.js";
+import { findMobilePckAsset, findPckAsset, readSubmissionFromRelease } from "../../../_lib/workshop_ops.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -64,6 +64,7 @@ export async function onRequestGet(context) {
             clean.release_id = rel.id;
             clean.tag_name = rel.tag_name;
             clean.has_pck_asset = Boolean(findPckAsset(rel.assets, clean));
+            clean.has_mobile_pck = Boolean(findMobilePckAsset(rel.assets, clean)) || Boolean(clean.has_mobile);
             return clean;
           } catch (err) {
             return {

@@ -16,7 +16,9 @@ import {
 } from "../../../_lib/github.js";
 import { auditPckBuffer } from "../../../_lib/pck_audit.js";
 import {
+  makeSafeMobileAssetName,
   makeSafeReleaseAssetName,
+  mergeAuditSeverity,
   publishSubmissionRelease,
   readSubmissionFromRelease,
   saveSubmissionToRelease,
@@ -49,78 +51,153 @@ export async function onRequestPost(context) {
 
     const release = await getReleaseById(repo, ghToken, tok.release_id);
     const assets = Array.isArray(release.assets) ? release.assets : [];
-
-    const totalParts = Number(tok.total_parts || 1);
-    const partAssets = [];
     const tempAssetIds = [];
+    const isExternalPc = tok.mode === "external";
 
-    for (let i = 0; i < totalParts; i++) {
-      const partName = `__part_${i}.bin`;
-      const asset = assets.find((a) => a.name === partName);
-      if (!asset) {
-        return jsonResponse({ ok: false, error: `缺少上传分片 ${partName}` }, 400);
+    const pcPartAssets = [];
+    if (!isExternalPc) {
+      const totalParts = Number(tok.total_parts || 1);
+      for (let i = 0; i < totalParts; i++) {
+        const partName = `__part_${i}.bin`;
+        const asset = assets.find((a) => a.name === partName);
+        if (!asset) {
+          return jsonResponse({ ok: false, error: `缺少上传分片 ${partName}` }, 400);
+        }
+        tempAssetIds.push(asset.id);
+        pcPartAssets.push(asset);
       }
-      tempAssetIds.push(asset.id);
-      partAssets.push(asset);
     }
 
-    const [partBufs, fetchedSubObj] = await Promise.all([
-      Promise.all(partAssets.map((asset) => downloadReleaseAsset(repo, ghToken, asset.id, 25000))),
+    const mobilePartAssets = [];
+    if (tok.has_mobile) {
+      const mTotal = Number(tok.mobile_total_parts || 1);
+      for (let i = 0; i < mTotal; i++) {
+        const partName = `__mpart_${i}.bin`;
+        const asset = assets.find((a) => a.name === partName);
+        if (!asset) {
+          return jsonResponse({ ok: false, error: `缺少手机版上传分片 ${partName}` }, 400);
+        }
+        tempAssetIds.push(asset.id);
+        mobilePartAssets.push(asset);
+      }
+    }
+
+    const [pcPartBufs, mobilePartBufs, fetchedSubObj] = await Promise.all([
+      Promise.all(pcPartAssets.map((asset) => downloadReleaseAsset(repo, ghToken, asset.id, 25000))),
+      Promise.all(mobilePartAssets.map((asset) => downloadReleaseAsset(repo, ghToken, asset.id, 25000))),
       readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null),
     ]);
-
-    const fullBuf = concatBytes(partBufs);
-    if (fullBuf.byteLength !== Number(tok.expected_size)) {
-      await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse({ ok: false, error: "合并后文件大小与声明不一致，草稿已丢弃" }, 400);
-    }
-    const actualSha = await sha256HexAsync(fullBuf);
-    if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
-      await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse({ ok: false, error: "合并后 SHA-256 校验失败，请重新上传" }, 400);
-    }
-
-    const serverAudit = auditPckBuffer(fullBuf, tok.filename);
-    if (serverAudit.level === "blocked") {
-      await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse(
-        {
-          ok: false,
-          blocked: true,
-          error: `云端安检一票拒收：${serverAudit.blocked_reason || serverAudit.summary}`,
-          server_audit: serverAudit,
-        },
-        400
-      );
-    }
-
-    const safeAssetName = makeSafeReleaseAssetName(tok.mod_id, tok.filename);
-    const pckAsset = await uploadReleaseAsset(
-      repo,
-      ghToken,
-      release.upload_url,
-      safeAssetName,
-      fullBuf,
-      "application/octet-stream"
-    );
 
     const subObj = fetchedSubObj || {
       submission_id: tok.sub_id,
       mod_id: tok.mod_id,
+      mode: tok.mode || "direct",
       filename: tok.filename,
       size: tok.expected_size,
       sha256: tok.expected_sha256,
     };
-    subObj.asset_name = pckAsset.name || safeAssetName;
-    subObj.server_audit = serverAudit;
-    subObj.pck_asset_id = pckAsset.id;
-    subObj.status = "pending_review";
 
-    if (shouldAutoApprove(context, serverAudit.level, tok.whitelisted)) {
+    const uploadedFinalAssets = [];
+    let pcServerAudit = subObj.server_audit || null;
+
+    if (!isExternalPc) {
+      const fullBuf = concatBytes(pcPartBufs);
+      if (fullBuf.byteLength !== Number(tok.expected_size)) {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse({ ok: false, error: "合并后文件大小与声明不一致，草稿已丢弃" }, 400);
+      }
+      const actualSha = await sha256HexAsync(fullBuf);
+      if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse({ ok: false, error: "合并后 SHA-256 校验失败，请重新上传" }, 400);
+      }
+
+      pcServerAudit = auditPckBuffer(fullBuf, tok.filename);
+      if (pcServerAudit.level === "blocked") {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse(
+          {
+            ok: false,
+            blocked: true,
+            error: `云端安检一票拒收：${pcServerAudit.blocked_reason || pcServerAudit.summary}`,
+            server_audit: pcServerAudit,
+          },
+          400
+        );
+      }
+
+      const safeAssetName = makeSafeReleaseAssetName(tok.mod_id, tok.filename);
+      const pckAsset = await uploadReleaseAsset(
+        repo,
+        ghToken,
+        release.upload_url,
+        safeAssetName,
+        fullBuf,
+        "application/octet-stream"
+      );
+      uploadedFinalAssets.push(pckAsset);
+      subObj.asset_name = pckAsset.name || safeAssetName;
+      subObj.server_audit = pcServerAudit;
+      subObj.pck_asset_id = pckAsset.id;
+    }
+
+    let mobileServerAudit = null;
+    if (tok.has_mobile) {
+      const mobileBuf = concatBytes(mobilePartBufs);
+      if (mobileBuf.byteLength !== Number(tok.mobile_expected_size)) {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse({ ok: false, error: "手机优化版合并大小与声明不一致，草稿已丢弃" }, 400);
+      }
+      const mobileSha = await sha256HexAsync(mobileBuf);
+      if (mobileSha !== String(tok.mobile_expected_sha256 || "").toLowerCase()) {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse({ ok: false, error: "手机优化版 SHA-256 校验失败，请重新上传" }, 400);
+      }
+
+      mobileServerAudit = auditPckBuffer(mobileBuf, tok.mobile_filename);
+      if (mobileServerAudit.level === "blocked") {
+        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        return jsonResponse(
+          {
+            ok: false,
+            blocked: true,
+            error: `手机优化版云端安检一票拒收：${mobileServerAudit.blocked_reason || mobileServerAudit.summary}`,
+            server_audit: mobileServerAudit,
+          },
+          400
+        );
+      }
+
+      const safeMobileName = makeSafeMobileAssetName(tok.mod_id, tok.mobile_filename);
+      const mobileAsset = await uploadReleaseAsset(
+        repo,
+        ghToken,
+        release.upload_url,
+        safeMobileName,
+        mobileBuf,
+        "application/octet-stream"
+      );
+      uploadedFinalAssets.push(mobileAsset);
+      subObj.has_mobile = true;
+      subObj.mobile_asset_name = mobileAsset.name || safeMobileName;
+      subObj.mobile_filename = tok.mobile_filename;
+      subObj.mobile_size = tok.mobile_expected_size;
+      subObj.mobile_sha256 = tok.mobile_expected_sha256;
+      subObj.mobile_server_audit = mobileServerAudit;
+      subObj.mobile_pck_asset_id = mobileAsset.id;
+    }
+
+    subObj.status = "pending_review";
+    const effectiveLevel = mergeAuditSeverity(
+      (pcServerAudit && pcServerAudit.level) || (isExternalPc ? "warn" : "safe"),
+      mobileServerAudit ? mobileServerAudit.level : ""
+    );
+
+    if (shouldAutoApprove(context, effectiveLevel, tok.whitelisted)) {
       const noteTag = tok.whitelisted ? "whitelist-auto" : "auto-security-pass";
       const releaseForPublish = {
         ...release,
-        assets: [...assets.filter((a) => !tempAssetIds.includes(a.id)), pckAsset],
+        assets: [...assets.filter((a) => !tempAssetIds.includes(a.id)), ...uploadedFinalAssets],
       };
       const [published] = await Promise.all([
         publishSubmissionRelease(repo, ghToken, releaseForPublish, subObj, noteTag),
@@ -132,7 +209,8 @@ export async function onRequestPost(context) {
         status: "published",
         submission_id: tok.sub_id,
         mod_id: tok.mod_id,
-        server_audit: serverAudit,
+        server_audit: pcServerAudit,
+        mobile_server_audit: mobileServerAudit,
         published,
         message: tok.whitelisted
           ? "白名单口令验证通过！已免审直接上架幻想工坊！"
@@ -151,8 +229,11 @@ export async function onRequestPost(context) {
       status: "pending_review",
       submission_id: tok.sub_id,
       mod_id: tok.mod_id,
-      server_audit: serverAudit,
-      message: "多分片合并与云端安检完成！已进入站长审核队列。",
+      server_audit: pcServerAudit,
+      mobile_server_audit: mobileServerAudit,
+      message: tok.has_mobile
+        ? "双端包体合并与云端安检完成！已进入站长审核队列。"
+        : "多分片合并与云端安检完成！已进入站长审核队列。",
     });
   } catch (err) {
     const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;

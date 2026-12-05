@@ -33,14 +33,31 @@ export async function onRequestPost(context) {
     const reqUrl = new URL(context.request.url);
     const uploadToken = reqUrl.searchParams.get("token") || "";
     const partIdx = parseInt(reqUrl.searchParams.get("part") || "0", 10);
+    const variant = String(reqUrl.searchParams.get("variant") || "pc").trim().toLowerCase() === "mobile"
+      ? "mobile"
+      : "pc";
 
     const verified = verifyUploadToken(context, uploadToken);
     if (!verified.ok) {
       return jsonResponse({ ok: false, error: verified.error }, 401);
     }
     const tok = verified.payload;
-    if (!Number.isInteger(partIdx) || partIdx < 0 || partIdx >= Number(tok.total_parts || 1)) {
-      return jsonResponse({ ok: false, error: "分片序号非法" }, 400);
+
+    if (variant === "mobile") {
+      if (!tok.has_mobile) {
+        return jsonResponse({ ok: false, error: "本次上传未声明手机优化版 .pck" }, 400);
+      }
+      const mTotal = Number(tok.mobile_total_parts || 1);
+      if (!Number.isInteger(partIdx) || partIdx < 0 || partIdx >= mTotal) {
+        return jsonResponse({ ok: false, error: "手机版分片序号非法" }, 400);
+      }
+    } else {
+      if (tok.mode === "external") {
+        return jsonResponse({ ok: false, error: "外链投稿模式不接收 PC 主包分片" }, 400);
+      }
+      if (!Number.isInteger(partIdx) || partIdx < 0 || partIdx >= Number(tok.total_parts || 1)) {
+        return jsonResponse({ ok: false, error: "分片序号非法" }, 400);
+      }
     }
 
     let chunkBuf;
@@ -57,13 +74,35 @@ export async function onRequestPost(context) {
 
     if (partIdx === 0 && bytesToAscii(chunkBuf.subarray(0, 4)) !== "GDPC") {
       await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
-      return jsonResponse({ ok: false, error: "文件魔数不是 GDPC，已拒绝并清理草稿" }, 400);
+      return jsonResponse(
+        { ok: false, error: `${variant === "mobile" ? "手机版" : "主包"}文件魔数不是 GDPC，已拒绝并清理草稿` },
+        400
+      );
     }
 
     const release = await getReleaseById(repo, ghToken, tok.release_id);
 
-    // 单片快速路径：≤ 3.5 MB 的 MOD 一次完成验签、服务端独立安检与入库
-    if (Number(tok.total_parts) === 1) {
+    if (variant === "mobile") {
+      await uploadReleaseAsset(
+        repo,
+        ghToken,
+        release.upload_url,
+        `__mpart_${partIdx}.bin`,
+        chunkBuf,
+        "application/octet-stream"
+      );
+      return jsonResponse({
+        ok: true,
+        completed: false,
+        variant: "mobile",
+        part: partIdx,
+        total_parts: Number(tok.mobile_total_parts || 1),
+        received_bytes: chunkBuf.byteLength,
+      });
+    }
+
+    // 单片快速路径：仅在未附带手机优化版时生效（≤ 3.5 MB 一次完成）
+    if (Number(tok.total_parts) === 1 && !tok.has_mobile) {
       if (chunkBuf.byteLength !== Number(tok.expected_size)) {
         await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
         return jsonResponse({ ok: false, error: "上传字节数与声明不一致，草稿已丢弃" }, 400);
@@ -147,7 +186,7 @@ export async function onRequestPost(context) {
       });
     }
 
-    // 多分片暂存至 Draft Release
+    // 多分片（或含双端包待 complete.js 统一合并）暂存至 Draft Release
     await uploadReleaseAsset(
       repo,
       ghToken,
@@ -160,6 +199,7 @@ export async function onRequestPost(context) {
     return jsonResponse({
       ok: true,
       completed: false,
+      variant: "pc",
       part: partIdx,
       total_parts: tok.total_parts,
       received_bytes: chunkBuf.byteLength,

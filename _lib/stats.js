@@ -1,16 +1,17 @@
-import { base64ToUtf8, utf8ToBase64 } from "./bytes.js";
+import { base64ToUtf8 } from "./bytes.js";
 import { sha256Hex } from "./auth.js";
+import { readLatestJsonAsset, writeVersionedJsonAsset } from "./data_store.js";
 
 const API_BASE = "https://api.github.com";
 export const STATS_BRANCH = "workshop-stats";
 export const STATS_FILE = "stats.json";
+export const STATS_ASSET_PREFIX = "stats";
 
 const RELEASE_DL_TTL_MS = 180 * 1000;
-const RELEASE_DL_STALE_MAX_MS = 300 * 1000;
 const STATS_CACHE_TTL_MS = 10 * 1000;
 
-const _releaseDlCache = new Map(); // repo -> { ts, counts }
-const _statsCache = new Map(); // repo -> { ts, stats, sha }
+const _releaseDlCache = new Map(); // repo -> { ts, releases }
+const _statsCache = new Map(); // repo -> { ts, stats }
 
 function ghHeaders(token, extra = {}) {
   const h = {
@@ -109,23 +110,33 @@ export function aggregateReleaseDownloads(releases, knownModIds = []) {
   for (const rel of Array.isArray(releases) ? releases : []) {
     if (!rel || rel.draft) continue;
     const tag = String(rel.tag_name || "");
-    if (!tag.startsWith("mod-")) continue;
+    if (!tag.startsWith("mod-") && !tag.startsWith("media-")) continue;
     const dedupKey = rel.id != null ? `id:${rel.id}` : `tag:${tag}`;
     if (seenReleaseKeys.has(dedupKey)) continue;
     seenReleaseKeys.add(dedupKey);
 
     for (const asset of Array.isArray(rel.assets) ? rel.assets : []) {
-      const aname = String(asset && asset.name || "").trim();
-      const dc = Math.max(0, Math.floor(Number(asset && asset.download_count || 0) || 0));
+      const aname = String((asset && asset.name) || "").trim();
+      const dc = Math.max(0, Math.floor(Number((asset && asset.download_count) || 0) || 0));
       if (!aname.toLowerCase().endsWith(".pck") || dc <= 0) continue;
 
-      const stem = aname.slice(0, -4);
+      let stem = aname.slice(0, -4);
+      const isMobileAsset = /^mobile__/i.test(stem);
+      if (isMobileAsset) {
+        stem = stem.replace(/^mobile__/i, "");
+      }
+      const trimmedTsStem = stem.replace(/_[a-z0-9]{4,8}$/i, "");
+
       let targetId = "";
-      if (knownSet.size === 0 || knownSet.has(stem)) {
+      if (knownSet.size === 0) {
+        targetId = isMobileAsset ? (trimmedTsStem || stem) : stem;
+      } else if (knownSet.has(stem)) {
         targetId = stem;
+      } else if (knownSet.has(trimmedTsStem)) {
+        targetId = trimmedTsStem;
       } else {
         for (const kid of knownList) {
-          if (tag.startsWith(`mod-${kid}-`)) {
+          if (tag.startsWith(`mod-${kid}-`) || tag.startsWith(`media-${kid}-`)) {
             targetId = kid;
             break;
           }
@@ -140,19 +151,11 @@ export function aggregateReleaseDownloads(releases, knownModIds = []) {
   return counts;
 }
 
-export async function getReleaseDownloadCounts(repo, token, { forceRefresh = false, knownModIds = [] } = {}) {
+export async function fetchCachedReleases(repo, token, { forceRefresh = false } = {}) {
   const now = Date.now();
   const cached = _releaseDlCache.get(repo);
-  if (cached) {
-    const age = now - cached.ts;
-    if (!forceRefresh && age < RELEASE_DL_TTL_MS) {
-      return cached.counts;
-    }
-    // Even on nocache=1 (e.g. user clicked refresh for new likes/mods), reuse recent release counts
-    // if fresh enough (< 5 min) so /api/mods stays fast and never hits client 12s timeout
-    if (forceRefresh && age < RELEASE_DL_STALE_MAX_MS && Object.keys(cached.counts).length > 0) {
-      return cached.counts;
-    }
+  if (!forceRefresh && cached && (now - cached.ts) < RELEASE_DL_TTL_MS && Array.isArray(cached.releases)) {
+    return cached.releases;
   }
 
   try {
@@ -166,7 +169,6 @@ export async function getReleaseDownloadCounts(repo, token, { forceRefresh = fal
       return Array.isArray(items) ? items : [];
     };
 
-    // Fetch pages 1 & 2 in parallel (covers up to 200 releases in a single RTT instead of 2 serial RTTs!)
     const [p1, p2] = await Promise.all([
       fetchPage(1),
       fetchPage(2).catch(() => []),
@@ -188,50 +190,37 @@ export async function getReleaseDownloadCounts(repo, token, { forceRefresh = fal
       }
     }
 
-    const counts = aggregateReleaseDownloads(allReleases, knownModIds);
-    if (Object.keys(counts).length > 0 || !cached) {
-      _releaseDlCache.set(repo, { ts: now, counts });
-      return counts;
-    }
-    return cached.counts;
+    _releaseDlCache.set(repo, { ts: Date.now(), releases: allReleases });
+    return allReleases;
   } catch {
-    return cached ? cached.counts : {};
+    return cached && Array.isArray(cached.releases) ? cached.releases : [];
   }
 }
 
-export async function getStatsJson(repo, token, { forceRefresh = false } = {}) {
-  const now = Date.now();
-  const cached = _statsCache.get(repo);
-  if (!forceRefresh && cached && now - cached.ts < STATS_CACHE_TTL_MS) {
-    return { stats: normalizeStats(cached.stats), sha: cached.sha };
-  }
+export async function getReleaseDownloadCounts(repo, token, { forceRefresh = false, knownModIds = [] } = {}) {
+  const releases = await fetchCachedReleases(repo, token, { forceRefresh });
+  return aggregateReleaseDownloads(releases, knownModIds);
+}
 
+async function readLegacyBranchStats(repo, token, now) {
   if (token) {
     try {
       const data = await ghJson(
         `${API_BASE}/repos/${repo}/contents/${STATS_FILE}?ref=${STATS_BRANCH}&_t=${now}`,
         token,
         {},
-        9000
+        7500
       );
       const decoded = base64ToUtf8(String(data.content || ""));
-      const stats = normalizeStats(JSON.parse(decoded));
-      _statsCache.set(repo, { ts: now, stats, sha: data.sha || null });
-      return { stats, sha: data.sha || null };
+      return normalizeStats(JSON.parse(decoded));
     } catch (err) {
       if (err && err.status === 404) {
-        const empty = createEmptyStats();
-        _statsCache.set(repo, { ts: now, stats: empty, sha: null });
-        return { stats: empty, sha: null };
-      }
-      if (cached) {
-        return { stats: normalizeStats(cached.stats), sha: cached.sha };
+        return null;
       }
     }
   }
-
   try {
-    const sig = buildSignal(7000);
+    const sig = buildSignal(6500);
     const resp = await fetch(
       `https://raw.githubusercontent.com/${repo}/${STATS_BRANCH}/${STATS_FILE}?_t=${now}`,
       {
@@ -240,91 +229,50 @@ export async function getStatsJson(repo, token, { forceRefresh = false } = {}) {
       }
     );
     if (resp.ok) {
-      const stats = normalizeStats(await resp.json());
-      _statsCache.set(repo, { ts: now, stats, sha: null });
-      return { stats, sha: null };
+      return normalizeStats(await resp.json());
     }
   } catch {
     // ignore
   }
-  return { stats: cached ? normalizeStats(cached.stats) : createEmptyStats(), sha: cached ? cached.sha : null };
+  return null;
 }
 
-async function ensureOrphanStatsBranch(repo, token, contentText, commitMessage) {
-  const blob = await ghJson(
-    `${API_BASE}/repos/${repo}/git/blobs`,
-    token,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        content: utf8ToBase64(contentText),
-        encoding: "base64",
-      }),
-    },
-    12000
-  );
-
-  const tree = await ghJson(
-    `${API_BASE}/repos/${repo}/git/trees`,
-    token,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        tree: [
-          {
-            path: STATS_FILE,
-            mode: "100644",
-            type: "blob",
-            sha: blob.sha,
-          },
-        ],
-      }),
-    },
-    12000
-  );
-
-  const commit = await ghJson(
-    `${API_BASE}/repos/${repo}/git/commits`,
-    token,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: commitMessage,
-        tree: tree.sha,
-        parents: [],
-      }),
-    },
-    12000
-  );
-
-  try {
-    await ghJson(
-      `${API_BASE}/repos/${repo}/git/refs`,
-      token,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ref: `refs/heads/${STATS_BRANCH}`,
-          sha: commit.sha,
-        }),
-      },
-      12000
-    );
-    return { created: true, sha: blob.sha };
-  } catch (err) {
-    // 422 means another concurrent request just created the branch
-    if (err && err.status === 422) {
-      return { created: false, sha: null };
-    }
-    throw err;
+export async function getStatsJson(repo, token, { forceRefresh = false } = {}) {
+  const now = Date.now();
+  const cached = _statsCache.get(repo);
+  if (!forceRefresh && cached && now - cached.ts < STATS_CACHE_TTL_MS) {
+    return { stats: normalizeStats(cached.stats), sha: null };
   }
+
+  // 1. 优先从零 Git Commit 的 Release 数据存储读取
+  if (token) {
+    try {
+      const assetRes = await readLatestJsonAsset(repo, token, STATS_ASSET_PREFIX, {
+        forceRefresh,
+        timeoutMs: 9000,
+      });
+      if (assetRes && assetRes.exists && assetRes.data) {
+        const stats = normalizeStats(assetRes.data);
+        _statsCache.set(repo, { ts: now, stats });
+        return { stats, sha: assetRes.assetName || null };
+      }
+    } catch {
+      // ignore and try legacy fallback
+    }
+  }
+
+  // 2. 首次迁移兜底：读取旧 workshop-stats 分支的历史点赞数据（只读，绝不再写回分支）
+  const legacyStats = await readLegacyBranchStats(repo, token, now);
+  if (legacyStats) {
+    _statsCache.set(repo, { ts: now, stats: legacyStats });
+    return { stats: legacyStats, sha: null };
+  }
+
+  const fallback = cached ? normalizeStats(cached.stats) : createEmptyStats();
+  return { stats: fallback, sha: null };
 }
 
-export async function mutateStatsJson(repo, token, mutateFn, commitMessage = "Update workshop stats") {
+export async function mutateStatsJson(repo, token, mutateFn, _commitMessage = "Update workshop stats") {
   if (!token) {
     const err = new Error("服务端未配置 GITHUB_TOKEN，暂无法写入互动数据");
     err.status = 500;
@@ -332,52 +280,26 @@ export async function mutateStatsJson(repo, token, mutateFn, commitMessage = "Up
   }
 
   let lastErr = null;
-  for (let attempt = 1; attempt <= 6; attempt += 1) {
-    const { stats, sha } = await getStatsJson(repo, token, { forceRefresh: true });
-    const draft = normalizeStats(JSON.parse(JSON.stringify(stats)));
-    const result = mutateFn(draft);
-    draft.updated_at = new Date().toISOString();
-    const contentText = JSON.stringify(draft, null, 2) + "\n";
-
-    if (!sha) {
-      const initRes = await ensureOrphanStatsBranch(repo, token, contentText, commitMessage);
-      if (initRes.created) {
-        _statsCache.set(repo, { ts: Date.now(), stats: draft, sha: initRes.sha });
-        return { stats: draft, result };
-      }
-      await new Promise((r) => setTimeout(r, 120 + Math.floor(Math.random() * 180)));
-      continue;
-    }
-
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const putRes = await ghJson(
-        `${API_BASE}/repos/${repo}/contents/${STATS_FILE}`,
-        token,
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: commitMessage,
-            content: utf8ToBase64(contentText),
-            branch: STATS_BRANCH,
-            sha,
-          }),
-        },
-        12000
-      );
-      const nextSha = (putRes && putRes.content && putRes.content.sha) || null;
-      _statsCache.set(repo, { ts: Date.now(), stats: draft, sha: nextSha });
+      const { stats } = await getStatsJson(repo, token, { forceRefresh: true });
+      const draft = normalizeStats(JSON.parse(JSON.stringify(stats)));
+      const result = mutateFn(draft);
+      draft.updated_at = new Date().toISOString();
+
+      await writeVersionedJsonAsset(repo, token, STATS_ASSET_PREFIX, draft, { timeoutMs: 12000 });
+      _statsCache.set(repo, { ts: Date.now(), stats: draft });
       return { stats: draft, result };
     } catch (err) {
       lastErr = err;
-      if (err && (err.status === 409 || err.status === 422) && attempt < 6) {
-        await new Promise((r) => setTimeout(r, 120 + Math.floor(Math.random() * 200)));
+      if (attempt < 3) {
+        await new Promise((r) => setTimeout(r, 120 + Math.floor(Math.random() * 180)));
         continue;
       }
       throw err;
     }
   }
-  throw lastErr || new Error("更新点赞数据发生并发冲突，请稍后再试");
+  throw lastErr || new Error("更新点赞数据失败，请稍后再试");
 }
 
 export function buildVoterHash(modId, clientId, fallbackIp = "") {

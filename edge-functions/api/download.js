@@ -1,5 +1,6 @@
 import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { getIndexJson } from "../../_lib/github.js";
+import { detectClientPlatform, hasValidMobilePackage } from "../../_lib/workshop_ops.js";
 
 const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
 
@@ -19,18 +20,23 @@ export async function onRequestGet(context) {
   const token = getEnv(context, "GITHUB_TOKEN", "");
   let indexData = null;
 
-  try {
-    const rawResp = await fetch(`https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`, {
-      headers: { "User-Agent": "gensokyo-workshop-dl/1.0" },
-    });
-    if (rawResp.ok) indexData = await rawResp.json();
-  } catch {
-    indexData = null;
+  if (token) {
+    try {
+      const res = await getIndexJson(repo, token);
+      indexData = res.index;
+    } catch {
+      indexData = null;
+    }
   }
-
-  if (!indexData && token) {
-    const res = await getIndexJson(repo, token);
-    indexData = res.index;
+  if (!indexData) {
+    try {
+      const rawResp = await fetch(`https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`, {
+        headers: { "User-Agent": "gensokyo-workshop-dl/1.0" },
+      });
+      if (rawResp.ok) indexData = await rawResp.json();
+    } catch {
+      indexData = null;
+    }
   }
 
   const mods = (indexData && indexData.mods) || [];
@@ -39,7 +45,13 @@ export async function onRequestGet(context) {
     return jsonResponse({ ok: false, error: `未找到 MOD: ${modId}` }, 404);
   }
 
-  const directUrl = String(mod.download_url || "").trim();
+  const requestedPlatform = detectClientPlatform(context.request, reqUrl);
+  const hasMobile = hasValidMobilePackage(mod);
+  const useMobile = requestedPlatform === "mobile" && hasMobile;
+  const activeVariant = useMobile ? "mobile" : "pc";
+  const targetPkg = useMobile ? mod.mobile_package : mod;
+
+  const directUrl = String((targetPkg && targetPkg.download_url) || "").trim();
   if (!directUrl) {
     return jsonResponse({ ok: false, error: `MOD 缺少下载地址: ${modId}` }, 404);
   }
@@ -48,17 +60,23 @@ export async function onRequestGet(context) {
     : [directUrl];
 
   if (wantMeta) {
-    return jsonResponse({
-      ok: true,
-      mod_id: mod.id,
-      title: mod.title,
-      version: mod.version,
-      filename: mod.filename,
-      size: mod.size,
-      sha256: mod.sha256,
-      download_url: directUrl,
-      mirrors,
-    });
+    return jsonResponse(
+      {
+        ok: true,
+        mod_id: mod.id,
+        title: mod.title,
+        version: mod.version,
+        variant: activeVariant,
+        dual_platform: hasMobile,
+        filename: targetPkg.filename || mod.filename,
+        size: targetPkg.size || mod.size,
+        sha256: targetPkg.sha256 || mod.sha256,
+        download_url: directUrl,
+        mirrors,
+      },
+      200,
+      { Vary: "User-Agent" }
+    );
   }
 
   const preferDirect = reqUrl.searchParams.get("direct") === "1";
@@ -71,7 +89,9 @@ export async function onRequestGet(context) {
     status: 302,
     headers: corsHeaders({
       Location: redirectTarget,
-      "Cache-Control": "public, max-age=300",
+      "X-Mod-Variant": activeVariant,
+      Vary: "User-Agent",
+      "Cache-Control": "private, max-age=60",
     }),
   });
 }
