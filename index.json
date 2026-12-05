@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:41:20.317Z",
+  "updated_at": "2026-12-05T02:42:05.289Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 5092,
       "sha256": "4d5a53e2945fd2234d5285e6ea4a683fd13fe0b3d2b0dda5ce4c8c190f08e2fb",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-2.1-t345q/mod-3b6b8a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-2.1-t345q",
-      "release_tag": "mod-mod-3b6b8a-2.1-t345q",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-3b6b8a-2.1-t42sk/mod-3b6b8a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-3b6b8a-2.1-t42sk",
+      "release_tag": "mod-mod-3b6b8a-2.1-t42sk",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -43,7 +43,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T11:56:18.729Z",
-      "updated_at": "2026-12-05T02:41:15.660Z"
+      "updated_at": "2026-12-05T02:42:00.688Z"
     },
     {
       "id": "ai-mod-nxjafg",
