@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T15:46:05.678Z",
+  "updated_at": "2026-12-05T15:47:28.376Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-nzrmnw",
-      "title": "东方沙盒_病娇拘禁MOD_测试版",
+      "title": "已适配最新本体1.2.4 病娇拘禁MOD_测试版",
       "version": "v0.4",
       "author": "A",
       "category": "gameplay",
@@ -15,11 +15,11 @@
       "size": 229592,
       "sha256": "ec7d58fae44cc2ff7fed761f4753339d7cc17766f32b1415995a954062906602",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.4-l4bdw/mod-nzrmnw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-nzrmnw-v0.4-l4bdw",
-      "release_tag": "mod-mod-nzrmnw-v0.4-l4bdw",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.4-l62xw/mod-nzrmnw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-nzrmnw-v0.4-l62xw",
+      "release_tag": "mod-mod-nzrmnw-v0.4-l62xw",
       "media_release_tag": "mod-mod-nzrmnw-v0.22-7evlm",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.4-l4bdw/cover_al3ybx56h.webp",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.4-l62xw/cover_al5nveuju.webp",
       "cover_fit": "cover",
       "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-nzrmnw-v0.22-7evlm/manual_7n7j4zq6c.pdf",
       "manual_type": "pdf",
@@ -45,7 +45,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:19:47.231Z",
-      "updated_at": "2026-12-05T15:46:01.079Z"
+      "updated_at": "2026-12-05T15:47:23.349Z"
     },
     {
       "id": "mod-hxkzsq",
