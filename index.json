@@ -1,8 +1,72 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T15:30:23.400Z",
+  "updated_at": "2026-12-05T15:30:48.663Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-siwnog",
+      "title": "祸灵梦幻入",
+      "version": "v1.4",
+      "author": "灵梦",
+      "category": "gameplay",
+      "description": "现已不需要yuri前置\n常态玩法：boss战，玩家扮演\n非扮演时锁定记忆\n与牢amod强联动",
+      "changelog": "",
+      "filename": "祸灵梦 1.4.pck",
+      "size": 1631575,
+      "sha256": "b94f11cacde7e09efcacb2404402cb1785c53b0450cc159103b3bbbe378e54d3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-siwnog-v1.4-kknua/mod-siwnog.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-siwnog-v1.4-kknua",
+      "release_tag": "mod-mod-siwnog-v1.4-kknua",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "KahureimuGate.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-m53a",
+          "title": "幻想乡动态异变录MOD_测试版",
+          "autoloads": [
+            "IncidentModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "b0093f39a4e944388a26ec20594bc7cd0e7ef3805363a65b1294bd9cc1d75f03",
+      "key_scheme": "author_v2",
+      "author_id": "灵梦",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-02T07:50:58.697Z",
+      "updated_at": "2026-12-05T15:30:44.075Z"
+    },
     {
       "id": "zz-fw-8wwx2q",
       "title": "zz_导演模式_fw",
@@ -1678,74 +1742,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T10:48:56.137Z",
       "updated_at": "2026-12-02T10:54:57.754Z"
-    },
-    {
-      "id": "mod-siwnog",
-      "title": "东方沙盒_祸灵梦MOD",
-      "version": "v1.3",
-      "author": "灵梦",
-      "category": "gameplay",
-      "description": "boss战，一彩蛋结局，与烈符卡和异变mod有强联动，以及提供一个扮演原作选项，没有在1.2的基础上更新是因为作者码忘了，删除1.2下这个就行，更新了立绘和接口，记得下yuri前置",
-      "changelog": "",
-      "filename": "东方沙盒_祸灵梦MOD_v1.3.pck",
-      "size": 912672,
-      "sha256": "c04dd789d5222ab7a5889e157ece823e1e6cef2169245910b9d75cc973dd2af1",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-siwnog-v1.3-ttz5c/mod-siwnog.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-siwnog-v1.3-ttz5c",
-      "release_tag": "mod-mod-siwnog-v1.3-ttz5c",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "KahureimuGate.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "1-2-2-3-mod-tycsg",
-          "title": "烈幻入符卡对决MOD_测试版",
-          "autoloads": [
-            "TacticalSpellModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-m53a",
-          "title": "创作接口更新_幻想乡动态异变录MOD_测试版",
-          "autoloads": [
-            "IncidentModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "yuri-dfggqg",
-          "title": "Yuri前置",
-          "autoloads": [
-            "mod_api.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "b0093f39a4e944388a26ec20594bc7cd0e7ef3805363a65b1294bd9cc1d75f03",
-      "key_scheme": "author_v2",
-      "author_id": "灵梦",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-02T07:50:58.697Z",
-      "updated_at": "2026-12-05T15:23:41.811Z"
     },
     {
       "id": "lie-mod-villvw",
