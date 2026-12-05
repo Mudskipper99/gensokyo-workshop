@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:39:18.641Z",
+  "updated_at": "2026-12-05T15:23:43.277Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1740,12 +1740,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "2d0fe0a0552a904377dc88d74b090751d943862fc3874693ec0b6fd71493e398",
-      "key_scheme": "legacy",
-      "author_id": "",
+      "update_key_hash": "b0093f39a4e944388a26ec20594bc7cd0e7ef3805363a65b1294bd9cc1d75f03",
+      "key_scheme": "author_v2",
+      "author_id": "灵梦",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T07:50:58.697Z",
-      "updated_at": "2026-12-02T07:51:04.700Z"
+      "updated_at": "2026-12-05T15:23:41.811Z"
     },
     {
       "id": "lie-mod-villvw",
