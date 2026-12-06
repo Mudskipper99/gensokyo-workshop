@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T13:41:10.119Z",
+  "updated_at": "2026-12-06T13:46:24.286Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-eul4aq",
-      "title": "THWikiAtlas",
+      "title": "原版地图替换更全地图",
       "version": "v1.0",
       "author": "kiki",
       "category": "gameplay",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T08:54:33.567Z",
-      "updated_at": "2026-12-06T13:41:05.754Z"
+      "updated_at": "2026-12-06T13:46:24.286Z"
     },
     {
       "id": "mod-ncipzg",
