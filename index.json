@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T16:17:24.283Z",
+  "updated_at": "2026-12-06T18:24:07.409Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -2500,12 +2500,12 @@
         "本地存档/配置读写"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "34c377f8f447a7a7f6876dd14b1d792f8137193db97fbfed572cbdd358c0e691",
-      "key_scheme": "legacy",
-      "author_id": "",
+      "update_key_hash": "5b4f78448acca2dcda4687c4e864b34a53e11b07b6b2602cefb443dda1a7b864",
+      "key_scheme": "author_v2",
+      "author_id": "0takuBe1uga",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T09:45:48.199Z",
-      "updated_at": "2026-12-01T04:28:43.180Z"
+      "updated_at": "2026-12-06T18:24:05.901Z"
     },
     {
       "id": "mod-mlinjg",
