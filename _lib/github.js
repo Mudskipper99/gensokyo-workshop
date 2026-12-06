@@ -1,6 +1,10 @@
+import { formatRateLimitResetHint } from "./auth.js";
 import { base64ToUtf8, toUint8Array, utf8ToBase64, utf8ToBytes } from "./bytes.js";
 
 const API_BASE = "https://api.github.com";
+const PUBLIC_INDEX_TTL_MS = 60 * 1000;
+const _publicIndexCache = new Map(); // repo -> { ts, index }
+const _publicIndexInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
 
 function ghHeaders(token, extra = {}) {
   const h = {
@@ -40,13 +44,167 @@ async function ghJson(url, token, options = {}, timeoutMs = 15000) {
     data = { raw: text };
   }
   if (!resp.ok) {
-    const msg = (data && data.message) || text || `HTTP ${resp.status}`;
-    const err = new Error(`GitHub API ${resp.status}: ${msg}`);
+    const rawMsg = (data && data.message) || text || `HTTP ${resp.status}`;
+    const rlRemaining = resp.headers && resp.headers.get ? resp.headers.get("x-ratelimit-remaining") : null;
+    const isRateLimited = resp.status === 403 && (rlRemaining === "0" || /rate limit/i.test(rawMsg));
+    const resetSec = Number((resp.headers && resp.headers.get && resp.headers.get("x-ratelimit-reset")) || 0);
+    let errMsg = `GitHub API ${resp.status}: ${rawMsg}`;
+    if (isRateLimited) {
+      const hint = formatRateLimitResetHint(resetSec);
+      errMsg = hint
+        ? `GitHub API 限流 (403)：当前每小时额度已用尽，预计北京时间 ${hint} 自动恢复，请稍后再试`
+        : "GitHub API 限流 (403)：当前每小时额度已用尽，请稍后再试";
+    }
+    const err = new Error(errMsg);
     err.status = resp.status;
     err.data = data;
+    err.rawMessage = rawMsg;
+    if (isRateLimited) {
+      err.rateLimited = true;
+      err.rateLimitReset = resetSec;
+    }
     throw err;
   }
   return data;
+}
+
+export function invalidatePublicIndexCache(repo = "") {
+  if (repo) {
+    _publicIndexCache.delete(repo);
+  } else {
+    _publicIndexCache.clear();
+  }
+}
+
+export function clearGithubIndexCacheForTest() {
+  _publicIndexCache.clear();
+  _publicIndexInflight.clear();
+}
+
+function _emptyWorkshopIndex(repo) {
+  return {
+    schema_version: 1,
+    updated_at: "",
+    repo,
+    mods: [],
+  };
+}
+
+function _normalizeLoadedIndex(parsed, repo) {
+  if (!parsed || typeof parsed !== "object") return null;
+  const idx = {
+    ...parsed,
+    schema_version: parsed.schema_version || 1,
+    repo: parsed.repo || repo,
+    mods: Array.isArray(parsed.mods) ? parsed.mods : [],
+  };
+  return idx;
+}
+
+export async function getPublicIndexJson(repo, token = "", { forceRefresh = false, timeoutMs = 9000 } = {}) {
+  const now = Date.now();
+  const cached = _publicIndexCache.get(repo);
+  if (!forceRefresh && cached && now - cached.ts < PUBLIC_INDEX_TTL_MS && cached.index) {
+    return {
+      index: JSON.parse(JSON.stringify(cached.index)),
+      sha: null,
+      source: "cache",
+    };
+  }
+
+  const inflightKey = `${repo}::${forceRefresh ? "1" : "0"}`;
+  if (_publicIndexInflight.has(inflightKey)) {
+    const shared = await _publicIndexInflight.get(inflightKey);
+    return {
+      index: JSON.parse(JSON.stringify(shared.index)),
+      sha: shared.sha || null,
+      source: shared.source || "inflight",
+    };
+  }
+
+  const job = (async () => {
+    const fetchRaw = async (bustCache) => {
+      const sig = _buildTimeoutSignal(timeoutMs);
+      const rawUrl = bustCache
+        ? `https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`
+        : `https://raw.githubusercontent.com/${repo}/main/index.json`;
+      const resp = await fetch(rawUrl, {
+        headers: {
+          "User-Agent": "gensokyo-workshop-node/1.0",
+          ...(bustCache ? { "Cache-Control": "no-cache" } : {}),
+        },
+        ...(sig ? { signal: sig } : {}),
+      });
+      if (!resp.ok) {
+        if (resp.status === 404) {
+          return { index: _emptyWorkshopIndex(repo), sha: null, source: "raw_empty" };
+        }
+        return null;
+      }
+      const parsed = _normalizeLoadedIndex(await resp.json().catch(() => null), repo);
+      if (!parsed) return null;
+      return { index: parsed, sha: null, source: "raw" };
+    };
+
+    let result = null;
+    if (!forceRefresh) {
+      try {
+        result = await fetchRaw(false);
+      } catch {
+        result = null;
+      }
+      if (!result && token) {
+        try {
+          const apiRes = await getIndexJson(repo, token);
+          if (apiRes && apiRes.index) {
+            result = { index: _normalizeLoadedIndex(apiRes.index, repo), sha: apiRes.sha || null, source: "api" };
+          }
+        } catch {
+          result = null;
+        }
+      }
+    } else {
+      if (token) {
+        try {
+          const apiRes = await getIndexJson(repo, token);
+          if (apiRes && apiRes.index) {
+            result = { index: _normalizeLoadedIndex(apiRes.index, repo), sha: apiRes.sha || null, source: "api" };
+          }
+        } catch {
+          result = null;
+        }
+      }
+      if (!result) {
+        try {
+          result = await fetchRaw(true);
+        } catch {
+          result = null;
+        }
+      }
+    }
+
+    if (result && result.index) {
+      _publicIndexCache.set(repo, { ts: Date.now(), index: JSON.parse(JSON.stringify(result.index)) });
+      return result;
+    }
+
+    if (cached && cached.index) {
+      return { index: cached.index, sha: null, source: "stale" };
+    }
+    return { index: _emptyWorkshopIndex(repo), sha: null, source: "empty" };
+  })();
+
+  _publicIndexInflight.set(inflightKey, job);
+  try {
+    const resolved = await job;
+    return {
+      index: JSON.parse(JSON.stringify(resolved.index)),
+      sha: resolved.sha || null,
+      source: resolved.source || "raw",
+    };
+  } finally {
+    _publicIndexInflight.delete(inflightKey);
+  }
 }
 
 export async function getIndexJson(repo, token) {
@@ -95,6 +253,7 @@ export async function putIndexJson(repo, token, mutateFn, commitMessage = "Updat
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      _publicIndexCache.set(repo, { ts: Date.now(), index: JSON.parse(JSON.stringify(nextIndex)) });
       return nextIndex;
     } catch (err) {
       if (err.status === 409 && attempt < 2) {

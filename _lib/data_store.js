@@ -10,11 +10,13 @@ import {
 
 export const DATA_RELEASE_TAG = "workshop-data-v1";
 
-const RELEASE_META_TTL_MS = 30 * 1000;
-const ASSET_READ_TTL_MS = 8 * 1000;
+const RELEASE_META_TTL_MS = 120 * 1000;
+const ASSET_READ_TTL_MS = 60 * 1000;
 
 const _releaseCache = new Map(); // repo -> { ts, release }
 const _assetCache = new Map(); // `${repo}::${prefix}` -> { ts, data, assetName, assetId, exists }
+const _releaseInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
+const _assetInflight = new Map(); // `${repo}::${prefix}::${forceRefresh}` -> Promise
 
 function sanitizePrefix(prefix) {
   return String(prefix || "").trim().replace(/[^A-Za-z0-9._-]+/g, "_");
@@ -65,31 +67,54 @@ export async function ensureDataRelease(repo, token, { forceRefresh = false } = 
     return cached.release;
   }
 
-  try {
-    const rel = await getReleaseByTag(repo, token, DATA_RELEASE_TAG);
-    _releaseCache.set(repo, { ts: now, release: rel });
-    return rel;
-  } catch (err) {
-    if (!err || err.status !== 404) {
-      throw err;
-    }
+  const inflightKey = `${repo}::${forceRefresh ? "1" : "0"}`;
+  if (_releaseInflight.has(inflightKey)) {
+    return await _releaseInflight.get(inflightKey);
   }
 
-  try {
-    const created = await createPublishedRelease(repo, token, {
-      tagName: DATA_RELEASE_TAG,
-      name: "Workshop Runtime Data Store (Zero-Commit)",
-      body: "Runtime likes & comments data assets for Gensokyo Workshop (no git commits).",
-    });
-    _releaseCache.set(repo, { ts: Date.now(), release: created });
-    return created;
-  } catch (err) {
-    if (err && err.status === 422) {
+  const job = (async () => {
+    try {
       const rel = await getReleaseByTag(repo, token, DATA_RELEASE_TAG);
       _releaseCache.set(repo, { ts: Date.now(), release: rel });
       return rel;
+    } catch (err) {
+      if (!err || err.status !== 404) {
+        if (cached && cached.release) return cached.release;
+        throw err;
+      }
     }
-    throw err;
+
+    if (!token) {
+      if (cached && cached.release) return cached.release;
+      const err = new Error("未找到数据 Release");
+      err.status = 404;
+      throw err;
+    }
+
+    try {
+      const created = await createPublishedRelease(repo, token, {
+        tagName: DATA_RELEASE_TAG,
+        name: "Workshop Runtime Data Store (Zero-Commit)",
+        body: "Runtime likes & comments data assets for Gensokyo Workshop (no git commits).",
+      });
+      _releaseCache.set(repo, { ts: Date.now(), release: created });
+      return created;
+    } catch (err) {
+      if (err && err.status === 422) {
+        const rel = await getReleaseByTag(repo, token, DATA_RELEASE_TAG);
+        _releaseCache.set(repo, { ts: Date.now(), release: rel });
+        return rel;
+      }
+      if (cached && cached.release) return cached.release;
+      throw err;
+    }
+  })();
+
+  _releaseInflight.set(inflightKey, job);
+  try {
+    return await job;
+  } finally {
+    _releaseInflight.delete(inflightKey);
   }
 }
 
@@ -102,6 +127,21 @@ async function fetchLatestReleaseObject(repo, token, { forceRefresh = false } = 
   const freshRel = await getReleaseById(repo, token, baseRel.id);
   _releaseCache.set(repo, { ts: Date.now(), release: freshRel });
   return freshRel;
+}
+
+async function _fetchAssetTextPublic(browserDownloadUrl, timeoutMs = 10000) {
+  if (!browserDownloadUrl) return null;
+  const sig =
+    timeoutMs > 0 && typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(timeoutMs)
+      : undefined;
+  const resp = await fetch(browserDownloadUrl, {
+    method: "GET",
+    headers: { "User-Agent": "gensokyo-workshop-data/1.0" },
+    ...(sig ? { signal: sig } : {}),
+  });
+  if (!resp.ok) return null;
+  return await resp.text();
 }
 
 export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = false, timeoutMs = 10000 } = {}) {
@@ -121,54 +161,82 @@ export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = 
     };
   }
 
-  if (!token) {
-    // 无 token 时尝试通过公共 releases/tag API 或直接返回缓存
-    return cached
-      ? {
-          exists: cached.exists,
-          data: cached.data ? JSON.parse(JSON.stringify(cached.data)) : null,
-          assetName: cached.assetName,
-          assetId: cached.assetId,
-        }
-      : { exists: false, data: null, assetName: "", assetId: 0 };
+  const inflightKey = `${cacheKey}::${forceRefresh ? "1" : "0"}`;
+  if (_assetInflight.has(inflightKey)) {
+    const shared = await _assetInflight.get(inflightKey);
+    return {
+      exists: shared.exists,
+      data: shared.data ? JSON.parse(JSON.stringify(shared.data)) : null,
+      assetName: shared.assetName,
+      assetId: shared.assetId,
+    };
   }
 
-  try {
-    const rel = await fetchLatestReleaseObject(repo, token, { forceRefresh });
-    const latest = pickLatestPrefixAsset(rel && rel.assets, cleanPrefix);
-    if (!latest) {
-      _assetCache.set(cacheKey, { ts: now, exists: false, data: null, assetName: "", assetId: 0 });
-      return { exists: false, data: null, assetName: "", assetId: 0 };
-    }
-    const rawBytes = await downloadReleaseAsset(repo, token, latest.id, timeoutMs);
-    const parsed = JSON.parse(bytesToUtf8(rawBytes));
-    _assetCache.set(cacheKey, {
-      ts: Date.now(),
-      exists: true,
-      data: parsed,
-      assetName: latest.name || "",
-      assetId: latest.id || 0,
-    });
-    return {
-      exists: true,
-      data: JSON.parse(JSON.stringify(parsed)),
-      assetName: latest.name || "",
-      assetId: latest.id || 0,
-    };
-  } catch (err) {
-    if (err && err.status === 404) {
-      _assetCache.set(cacheKey, { ts: now, exists: false, data: null, assetName: "", assetId: 0 });
-      return { exists: false, data: null, assetName: "", assetId: 0 };
-    }
-    if (cached) {
-      return {
-        exists: cached.exists,
-        data: cached.data ? JSON.parse(JSON.stringify(cached.data)) : null,
-        assetName: cached.assetName,
-        assetId: cached.assetId,
+  const job = (async () => {
+    try {
+      const rel = await fetchLatestReleaseObject(repo, token, { forceRefresh });
+      const latest = pickLatestPrefixAsset(rel && rel.assets, cleanPrefix);
+      if (!latest) {
+        const res = { exists: false, data: null, assetName: "", assetId: 0 };
+        _assetCache.set(cacheKey, { ts: Date.now(), ...res });
+        return res;
+      }
+
+      let parsed = null;
+      const dlUrl = String(latest.browser_download_url || "").trim();
+      if (dlUrl) {
+        try {
+          const pubText = await _fetchAssetTextPublic(dlUrl, timeoutMs);
+          if (pubText) parsed = JSON.parse(pubText);
+        } catch {
+          parsed = null;
+        }
+      }
+      if (!parsed && token && latest.id) {
+        const rawBytes = await downloadReleaseAsset(repo, token, latest.id, timeoutMs);
+        parsed = JSON.parse(bytesToUtf8(rawBytes));
+      }
+      if (!parsed) {
+        throw new Error(`无法读取数据资产 ${latest.name || cleanPrefix}`);
+      }
+
+      const out = {
+        exists: true,
+        data: parsed,
+        assetName: latest.name || "",
+        assetId: latest.id || 0,
       };
+      _assetCache.set(cacheKey, { ts: Date.now(), ...out });
+      return out;
+    } catch (err) {
+      if (err && err.status === 404) {
+        const res = { exists: false, data: null, assetName: "", assetId: 0 };
+        _assetCache.set(cacheKey, { ts: Date.now(), ...res });
+        return res;
+      }
+      if (cached) {
+        return {
+          exists: cached.exists,
+          data: cached.data || null,
+          assetName: cached.assetName,
+          assetId: cached.assetId,
+        };
+      }
+      throw err;
     }
-    throw err;
+  })();
+
+  _assetInflight.set(inflightKey, job);
+  try {
+    const res = await job;
+    return {
+      exists: res.exists,
+      data: res.data ? JSON.parse(JSON.stringify(res.data)) : null,
+      assetName: res.assetName,
+      assetId: res.assetId,
+    };
+  } finally {
+    _assetInflight.delete(inflightKey);
   }
 }
 
@@ -238,4 +306,6 @@ export async function writeVersionedJsonAsset(repo, token, prefix, obj, { timeou
 export function clearDataStoreCacheForTest() {
   _releaseCache.clear();
   _assetCache.clear();
+  _releaseInflight.clear();
+  _assetInflight.clear();
 }

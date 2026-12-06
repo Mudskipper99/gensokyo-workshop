@@ -1,4 +1,4 @@
-import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
+import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
 import { downloadReleaseAsset } from "../../../_lib/github.js";
 import { readFrameworkManifest } from "./update.js";
 
@@ -13,8 +13,9 @@ export async function onRequestGet(context) {
   try {
     const reqUrl = new URL(context.request.url);
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getEnv(context, "GITHUB_TOKEN", "");
-    const { manifest } = await readFrameworkManifest(repo, token);
+    const token = getReadToken(context);
+    const nocache = reqUrl.searchParams.get("nocache") === "1";
+    const { manifest } = await readFrameworkManifest(repo, token, { forceRefresh: nocache });
     if (!manifest || (!manifest.patch_url && !manifest.patch_asset_id)) {
       return jsonResponse({ ok: false, error: "当前暂无可下载的框架热更新补丁包" }, 404);
     }

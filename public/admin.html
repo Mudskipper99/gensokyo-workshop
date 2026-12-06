@@ -176,7 +176,13 @@
         <button id="tabBtnPublished" class="tab-btn" onclick="switchAdminTab('published')">📦 已上架管理 (<span id="publishedCount">0</span>)</button>
         <button id="tabBtnModeration" class="tab-btn" onclick="switchAdminTab('moderation')">🛡️ 评论屏蔽词</button>
         <button id="tabBtnFramework" class="tab-btn" onclick="switchAdminTab('framework')">🚀 发布框架热更新</button>
+        <button id="btnToggleServicePause" class="btn-sec" onclick="toggleServicePause()">⏸️ 一键暂停工坊</button>
         <button class="btn-sec" onclick="loadDashboard()">🔄 刷新队列</button>
+      </div>
+
+      <div id="servicePausedBanner" class="panel hidden" style="border-color:#f59e0b;background:#fffbeb;color:#92400e;font-size:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div><strong>⏸️ 工坊维护暂停中：</strong><span id="servicePausedReason">当前仅开放只读浏览、下载与框架更新，玩家上传/评论/点赞已拦截。</span></div>
+        <button class="btn-ok" onclick="toggleServicePause()">▶️ 立即恢复正常开放</button>
       </div>
 
       <div id="pendingView" class="panel"></div>
@@ -514,7 +520,50 @@
       }
     }
 
+    async function loadServiceState() {
+      const btn = document.getElementById("btnToggleServicePause");
+      const banner = document.getElementById("servicePausedBanner");
+      const reasonEl = document.getElementById("servicePausedReason");
+      try {
+        const st = await apiAdmin("/api/admin/service");
+        const paused = Boolean(st && st.paused);
+        window.__gskServicePaused = paused;
+        if (btn) {
+          btn.textContent = paused ? "▶️ 恢复工坊运行" : "⏸️ 一键暂停工坊";
+          btn.className = paused ? "btn-ok" : "btn-sec";
+        }
+        if (banner) banner.classList.toggle("hidden", !paused);
+        if (reasonEl && st && st.reason) {
+          reasonEl.textContent = st.reason + (st.env_forced ? "（当前由 WORKERS/EO 环境变量 WORKSHOP_PAUSED 强制锁定）" : "");
+        }
+      } catch {
+        // ignore if gateway has not deployed service endpoint yet
+      }
+    }
+
+    async function toggleServicePause() {
+      const nextPaused = !Boolean(window.__gskServicePaused);
+      const actionLabel = nextPaused ? "暂停工坊写入与统计消耗（仅保留只读浏览、下载和框架热更新）" : "恢复工坊全功能开放";
+      if (!confirm(`确定要${actionLabel}吗？（零构建即时生效）`)) return;
+      const btn = document.getElementById("btnToggleServicePause");
+      if (btn) btn.disabled = true;
+      try {
+        const res = await apiAdmin("/api/admin/service", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ paused: nextPaused }),
+        });
+        toast(res.message || (nextPaused ? "已暂停工坊" : "已恢复工坊"));
+        await loadServiceState();
+      } catch (e) {
+        toast("❌ 切换暂停状态失败：" + e.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
     async function loadDashboard() {
+      loadServiceState();
       const data = await apiAdmin("/api/admin/pending");
       pendingList = data.pending || [];
       publishedList = data.published || [];

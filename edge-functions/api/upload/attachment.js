@@ -21,6 +21,7 @@ import {
   readSubmissionFromRelease,
   saveSubmissionToRelease,
 } from "../../../_lib/workshop_ops.js";
+import { guardNotPaused } from "../../../_lib/service_state.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -28,6 +29,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const pausedResp = await guardNotPaused(context);
+    if (pausedResp) return pausedResp;
     const ghToken = getEnv(context, "GITHUB_TOKEN", "");
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     if (!ghToken) {

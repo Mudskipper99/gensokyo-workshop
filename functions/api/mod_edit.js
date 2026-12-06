@@ -5,6 +5,7 @@ import {
   verifyModCredential,
 } from "../../_lib/auth.js";
 import { getIndexJson, putIndexJson } from "../../_lib/github.js";
+import { guardNotPaused } from "../../_lib/service_state.js";
 import { normalizeDependencies } from "../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
@@ -15,6 +16,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const pausedResp = await guardNotPaused(context);
+    if (pausedResp) return pausedResp;
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     if (!token) {

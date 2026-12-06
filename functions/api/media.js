@@ -1,50 +1,15 @@
-import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
-import { getIndexJson } from "../../_lib/github.js";
+import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { clearGithubIndexCacheForTest, getPublicIndexJson } from "../../_lib/github.js";
 import { guessMediaMime } from "../../_lib/media.js";
 
 const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
-const INDEX_CACHE_TTL_MS = 30 * 1000;
-const _indexCache = new Map(); // repo -> { ts, index }
 
 export function resetMediaIndexCache() {
-  _indexCache.clear();
+  clearGithubIndexCacheForTest();
 }
 
 export function onRequestOptions() {
   return optionsResponse();
-}
-
-async function loadIndexCached(repo, token, nocache = false) {
-  const now = Date.now();
-  const cached = _indexCache.get(repo);
-  if (!nocache && cached && now - cached.ts < INDEX_CACHE_TTL_MS) {
-    return cached.index;
-  }
-
-  let indexData = null;
-  if (token) {
-    try {
-      const res = await getIndexJson(repo, token);
-      indexData = res.index;
-    } catch {
-      indexData = null;
-    }
-  }
-  if (!indexData) {
-    try {
-      const rawResp = await fetch(`https://raw.githubusercontent.com/${repo}/main/index.json?_t=${now}`, {
-        headers: { "User-Agent": "gensokyo-workshop-media/1.0", "Cache-Control": "no-cache" },
-      });
-      if (rawResp.ok) indexData = await rawResp.json();
-    } catch {
-      indexData = null;
-    }
-  }
-  if (indexData && Array.isArray(indexData.mods)) {
-    _indexCache.set(repo, { ts: now, index: indexData });
-    return indexData;
-  }
-  return (cached && cached.index) || { mods: [] };
 }
 
 export async function onRequestGet(context) {
@@ -63,10 +28,15 @@ export async function onRequestGet(context) {
     }
 
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getEnv(context, "GITHUB_TOKEN", "");
-    const indexData = await loadIndexCached(repo, token, nocache);
-    const mods = Array.isArray(indexData.mods) ? indexData.mods : [];
-    const mod = mods.find((m) => m.id === modId);
+    const token = getReadToken(context);
+    const idxRes = await getPublicIndexJson(repo, token, { forceRefresh: nocache });
+    let mods = Array.isArray(idxRes && idxRes.index && idxRes.index.mods) ? idxRes.index.mods : [];
+    let mod = mods.find((m) => m.id === modId);
+    if (!mod && !nocache) {
+      const freshRes = await getPublicIndexJson(repo, token, { forceRefresh: true });
+      mods = Array.isArray(freshRes && freshRes.index && freshRes.index.mods) ? freshRes.index.mods : [];
+      mod = mods.find((m) => m.id === modId);
+    }
     if (!mod) {
       return jsonResponse({ ok: false, error: `未找到 MOD: ${modId}` }, 404);
     }

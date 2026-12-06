@@ -1,5 +1,6 @@
 import { getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { checkBodySizeLimit, checkSlidingRateLimit, extractClientIp, hashClientIp } from "../../_lib/rate_limit.js";
+import { guardNotPaused } from "../../_lib/service_state.js";
 import { toggleModLike } from "../../_lib/stats.js";
 
 export function onRequestOptions() {
@@ -8,6 +9,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const pausedResp = await guardNotPaused(context);
+    if (pausedResp) return pausedResp;
     const sizeCheck = checkBodySizeLimit(context.request, 4096);
     if (!sizeCheck.ok) {
       return jsonResponse({ ok: false, error: sizeCheck.error }, sizeCheck.status);

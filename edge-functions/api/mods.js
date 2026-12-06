@@ -1,7 +1,8 @@
-import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { getCommentsMeta } from "../../_lib/comments.js";
-import { getIndexJson } from "../../_lib/github.js";
-import { aggregateReleaseDownloads, fetchCachedReleases, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
+import { getPublicIndexJson } from "../../_lib/github.js";
+import { aggregateReleaseDownloads, createEmptyStats, fetchCachedReleases, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
+import { getServiceState } from "../../_lib/service_state.js";
 import { applyPlatformViewToMod, detectClientPlatform } from "../../_lib/workshop_ops.js";
 
 export function onRequestOptions() {
@@ -14,50 +15,58 @@ function parseModTimeMs(m) {
   return Number.isFinite(ts) ? ts : 0;
 }
 
+function getEdgeCacheStore() {
+  try {
+    if (typeof caches !== "undefined" && caches && caches.default) {
+      return caches.default;
+    }
+  } catch {
+    // ignore unsupported runtimes
+  }
+  return null;
+}
+
+function buildModsEdgeCacheRequest(reqUrl, platform) {
+  const u = new URL(reqUrl.toString());
+  u.searchParams.delete("_t");
+  u.searchParams.set("_pf", platform);
+  return new Request(u.toString(), { method: "GET" });
+}
+
 export async function onRequestGet(context) {
   try {
     const reqUrl = new URL(context.request.url);
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getEnv(context, "GITHUB_TOKEN", "");
+    const token = getReadToken(context);
     const nocache = reqUrl.searchParams.get("nocache") === "1";
     const platform = detectClientPlatform(context.request, reqUrl);
 
-    const loadIndex = async () => {
-      let idx = null;
-      if (token) {
-        try {
-          const res = await getIndexJson(repo, token);
-          idx = res.index;
-        } catch {
-          idx = null;
-        }
+    const edgeCache = !nocache ? getEdgeCacheStore() : null;
+    const edgeCacheReq = edgeCache ? buildModsEdgeCacheRequest(reqUrl, platform) : null;
+    if (edgeCache && edgeCacheReq) {
+      try {
+        const hit = await edgeCache.match(edgeCacheReq);
+        if (hit) return hit;
+      } catch {
+        // ignore cache lookup failure
       }
-      if (!idx) {
-        try {
-          const rawUrl = `https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`;
-          const resp = await fetch(rawUrl, {
-            headers: {
-              "User-Agent": "gensokyo-workshop-node/1.0",
-              "Cache-Control": "no-cache",
-            },
-          });
-          if (resp.ok) idx = await resp.json();
-        } catch {
-          idx = null;
-        }
-      }
-      if (!idx || !Array.isArray(idx.mods)) {
-        return { schema_version: 1, updated_at: "", repo, mods: [] };
-      }
-      return idx;
-    };
+    }
 
-    const [data, rawReleases, statsRes, commentsMeta] = await Promise.all([
-      loadIndex(),
-      fetchCachedReleases(repo, token, { forceRefresh: nocache }),
-      getStatsJson(repo, token, { forceRefresh: nocache }),
-      getCommentsMeta(repo, token, { forceRefresh: nocache }),
-    ]);
+    const svcState = await getServiceState(context, { forceRefresh: nocache });
+    const [indexRes, rawReleases, statsRes, commentsMeta] = svcState.paused
+      ? await Promise.all([
+          getPublicIndexJson(repo, "", { forceRefresh: false }),
+          Promise.resolve([]),
+          Promise.resolve({ stats: createEmptyStats() }),
+          Promise.resolve({ mods: {} }),
+        ])
+      : await Promise.all([
+          getPublicIndexJson(repo, token, { forceRefresh: nocache }),
+          fetchCachedReleases(repo, token, { forceRefresh: nocache }).catch(() => []),
+          getStatsJson(repo, token, { forceRefresh: nocache }).catch(() => ({ stats: createEmptyStats() })),
+          getCommentsMeta(repo, token, { forceRefresh: nocache }).catch(() => ({ mods: {} })),
+        ]);
+    const data = (indexRes && indexRes.index) || { schema_version: 1, updated_at: "", repo, mods: [] };
 
     const knownIds = data.mods.map((m) => m && m.id).filter(Boolean);
     const finalReleaseDl = aggregateReleaseDownloads(rawReleases, knownIds);
@@ -111,12 +120,14 @@ export async function onRequestGet(context) {
       mods.sort((a, b) => parseModTimeMs(b) - parseModTimeMs(a));
     }
 
-    return new Response(
+    const resp = new Response(
       JSON.stringify({
         ok: true,
         repo,
         client_platform: platform,
         updated_at: data.updated_at || "",
+        service_paused: Boolean(svcState && svcState.paused),
+        pause_reason: (svcState && svcState.paused && svcState.reason) || "",
         gateway_limits: {
           max_direct_mb: 25,
           chunk_bytes: 750000,
@@ -132,10 +143,23 @@ export async function onRequestGet(context) {
         headers: corsHeaders({
           "Content-Type": "application/json; charset=utf-8",
           Vary: "User-Agent",
-          "Cache-Control": nocache ? "no-store" : "private, max-age=15",
+          "Cache-Control": nocache ? "no-store" : "public, max-age=30, s-maxage=60, stale-while-revalidate=180",
         }),
       }
     );
+    if (edgeCache && edgeCacheReq) {
+      try {
+        const putPromise = edgeCache.put(edgeCacheReq, resp.clone());
+        if (typeof context.waitUntil === "function") {
+          context.waitUntil(putPromise);
+        } else {
+          await putPromise;
+        }
+      } catch {
+        // ignore cache store failure
+      }
+    }
+    return resp;
   } catch (err) {
     const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
     return jsonResponse({ ok: false, error: (err && err.message) || String(err) }, status);

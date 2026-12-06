@@ -24,6 +24,22 @@ export function getEnv(context, key, fallback = "") {
   return fallback;
 }
 
+export function getReadToken(context) {
+  return getEnv(context, "GITHUB_READ_TOKEN", "") || getEnv(context, "GITHUB_TOKEN", "");
+}
+
+export function formatRateLimitResetHint(resetEpochSec) {
+  const sec = Number(resetEpochSec || 0);
+  if (!Number.isFinite(sec) || sec <= 0) return "";
+  const bjMs = (sec + 8 * 3600) * 1000;
+  const d = new Date(bjMs);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const hhmmss = `${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`;
+  const remainMin = Math.max(1, Math.ceil((sec * 1000 - Date.now()) / 60000));
+  return `${hhmmss}（约 ${remainMin} 分钟后）`;
+}
+
 export function timingSafeEqualStr(a, b) {
   const sa = String(a || "");
   const sb = String(b || "");

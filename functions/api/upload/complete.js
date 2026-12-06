@@ -15,6 +15,7 @@ import {
   uploadReleaseAsset,
 } from "../../../_lib/github.js";
 import { auditPckBuffer } from "../../../_lib/pck_audit.js";
+import { guardNotPaused } from "../../../_lib/service_state.js";
 import {
   makeSafeMobileAssetName,
   makeSafeReleaseAssetName,
@@ -30,6 +31,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const pausedResp = await guardNotPaused(context);
+    if (pausedResp) return pausedResp;
     const ghToken = getEnv(context, "GITHUB_TOKEN", "");
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     if (!ghToken) {

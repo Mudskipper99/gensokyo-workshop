@@ -1,5 +1,5 @@
-import { corsHeaders, getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
-import { getIndexJson } from "../../_lib/github.js";
+import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { getPublicIndexJson } from "../../_lib/github.js";
 import { detectClientPlatform, hasValidMobilePackage } from "../../_lib/workshop_ops.js";
 
 const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
@@ -12,35 +12,22 @@ export async function onRequestGet(context) {
   const reqUrl = new URL(context.request.url);
   const modId = String(reqUrl.searchParams.get("id") || "").trim();
   const wantMeta = reqUrl.searchParams.get("meta") === "1";
+  const nocache = reqUrl.searchParams.get("nocache") === "1";
   if (!modId) {
     return jsonResponse({ ok: false, error: "缺少 id 参数" }, 400);
   }
 
   const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-  const token = getEnv(context, "GITHUB_TOKEN", "");
-  let indexData = null;
-
-  if (token) {
-    try {
-      const res = await getIndexJson(repo, token);
-      indexData = res.index;
-    } catch {
-      indexData = null;
-    }
-  }
-  if (!indexData) {
-    try {
-      const rawResp = await fetch(`https://raw.githubusercontent.com/${repo}/main/index.json?_t=${Date.now()}`, {
-        headers: { "User-Agent": "gensokyo-workshop-dl/1.0" },
-      });
-      if (rawResp.ok) indexData = await rawResp.json();
-    } catch {
-      indexData = null;
-    }
-  }
+  const token = getReadToken(context);
+  const res = await getPublicIndexJson(repo, token, { forceRefresh: nocache });
+  const indexData = res && res.index;
 
   const mods = (indexData && indexData.mods) || [];
-  const mod = mods.find((m) => m.id === modId);
+  let mod = mods.find((m) => m.id === modId);
+  if (!mod && !nocache) {
+    const freshRes = await getPublicIndexJson(repo, token, { forceRefresh: true });
+    mod = ((freshRes && freshRes.index && freshRes.index.mods) || []).find((m) => m.id === modId);
+  }
   if (!mod) {
     return jsonResponse({ ok: false, error: `未找到 MOD: ${modId}` }, 404);
   }
@@ -75,7 +62,10 @@ export async function onRequestGet(context) {
         mirrors,
       },
       200,
-      { Vary: "User-Agent" }
+      {
+        Vary: "User-Agent",
+        "Cache-Control": nocache ? "no-store" : "public, max-age=30, s-maxage=60",
+      }
     );
   }
 
@@ -91,7 +81,7 @@ export async function onRequestGet(context) {
       Location: redirectTarget,
       "X-Mod-Variant": activeVariant,
       Vary: "User-Agent",
-      "Cache-Control": "private, max-age=60",
+      "Cache-Control": nocache ? "no-store" : "public, max-age=60, s-maxage=120",
     }),
   });
 }

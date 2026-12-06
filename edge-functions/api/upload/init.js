@@ -11,6 +11,7 @@ import {
   verifyModCredential,
 } from "../../../_lib/auth.js";
 import { createDraftRelease, deleteGitTag, deleteRelease, getIndexJson, uploadReleaseAsset } from "../../../_lib/github.js";
+import { guardNotPaused } from "../../../_lib/service_state.js";
 import { normalizeDependencies, publishSubmissionRelease } from "../../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
@@ -39,6 +40,8 @@ export function onRequestOptions() {
 }
 
 export async function onRequestPost(context) {
+  const pausedResp = await guardNotPaused(context);
+  if (pausedResp) return pausedResp;
   const token = getEnv(context, "GITHUB_TOKEN", "");
   const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
   let draftRelease = null;

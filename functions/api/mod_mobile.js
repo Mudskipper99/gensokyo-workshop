@@ -25,6 +25,7 @@ import {
 } from "../../_lib/github.js";
 import { extractReleaseTagFromMod } from "../../_lib/media.js";
 import { auditPckBuffer } from "../../_lib/pck_audit.js";
+import { guardNotPaused } from "../../_lib/service_state.js";
 import {
   buildMobilePackageRecord,
   isMobilePckAssetName,
@@ -54,6 +55,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const pausedResp = await guardNotPaused(context);
+    if (pausedResp) return pausedResp;
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     if (!token) {

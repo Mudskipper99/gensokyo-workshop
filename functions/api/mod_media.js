@@ -21,6 +21,7 @@ import {
   validateCoverBuffer,
   validateManualBuffer,
 } from "../../_lib/media.js";
+import { guardNotPaused } from "../../_lib/service_state.js";
 
 function sanitizeTagPart(str) {
   return String(str || "")
@@ -35,6 +36,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
+    const pausedResp = await guardNotPaused(context);
+    if (pausedResp) return pausedResp;
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     if (!token) {

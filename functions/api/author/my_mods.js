@@ -1,12 +1,13 @@
 import {
   deriveAuthorKeyHash,
   getEnv,
+  getReadToken,
   jsonResponse,
   optionsResponse,
   timingSafeEqualStr,
   validateAuthorCredentials,
 } from "../../../_lib/auth.js";
-import { getIndexJson } from "../../../_lib/github.js";
+import { getPublicIndexJson } from "../../../_lib/github.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -14,11 +15,8 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
-    const token = getEnv(context, "GITHUB_TOKEN", "");
+    const readToken = getReadToken(context);
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    if (!token) {
-      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
-    }
 
     let body;
     try {
@@ -33,7 +31,7 @@ export async function onRequestPost(context) {
     }
 
     const targetHash = deriveAuthorKeyHash(cred.authorId, cred.masterKey);
-    const { index } = await getIndexJson(repo, token);
+    const { index } = await getPublicIndexJson(repo, readToken, { forceRefresh: Boolean(body.nocache) });
     const mods = Array.isArray(index && index.mods) ? index.mods : [];
 
     const matched = mods

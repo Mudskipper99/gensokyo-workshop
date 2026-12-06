@@ -1,5 +1,5 @@
 import { base64ToUtf8 } from "./bytes.js";
-import { sha256Hex } from "./auth.js";
+import { formatRateLimitResetHint, sha256Hex } from "./auth.js";
 import { readLatestJsonAsset, writeVersionedJsonAsset } from "./data_store.js";
 
 const API_BASE = "https://api.github.com";
@@ -7,11 +7,12 @@ export const STATS_BRANCH = "workshop-stats";
 export const STATS_FILE = "stats.json";
 export const STATS_ASSET_PREFIX = "stats";
 
-const RELEASE_DL_TTL_MS = 180 * 1000;
-const STATS_CACHE_TTL_MS = 10 * 1000;
+const RELEASE_DL_TTL_MS = 10 * 60 * 1000;
+const STATS_CACHE_TTL_MS = 60 * 1000;
 
 const _releaseDlCache = new Map(); // repo -> { ts, releases }
 const _statsCache = new Map(); // repo -> { ts, stats }
+const _releaseDlInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
 
 function ghHeaders(token, extra = {}) {
   const h = {
@@ -47,10 +48,24 @@ async function ghJson(url, token, options = {}, timeoutMs = 12000) {
     data = { raw: text };
   }
   if (!resp.ok) {
-    const msg = (data && data.message) || text || `HTTP ${resp.status}`;
-    const err = new Error(`GitHub API ${resp.status}: ${msg}`);
+    const rawMsg = (data && data.message) || text || `HTTP ${resp.status}`;
+    const rlRemaining = resp.headers && resp.headers.get ? resp.headers.get("x-ratelimit-remaining") : null;
+    const isRateLimited = resp.status === 403 && (rlRemaining === "0" || /rate limit/i.test(rawMsg));
+    const resetSec = Number((resp.headers && resp.headers.get && resp.headers.get("x-ratelimit-reset")) || 0);
+    let errMsg = `GitHub API ${resp.status}: ${rawMsg}`;
+    if (isRateLimited) {
+      const hint = formatRateLimitResetHint(resetSec);
+      errMsg = hint
+        ? `GitHub API 限流 (403)：当前每小时额度已用尽，预计北京时间 ${hint} 自动恢复，请稍后再试`
+        : "GitHub API 限流 (403)：当前每小时额度已用尽，请稍后再试";
+    }
+    const err = new Error(errMsg);
     err.status = resp.status;
     err.data = data;
+    if (isRateLimited) {
+      err.rateLimited = true;
+      err.rateLimitReset = resetSec;
+    }
     throw err;
   }
   return data;
@@ -158,42 +173,44 @@ export async function fetchCachedReleases(repo, token, { forceRefresh = false } 
     return cached.releases;
   }
 
-  try {
-    const fetchPage = async (page) => {
-      const items = await ghJson(
-        `${API_BASE}/repos/${repo}/releases?per_page=100&page=${page}`,
-        token,
-        {},
-        7500
-      );
-      return Array.isArray(items) ? items : [];
-    };
+  const inflightKey = `${repo}::${forceRefresh ? "1" : "0"}`;
+  if (_releaseDlInflight.has(inflightKey)) {
+    return await _releaseDlInflight.get(inflightKey);
+  }
 
-    const [p1, p2] = await Promise.all([
-      fetchPage(1),
-      fetchPage(2).catch(() => []),
-    ]);
-    const allReleases = p1.length < 100 ? [...p1] : [...p1, ...p2];
+  const job = (async () => {
+    try {
+      const fetchPage = async (page) => {
+        const items = await ghJson(
+          `${API_BASE}/repos/${repo}/releases?per_page=100&page=${page}`,
+          token,
+          {},
+          7500
+        );
+        return Array.isArray(items) ? items : [];
+      };
 
-    if (p1.length === 100 && p2.length === 100) {
-      const [p3, p4] = await Promise.all([
-        fetchPage(3).catch(() => []),
-        fetchPage(4).catch(() => []),
-      ]);
-      allReleases.push(...p3, ...p4);
-      if (p4.length === 100) {
-        const [p5, p6] = await Promise.all([
-          fetchPage(5).catch(() => []),
-          fetchPage(6).catch(() => []),
-        ]);
-        allReleases.push(...p5, ...p6);
+      const allReleases = [];
+      for (let page = 1; page <= 6; page += 1) {
+        const pageItems = page === 1 ? await fetchPage(page) : await fetchPage(page).catch(() => []);
+        allReleases.push(...pageItems);
+        if (pageItems.length < 100) {
+          break;
+        }
       }
-    }
 
-    _releaseDlCache.set(repo, { ts: Date.now(), releases: allReleases });
-    return allReleases;
-  } catch {
-    return cached && Array.isArray(cached.releases) ? cached.releases : [];
+      _releaseDlCache.set(repo, { ts: Date.now(), releases: allReleases });
+      return allReleases;
+    } catch {
+      return cached && Array.isArray(cached.releases) ? cached.releases : [];
+    }
+  })();
+
+  _releaseDlInflight.set(inflightKey, job);
+  try {
+    return await job;
+  } finally {
+    _releaseDlInflight.delete(inflightKey);
   }
 }
 
@@ -387,4 +404,5 @@ export function mergeStatsIntoMods(mods, releaseDownloads = {}, stats = null) {
 export function clearStatsCachesForTest() {
   _releaseDlCache.clear();
   _statsCache.clear();
+  _releaseDlInflight.clear();
 }

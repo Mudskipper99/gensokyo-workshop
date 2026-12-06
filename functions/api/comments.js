@@ -2,6 +2,7 @@ import {
   checkAdminSecret,
   deriveAuthorKeyHash,
   getEnv,
+  getReadToken,
   jsonResponse,
   optionsResponse,
   timingSafeEqualStr,
@@ -16,7 +17,7 @@ import {
   pinModComment,
   toggleModCommentsEnabled,
 } from "../../_lib/comments.js";
-import { getIndexJson } from "../../_lib/github.js";
+import { getPublicIndexJson } from "../../_lib/github.js";
 import { getExtraBlockWords } from "../../_lib/moderation.js";
 import {
   checkBodySizeLimit,
@@ -26,6 +27,7 @@ import {
   hashClientIp,
   recordAbuseStrike,
 } from "../../_lib/rate_limit.js";
+import { guardNotPaused } from "../../_lib/service_state.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -55,7 +57,7 @@ export async function onRequestGet(context) {
     }
 
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getEnv(context, "GITHUB_TOKEN", "");
+    const token = getReadToken(context);
     const fallbackIp = getClientIp(context.request);
 
     const res = await getModComments(repo, token, modId, {
@@ -63,7 +65,11 @@ export async function onRequestGet(context) {
       fallbackIp,
       forceRefresh: nocache,
     });
-    return jsonResponse({ ok: true, ...res });
+    const cacheHeader =
+      !nocache && !clientId
+        ? "public, max-age=15, s-maxage=30, stale-while-revalidate=60"
+        : "no-store";
+    return jsonResponse({ ok: true, ...res }, 200, { "Cache-Control": cacheHeader });
   } catch (err) {
     const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
     return jsonResponse({ ok: false, error: (err && err.message) || String(err) }, status);
@@ -74,6 +80,10 @@ export async function onRequestPost(context) {
   let reqIpHash = "";
   let isPlayerWriteAction = false;
   try {
+    if (!checkAdminSecret(context).ok) {
+      const pausedResp = await guardNotPaused(context);
+      if (pausedResp) return pausedResp;
+    }
     const sizeCheck = checkBodySizeLimit(context.request, 8192);
     if (!sizeCheck.ok) {
       return jsonResponse({ ok: false, error: sizeCheck.error }, sizeCheck.status);
@@ -81,9 +91,20 @@ export async function onRequestPost(context) {
 
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getEnv(context, "GITHUB_TOKEN", "");
+    const readToken = getReadToken(context);
     if (!token) {
       return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN，暂无法操作评论区" }, 500);
     }
+
+    const loadModOrIndex = async (targetModId) => {
+      const { index } = await getPublicIndexJson(repo, readToken);
+      let mods = Array.isArray(index && index.mods) ? index.mods : [];
+      if (targetModId && !mods.find((m) => m.id === targetModId)) {
+        const fresh = await getPublicIndexJson(repo, readToken, { forceRefresh: true });
+        mods = Array.isArray(fresh && fresh.index && fresh.index.mods) ? fresh.index.mods : mods;
+      }
+      return mods;
+    };
 
     const body = await context.request.json().catch(() => null);
     if (!body || typeof body !== "object") {
@@ -127,8 +148,8 @@ export async function onRequestPost(context) {
 
     if (action === "create") {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
-      const { index } = await getIndexJson(repo, token);
-      const existing = (index.mods || []).find((m) => m.id === modId);
+      const mods = await loadModOrIndex(modId);
+      const existing = mods.find((m) => m.id === modId);
       if (!existing) {
         return jsonResponse({ ok: false, error: `未找到已上架的 MOD: ${modId}` }, 404);
       }
@@ -158,8 +179,7 @@ export async function onRequestPost(context) {
     }
 
     if (action === "author_list") {
-      const { index } = await getIndexJson(repo, token);
-      const mods = Array.isArray(index && index.mods) ? index.mods : [];
+      const mods = await loadModOrIndex(modId);
 
       if (modId) {
         const targetMod = mods.find((m) => m.id === modId);
@@ -209,8 +229,8 @@ export async function onRequestPost(context) {
 
     if (["author_reply", "author_delete", "author_pin", "author_toggle"].includes(action)) {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
-      const { index } = await getIndexJson(repo, token);
-      const targetMod = (index.mods || []).find((m) => m.id === modId);
+      const mods = await loadModOrIndex(modId);
+      const targetMod = mods.find((m) => m.id === modId);
       if (!targetMod) {
         return jsonResponse({ ok: false, error: `未找到已上架的 MOD: ${modId}` }, 404);
       }

@@ -10,7 +10,7 @@ import {
   updateRelease,
   uploadReleaseAsset,
 } from "../../../_lib/github.js";
-import { readFrameworkManifest } from "../framework/update.js";
+import { clearFrameworkManifestCacheForTest, readFrameworkManifest } from "../framework/update.js";
 
 const API_BASE = "https://api.github.com";
 const CHUNK_BYTES = 750000;
@@ -75,7 +75,7 @@ async function publishManifestAndRespond(repo, token, { version, changelog, asse
     published_at: new Date().toISOString(),
   };
 
-  const { sha: existingSha } = await readFrameworkManifest(repo, token);
+  const { sha: existingSha } = await readFrameworkManifest(repo, token, { requireSha: true, forceRefresh: true });
   const putBody = {
     message: `Release framework hotfix ${version}`,
     content: utf8ToBase64(JSON.stringify(nextManifest, null, 2) + "\n"),
@@ -99,6 +99,7 @@ async function publishManifestAndRespond(repo, token, { version, changelog, asse
     throw new Error(`写入 framework_update.json 失败: HTTP ${putResp.status} ${errTxt}`);
   }
 
+  clearFrameworkManifestCacheForTest();
   return jsonResponse({
     ok: true,
     manifest: nextManifest,
