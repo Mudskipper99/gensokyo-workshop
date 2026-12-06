@@ -1,8 +1,64 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:11:13.636Z",
+  "updated_at": "2026-12-06T12:16:00.842Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-jwyq4w",
+      "title": "东方沙盒_病娇拘禁DLC",
+      "version": "v1.11",
+      "author": "目尘Edakllis",
+      "category": "gameplay",
+      "description": "注意：本模组是他人扩充版DLC，必须依赖原版模组运行！！！（原作者：A）\n本次更新内容：\n1.将独立的模组改成需要依赖原版的DLC。\n2.修复了现身阶段没有立绘的问题。\n3.尽量调整了尾随打晕的拘禁剧情演出。\n4.修复了尾随不生效的问题。",
+      "changelog": "",
+      "filename": "东方沙盒_病娇DLC_v1.11_强制现身上账.pck",
+      "size": 40126,
+      "sha256": "522f352398a885b14685cc6b3a323b9f872bba7451ef4dbfada53b87a04e3304",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jwyq4w-v1.11-t21he/mod-jwyq4w.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jwyq4w-v1.11-t21he",
+      "release_tag": "mod-mod-jwyq4w-v1.11-t21he",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "YandereDLC.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "mod-nzrmnw",
+          "title": "已适配最新本体1.2.4 病娇拘禁MOD_测试版",
+          "autoloads": [
+            "YandereModUI.gd"
+          ],
+          "required": true,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "c10a28130dc198f9d0e76def3ada745b9940f0bb9a9726d0e9d0287df0794a2f",
+      "key_scheme": "author_v2",
+      "author_id": "目尘Edakllis",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-05T13:18:59.518Z",
+      "updated_at": "2026-12-06T12:15:58.663Z"
+    },
     {
       "id": "mod-ncipzg",
       "title": "东方沙盒_合欢宗MOD",
@@ -837,50 +893,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T07:50:58.697Z",
       "updated_at": "2026-12-05T15:30:44.075Z"
-    },
-    {
-      "id": "mod-jwyq4w",
-      "title": "东方沙盒_病娇拘禁MOD（目尘改版）",
-      "version": "v1.8",
-      "author": "目尘",
-      "category": "gameplay",
-      "description": "注意：本模组是他人改进版，并非完全原创！！！（原作者：A）\n本次更新内容：\n1.修复尾随完全失效的 bug。\n2.尾随改成概率触发。\n3.独处反锁只在角色私室触发，公共场合独处不再反锁。\n4.优化拘禁剧情演出。\n5.增加一条减少执念值的方式。\n6.喝药后调整为强制拘禁。",
-      "changelog": "",
-      "filename": "东方沙盒_病娇拘禁MOD_v1.8_尾随累积.pck",
-      "size": 191177,
-      "sha256": "76c0c2c373f02dd402ef2e284e5199ffda801eb543e98e7af0f5c184f661157c",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jwyq4w-v1.8-fvc8j/mod-jwyq4w.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jwyq4w-v1.8-fvc8j",
-      "release_tag": "mod-mod-jwyq4w-v1.8-fvc8j",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "YandereModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "c10a28130dc198f9d0e76def3ada745b9940f0bb9a9726d0e9d0287df0794a2f",
-      "key_scheme": "author_v2",
-      "author_id": "目尘Edakllis",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-05T13:18:59.518Z",
-      "updated_at": "2026-12-06T12:11:13.636Z"
     },
     {
       "id": "mod-pfryq",
