@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T13:46:24.286Z",
+  "updated_at": "2026-12-06T13:46:43.633Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T08:54:33.567Z",
-      "updated_at": "2026-12-06T13:46:24.286Z"
+      "updated_at": "2026-12-06T13:46:43.633Z"
     },
     {
       "id": "mod-ncipzg",
