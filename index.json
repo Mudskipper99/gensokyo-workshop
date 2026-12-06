@@ -1,8 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T06:15:16.807Z",
+  "updated_at": "2026-12-06T06:17:48.084Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-pc-esoqxq",
+      "title": "东方沙盒_帕秋莉书库MOD",
+      "version": "v1.6",
+      "author": "弹涂",
+      "category": "utility",
+      "description": "《帕秋莉书库》v1.6（PC版）\n游戏内按 F7 一键打开面板（也支持右侧按钮或 F12 绘卷菜单打开）\n\n【这个 MOD 是干嘛的？】\n装的 MOD 多了之后，经常会遇到：不知道每轮到底给 AI 发了多少字、两个 MOD 的要求互相打架导致 AI 乱写、某条规矩看着不顺眼想删掉、或者想导入自己的世界书/文风预设。\n《帕秋莉书库》把这些事集中到一个可视化面板里解决，全过程纯本地处理，不修改任何其他 MOD 的原文件，随时可以恢复原样。\n\n【主要功能】\n1. 管理已装 MOD 的提示词\n自动扫描本地已装 MOD 发给 AI 的规则，清楚区分“当前这一轮真的在生效的”和“还没触发、实际占 0 字的”内容。如果多个 MOD 设定打架，顶部会直接提示是哪几条冲突；还可以打开弹窗拖动卡片排优先级，或者给单条规则直接开关、修改内容、限定只在特定时段/地点/好感下生效。\n\n2. 管理自己的世界书和文风预设\n支持导入自备的 JSON 世界书（兼容常见的酒馆世界书）和 TXT 预设，也可以随手写几句个人常驻要求。支持切换省流版/完整版、设置每轮最多加多少字、开启防后期角色剧透，防止提示词越叠越长。\n\n3. 独立的“净化与融合”工作台\n可以把书库预设或者其他已装 MOD 的提示词放进左右两栏对照查看，不喜欢的句子直接点屏蔽或就地修改，也支持按关键词批量删行、去词或替换，右侧实时预览合成结果，不额外消耗 AI 额度。\n\n4. 模拟预览与防截断检查\n随便输入一句你想做的行动，点“模拟预览”就能看到这一轮最终会发给 AI 的全部规则；点“谁最占字数”可以一眼找出最费字数的来源，并给出建议输出上限参考，帮助减少大场面下 AI 回复突然截断或报错的情况。\n\n 压缩包内已自带详细的《帕秋莉书库》v1.3 详细使用教程 PDF，新手照着看一遍就能轻松上手。",
+      "changelog": "添加手机版",
+      "filename": "东方沙盒_帕秋莉书库MOD_v1.6.pck",
+      "size": 691812,
+      "sha256": "60c6daad9780408d45a1cc101ce41f63c0a6a59332ee0c5fa6febbaa857d579c",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-g9cgd/mod-pc-esoqxq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v1.6-g9cgd",
+      "release_tag": "mod-mod-pc-esoqxq-v1.6-g9cgd",
+      "media_release_tag": "mod-mod-pc-esoqxq-v1.4-4n6pf",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.4-4n6pf/cover_a5ifzl8q1.webp",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-prk02/manual_apr833bmq.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "《帕秋莉书库》v1.6_详细使用教程.pdf",
+      "manual_size": 2865178,
+      "mobile_package": {
+        "filename": "东方沙盒_帕秋莉书库MOD_手机特供版_v1.6.pck",
+        "asset_name": "mobile__mod-pc-esoqxq_9acd.pck",
+        "size": 689952,
+        "sha256": "c987a5e6f75783440122e117c57a449d5dd980630d113ba241463754a0169b2d",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-g9cgd/mobile__mod-pc-esoqxq_9acd.pck",
+        "release_tag": "mod-mod-pc-esoqxq-v1.6-g9cgd",
+        "autoloads": [
+          "帕秋莉书库.gd"
+        ],
+        "security_level": "danger",
+        "security_badge": "🔴 高危预警·需严审",
+        "zero_network": false,
+        "capabilities": [
+          "纯明文源码",
+          "零联网",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+        "updated_at": "2026-12-06T06:17:46.523Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "帕秋莉书库.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-12-02T07:00:32.529Z",
+      "updated_at": "2026-12-06T06:17:43.937Z"
+    },
     {
       "id": "mod-w4cohq",
       "title": "魔法MOD",
@@ -247,50 +313,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T08:46:06.114Z",
       "updated_at": "2026-12-05T18:09:05.602Z"
-    },
-    {
-      "id": "mod-pc-esoqxq",
-      "title": "东方沙盒_帕秋莉书库MOD",
-      "version": "v1.6",
-      "author": "弹涂",
-      "category": "utility",
-      "description": "《帕秋莉书库》v1.6（PC版）\n游戏内按 F7 一键打开面板（也支持右侧按钮或 F12 绘卷菜单打开）\n\n【这个 MOD 是干嘛的？】\n装的 MOD 多了之后，经常会遇到：不知道每轮到底给 AI 发了多少字、两个 MOD 的要求互相打架导致 AI 乱写、某条规矩看着不顺眼想删掉、或者想导入自己的世界书/文风预设。\n《帕秋莉书库》把这些事集中到一个可视化面板里解决，全过程纯本地处理，不修改任何其他 MOD 的原文件，随时可以恢复原样。\n\n【主要功能】\n1. 管理已装 MOD 的提示词\n自动扫描本地已装 MOD 发给 AI 的规则，清楚区分“当前这一轮真的在生效的”和“还没触发、实际占 0 字的”内容。如果多个 MOD 设定打架，顶部会直接提示是哪几条冲突；还可以打开弹窗拖动卡片排优先级，或者给单条规则直接开关、修改内容、限定只在特定时段/地点/好感下生效。\n\n2. 管理自己的世界书和文风预设\n支持导入自备的 JSON 世界书（兼容常见的酒馆世界书）和 TXT 预设，也可以随手写几句个人常驻要求。支持切换省流版/完整版、设置每轮最多加多少字、开启防后期角色剧透，防止提示词越叠越长。\n\n3. 独立的“净化与融合”工作台\n可以把书库预设或者其他已装 MOD 的提示词放进左右两栏对照查看，不喜欢的句子直接点屏蔽或就地修改，也支持按关键词批量删行、去词或替换，右侧实时预览合成结果，不额外消耗 AI 额度。\n\n4. 模拟预览与防截断检查\n随便输入一句你想做的行动，点“模拟预览”就能看到这一轮最终会发给 AI 的全部规则；点“谁最占字数”可以一眼找出最费字数的来源，并给出建议输出上限参考，帮助减少大场面下 AI 回复突然截断或报错的情况。\n\n 压缩包内已自带详细的《帕秋莉书库》v1.3 详细使用教程 PDF，新手照着看一遍就能轻松上手。",
-      "changelog": "",
-      "filename": "东方沙盒_帕秋莉书库MOD_v1.6.pck",
-      "size": 691812,
-      "sha256": "60c6daad9780408d45a1cc101ce41f63c0a6a59332ee0c5fa6febbaa857d579c",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-prk02/mod-pc-esoqxq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v1.6-prk02",
-      "release_tag": "mod-mod-pc-esoqxq-v1.6-prk02",
-      "media_release_tag": "mod-mod-pc-esoqxq-v1.4-4n6pf",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.4-4n6pf/cover_a5ifzl8q1.webp",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-prk02/manual_apr833bmq.pdf",
-      "manual_type": "pdf",
-      "manual_filename": "《帕秋莉书库》v1.6_详细使用教程.pdf",
-      "manual_size": 2865178,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "帕秋莉书库.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
-      "key_scheme": "author_v2",
-      "author_id": "弹涂",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-12-02T07:00:32.529Z",
-      "updated_at": "2026-12-05T17:56:04.005Z"
     },
     {
       "id": "zz-fw-8wwx2q",
