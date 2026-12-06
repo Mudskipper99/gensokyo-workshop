@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T05:33:15.472Z",
+  "updated_at": "2026-12-06T05:33:52.840Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-w4cohq",
       "title": "魔法MOD",
-      "version": "v1.0",
+      "version": "v1.3",
       "author": "Tarmer",
       "category": "gameplay",
       "description": "觉得魔法的存在感略显薄弱？试试自定义魔法吧！主要提供了数个固定的魔法以及自由创造魔法的能力，只要灵魔大于等于30即可完全启用本MOD！\n现已加入快速刷取灵魔的魔法“冥想”，仅需5灵魔等级以及任意一位魔法使（魔理沙，帕秋莉，爱丽丝）至少5点好感度即可远程学习，使用后花费一小时可直接获取4灵魔经验，助你快速抵达30级灵魔等级从而完全启用本MOD！\n注：突破灵魔29级瓶颈可以找博丽灵梦、雾雨魔理沙、帕秋莉（好感度需≥25）、爱丽丝、铃仙、八意永琳、蓬莱山辉夜这些角色进行突破，必须当面请教才能突破。\nv1.3更新部分：\n稍微更新了一些无法在对话中使用魔法的情况（可能还是会有用不出来的情况，但是完全不做对话限制会导致检测到关键词就直接无视情况自动发动魔法，很抱歉为大家带来不够好的体验）",
@@ -15,9 +15,9 @@
       "size": 203353,
       "sha256": "3a48885f6bfad51ccc288900607a4a1a9fbed591020e9b156c8e0988f202d39c",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-w4cohq-v1.0-eo28u/mod-w4cohq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-w4cohq-v1.0-eo28u",
-      "release_tag": "mod-mod-w4cohq-v1.0-eo28u",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-w4cohq-v1.3-eouq1/mod-w4cohq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-w4cohq-v1.3-eouq1",
+      "release_tag": "mod-mod-w4cohq-v1.3-eouq1",
       "media_release_tag": "mod-mod-w4cohq-v1.0-c262s",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-w4cohq-v1.0-c262s/cover_ac0vpf03s.png",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-05T11:30:57.629Z",
-      "updated_at": "2026-12-06T05:33:11.024Z"
+      "updated_at": "2026-12-06T05:33:48.328Z"
     },
     {
       "id": "ai-mod-nxjafg",
