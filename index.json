@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T05:33:52.840Z",
+  "updated_at": "2026-12-06T06:15:16.807Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -497,49 +497,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-02T07:50:58.697Z",
       "updated_at": "2026-12-05T15:30:44.075Z"
-    },
-    {
-      "id": "mod-62a2ja",
-      "title": "（手机版）东方沙盒_帕秋莉书库MOD",
-      "version": "v1.5",
-      "author": "弹涂",
-      "category": "gameplay",
-      "description": "帕秋莉书库的手机版，详细介绍见电脑版",
-      "changelog": "",
-      "filename": "东方沙盒_帕秋莉书库MOD_手机特供版_v1.5.pck",
-      "size": 635024,
-      "sha256": "907ad8bd2eb1761dc79a0ecf88b983ca75dfb486679976826fe07b2c48bf52bd",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-62a2ja-v1.5-fz9wk/mod-62a2ja.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-62a2ja-v1.5-fz9wk",
-      "release_tag": "mod-mod-62a2ja-v1.5-fz9wk",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "帕秋莉书库.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
-      "key_scheme": "author_v2",
-      "author_id": "弹涂",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-12-05T13:21:59.300Z",
-      "updated_at": "2026-12-05T13:22:07.835Z"
     },
     {
       "id": "mod-jwyq4w",
