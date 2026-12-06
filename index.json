@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T06:17:48.084Z",
+  "updated_at": "2026-12-06T06:18:58.233Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -246,8 +246,28 @@
       "manual_type": "",
       "manual_filename": "",
       "manual_size": 0,
-      "mobile_package": null,
-      "dual_platform": false,
+      "mobile_package": {
+        "filename": "东方沙盒_悬浮窗一键收纳MOD_v1.4.pck",
+        "asset_name": "mobile__mod-ae4fgg_autx.pck",
+        "size": 110128,
+        "sha256": "974048513cf23912f71115987e787f168f4d09723f758deda44c6fe58f4179ab",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ae4fgg-v1.4-tgz7l/mobile__mod-ae4fgg_autx.pck",
+        "release_tag": "mod-mod-ae4fgg-v1.4-tgz7l",
+        "autoloads": [
+          "FloatDockTrayUI.gd"
+        ],
+        "security_level": "safe",
+        "security_badge": "🟢 零联网绿标",
+        "zero_network": true,
+        "capabilities": [
+          "纯明文源码",
+          "零联网",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+        "updated_at": "2026-12-06T06:18:56.780Z"
+      },
+      "dual_platform": true,
       "godot_version": "4.7.2",
       "autoloads": [
         "FloatDockTrayUI.gd"
@@ -267,7 +287,7 @@
       "author_id": "弹涂",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-05T17:38:37.227Z",
-      "updated_at": "2026-12-05T19:39:48.908Z"
+      "updated_at": "2026-12-06T06:18:58.233Z"
     },
     {
       "id": "mod-zyeyng",
