@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T11:46:28.932Z",
+  "updated_at": "2026-12-06T12:01:52.732Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -875,12 +875,12 @@
         "核心脚本Hook"
       ],
       "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "2787dd2f34699285426afc5e53f47c3c2b1d45d0474ec05705e5ffd4f534e3b7",
-      "key_scheme": "legacy",
-      "author_id": "",
+      "update_key_hash": "c10a28130dc198f9d0e76def3ada745b9940f0bb9a9726d0e9d0287df0794a2f",
+      "key_scheme": "author_v2",
+      "author_id": "目尘Edakllis",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-05T13:18:59.518Z",
-      "updated_at": "2026-12-05T13:19:04.680Z"
+      "updated_at": "2026-12-06T12:01:51.911Z"
     },
     {
       "id": "mod-pfryq",
