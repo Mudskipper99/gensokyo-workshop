@@ -1,5 +1,7 @@
 import { checkAdminSecret, getEnv, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
+import { getPublicIndexJson } from "../../../_lib/github.js";
 import { getServiceState, setServiceState } from "../../../_lib/service_state.js";
+import { syncReleaseDownloadsSnapshot } from "../../../_lib/stats.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -28,6 +30,17 @@ export async function onRequestPost(context) {
     const body = await context.request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return jsonResponse({ ok: false, error: "请求体必须是合法 JSON" }, 400);
+    }
+    if (String(body.action || "").trim().toLowerCase() === "sync_downloads") {
+      const idxRes = await getPublicIndexJson(repo, token, { forceRefresh: true });
+      const knownIds = ((idxRes && idxRes.index && idxRes.index.mods) || []).map((m) => m && m.id).filter(Boolean);
+      const synced = await syncReleaseDownloadsSnapshot(repo, token, knownIds);
+      return jsonResponse({
+        ok: true,
+        action: "sync_downloads",
+        ...synced,
+        message: `已刷新全站下载量快照（覆盖 ${Object.keys(synced.counts || {}).length} 款 MOD）`,
+      });
     }
     const saved = await setServiceState(repo, token, {
       paused: Boolean(body.paused),

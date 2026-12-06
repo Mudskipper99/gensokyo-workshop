@@ -12,11 +12,14 @@ export const DATA_RELEASE_TAG = "workshop-data-v1";
 
 const RELEASE_META_TTL_MS = 120 * 1000;
 const ASSET_READ_TTL_MS = 60 * 1000;
+const PUBLIC_ASSETS_TTL_MS = 60 * 1000;
 
 const _releaseCache = new Map(); // repo -> { ts, release }
 const _assetCache = new Map(); // `${repo}::${prefix}` -> { ts, data, assetName, assetId, exists }
+const _publicAssetsCache = new Map(); // repo -> { ts, assets }
 const _releaseInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
 const _assetInflight = new Map(); // `${repo}::${prefix}::${forceRefresh}` -> Promise
+const _publicAssetsInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
 
 function sanitizePrefix(prefix) {
   return String(prefix || "").trim().replace(/[^A-Za-z0-9._-]+/g, "_");
@@ -144,6 +147,83 @@ async function _fetchAssetTextPublic(browserDownloadUrl, timeoutMs = 10000) {
   return await resp.text();
 }
 
+export function parseExpandedAssetsHtml(repo, tagName, html) {
+  const cleanTag = String(tagName || DATA_RELEASE_TAG).trim();
+  const escapedRepo = escapeRegExp(String(repo || "").trim());
+  const escapedTag = escapeRegExp(cleanTag);
+  const rx = new RegExp(`/${escapedRepo}/releases/download/${escapedTag}/([^"'?#\\s<>]+)`, "gi");
+  const seen = new Set();
+  const out = [];
+  let match = null;
+  while ((match = rx.exec(String(html || ""))) !== null) {
+    const rawFile = String(match[1] || "").trim();
+    if (!rawFile) continue;
+    let decodedName = rawFile;
+    try {
+      decodedName = decodeURIComponent(rawFile);
+    } catch {
+      decodedName = rawFile;
+    }
+    if (seen.has(decodedName)) continue;
+    seen.add(decodedName);
+    out.push({
+      id: 0,
+      name: decodedName,
+      browser_download_url: `https://github.com/${repo}/releases/download/${encodeURIComponent(cleanTag)}/${rawFile}`,
+    });
+  }
+  return out;
+}
+
+export async function fetchPublicDataAssets(repo, { forceRefresh = false, timeoutMs = 8000 } = {}) {
+  const now = Date.now();
+  const cached = _publicAssetsCache.get(repo);
+  if (!forceRefresh && cached && now - cached.ts < PUBLIC_ASSETS_TTL_MS && Array.isArray(cached.assets)) {
+    return { ok: true, assets: cached.assets };
+  }
+
+  const inflightKey = `${repo}::${forceRefresh ? "1" : "0"}`;
+  if (_publicAssetsInflight.has(inflightKey)) {
+    return await _publicAssetsInflight.get(inflightKey);
+  }
+
+  const job = (async () => {
+    try {
+      const sig =
+        timeoutMs > 0 && typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+          ? AbortSignal.timeout(timeoutMs)
+          : undefined;
+      const baseUrl = `https://github.com/${repo}/releases/expanded_assets/${encodeURIComponent(DATA_RELEASE_TAG)}`;
+      const url = forceRefresh ? `${baseUrl}?_t=${Date.now()}` : baseUrl;
+      const resp = await fetch(url, {
+        method: "GET",
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; gensokyo-workshop-data/1.0)" },
+        ...(sig ? { signal: sig } : {}),
+      });
+      if (resp.status === 404) {
+        _publicAssetsCache.set(repo, { ts: Date.now(), assets: [] });
+        return { ok: true, assets: [] };
+      }
+      if (!resp.ok) {
+        return cached ? { ok: true, assets: cached.assets } : { ok: false, assets: [] };
+      }
+      const html = await resp.text();
+      const assets = parseExpandedAssetsHtml(repo, DATA_RELEASE_TAG, html);
+      _publicAssetsCache.set(repo, { ts: Date.now(), assets });
+      return { ok: true, assets };
+    } catch {
+      return cached ? { ok: true, assets: cached.assets } : { ok: false, assets: [] };
+    }
+  })();
+
+  _publicAssetsInflight.set(inflightKey, job);
+  try {
+    return await job;
+  } finally {
+    _publicAssetsInflight.delete(inflightKey);
+  }
+}
+
 export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = false, timeoutMs = 10000 } = {}) {
   const cleanPrefix = sanitizePrefix(prefix);
   if (!cleanPrefix) {
@@ -174,6 +254,50 @@ export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = 
 
   const job = (async () => {
     try {
+      // 只读路径优先走 0 GitHub REST API 配额的 releases/expanded_assets HTML 列表 + 直链下载
+      if (!forceRefresh) {
+        const pub = await fetchPublicDataAssets(repo, { forceRefresh: false, timeoutMs });
+        if (pub && pub.ok) {
+          const pubLatest = pickLatestPrefixAsset(pub.assets, cleanPrefix);
+          if (!pubLatest) {
+            const emptyRes = { exists: false, data: null, assetName: "", assetId: 0 };
+            _assetCache.set(cacheKey, { ts: Date.now(), ...emptyRes });
+            return emptyRes;
+          }
+          const pubDlUrl = String(pubLatest.browser_download_url || "").trim();
+          if (pubDlUrl) {
+            try {
+              const pubText = await _fetchAssetTextPublic(pubDlUrl, timeoutMs);
+              if (pubText) {
+                const pubParsed = JSON.parse(pubText);
+                const out = {
+                  exists: true,
+                  data: pubParsed,
+                  assetName: pubLatest.name || "",
+                  assetId: pubLatest.id || 0,
+                };
+                _assetCache.set(cacheKey, { ts: Date.now(), ...out });
+                return out;
+              }
+            } catch {
+              // fall through to API fallback below
+            }
+          }
+        }
+      }
+
+      if (!token) {
+        if (cached) {
+          return {
+            exists: cached.exists,
+            data: cached.data || null,
+            assetName: cached.assetName,
+            assetId: cached.assetId,
+          };
+        }
+        return { exists: false, data: null, assetName: "", assetId: 0 };
+      }
+
       const rel = await fetchLatestReleaseObject(repo, token, { forceRefresh });
       const latest = pickLatestPrefixAsset(rel && rel.assets, cleanPrefix);
       if (!latest) {
@@ -296,6 +420,7 @@ export async function writeVersionedJsonAsset(repo, token, prefix, obj, { timeou
     uploaded,
   ];
   _releaseCache.set(repo, { ts: Date.now(), release: { ...rel, assets: nextAssets } });
+  _publicAssetsCache.set(repo, { ts: Date.now(), assets: nextAssets });
 
   return {
     assetName: uploaded.name || nextAssetName,
@@ -306,6 +431,8 @@ export async function writeVersionedJsonAsset(repo, token, prefix, obj, { timeou
 export function clearDataStoreCacheForTest() {
   _releaseCache.clear();
   _assetCache.clear();
+  _publicAssetsCache.clear();
   _releaseInflight.clear();
   _assetInflight.clear();
+  _publicAssetsInflight.clear();
 }

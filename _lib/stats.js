@@ -6,13 +6,16 @@ const API_BASE = "https://api.github.com";
 export const STATS_BRANCH = "workshop-stats";
 export const STATS_FILE = "stats.json";
 export const STATS_ASSET_PREFIX = "stats";
+export const DOWNLOADS_SNAPSHOT_PREFIX = "downloads_snapshot";
 
 const RELEASE_DL_TTL_MS = 10 * 60 * 1000;
 const STATS_CACHE_TTL_MS = 60 * 1000;
+const DOWNLOADS_SNAPSHOT_TTL_MS = 30 * 60 * 1000;
 
 const _releaseDlCache = new Map(); // repo -> { ts, releases }
 const _statsCache = new Map(); // repo -> { ts, stats }
 const _releaseDlInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
+const _dlSnapSyncInflight = new Map(); // repo -> Promise
 
 function ghHeaders(token, extra = {}) {
   const h = {
@@ -220,6 +223,21 @@ export async function getReleaseDownloadCounts(repo, token, { forceRefresh = fal
 }
 
 async function readLegacyBranchStats(repo, token, now) {
+  try {
+    const sig = buildSignal(6500);
+    const resp = await fetch(
+      `https://raw.githubusercontent.com/${repo}/${STATS_BRANCH}/${STATS_FILE}`,
+      {
+        headers: { "User-Agent": "gensokyo-workshop-stats/1.0" },
+        ...(sig ? { signal: sig } : {}),
+      }
+    );
+    if (resp.ok) {
+      return normalizeStats(await resp.json());
+    }
+  } catch {
+    // ignore
+  }
   if (token) {
     try {
       const data = await ghJson(
@@ -236,21 +254,6 @@ async function readLegacyBranchStats(repo, token, now) {
       }
     }
   }
-  try {
-    const sig = buildSignal(6500);
-    const resp = await fetch(
-      `https://raw.githubusercontent.com/${repo}/${STATS_BRANCH}/${STATS_FILE}?_t=${now}`,
-      {
-        headers: { "User-Agent": "gensokyo-workshop-stats/1.0", "Cache-Control": "no-cache" },
-        ...(sig ? { signal: sig } : {}),
-      }
-    );
-    if (resp.ok) {
-      return normalizeStats(await resp.json());
-    }
-  } catch {
-    // ignore
-  }
   return null;
 }
 
@@ -261,21 +264,19 @@ export async function getStatsJson(repo, token, { forceRefresh = false } = {}) {
     return { stats: normalizeStats(cached.stats), sha: null };
   }
 
-  // 1. 优先从零 Git Commit 的 Release 数据存储读取
-  if (token) {
-    try {
-      const assetRes = await readLatestJsonAsset(repo, token, STATS_ASSET_PREFIX, {
-        forceRefresh,
-        timeoutMs: 9000,
-      });
-      if (assetRes && assetRes.exists && assetRes.data) {
-        const stats = normalizeStats(assetRes.data);
-        _statsCache.set(repo, { ts: now, stats });
-        return { stats, sha: assetRes.assetName || null };
-      }
-    } catch {
-      // ignore and try legacy fallback
+  // 1. 优先从零 Git Commit 的 Release 数据存储读取（只读走 expanded_assets 0 REST API）
+  try {
+    const assetRes = await readLatestJsonAsset(repo, token, STATS_ASSET_PREFIX, {
+      forceRefresh,
+      timeoutMs: 9000,
+    });
+    if (assetRes && assetRes.exists && assetRes.data) {
+      const stats = normalizeStats(assetRes.data);
+      _statsCache.set(repo, { ts: now, stats });
+      return { stats, sha: assetRes.assetName || null };
     }
+  } catch {
+    // ignore and try legacy fallback
   }
 
   // 2. 首次迁移兜底：读取旧 workshop-stats 分支的历史点赞数据（只读，绝不再写回分支）
@@ -287,6 +288,83 @@ export async function getStatsJson(repo, token, { forceRefresh = false } = {}) {
 
   const fallback = cached ? normalizeStats(cached.stats) : createEmptyStats();
   return { stats: fallback, sha: null };
+}
+
+export async function syncReleaseDownloadsSnapshot(repo, token, knownModIds = []) {
+  if (!token) {
+    return { counts: {}, updated_at: "" };
+  }
+  if (_dlSnapSyncInflight.has(repo)) {
+    return await _dlSnapSyncInflight.get(repo);
+  }
+  const job = (async () => {
+    const releases = await fetchCachedReleases(repo, token, { forceRefresh: true });
+    const counts = aggregateReleaseDownloads(releases, knownModIds);
+    const updatedAt = new Date().toISOString();
+    const doc = {
+      schema_version: 1,
+      updated_at: updatedAt,
+      counts,
+    };
+    await writeVersionedJsonAsset(repo, token, DOWNLOADS_SNAPSHOT_PREFIX, doc, { timeoutMs: 12000 });
+    return { counts, updated_at: updatedAt };
+  })();
+  _dlSnapSyncInflight.set(repo, job);
+  try {
+    return await job;
+  } finally {
+    _dlSnapSyncInflight.delete(repo);
+  }
+}
+
+export async function getDownloadsSnapshotOrSync(
+  repo,
+  token,
+  knownModIds = [],
+  { forceRefresh = false, waitUntil = null } = {}
+) {
+  try {
+    const snap = await readLatestJsonAsset(repo, token, DOWNLOADS_SNAPSHOT_PREFIX, {
+      forceRefresh: false,
+      timeoutMs: 8000,
+    });
+    if (snap && snap.exists && snap.data && snap.data.counts && typeof snap.data.counts === "object") {
+      const updatedMs = Date.parse(String(snap.data.updated_at || ""));
+      const age = Number.isFinite(updatedMs) ? Date.now() - updatedMs : Infinity;
+      const needBgSync = Boolean(token) && (forceRefresh || !Number.isFinite(age) || age > DOWNLOADS_SNAPSHOT_TTL_MS);
+      if (needBgSync) {
+        const bgJob = syncReleaseDownloadsSnapshot(repo, token, knownModIds).catch(() => null);
+        if (typeof waitUntil === "function") {
+          try {
+            waitUntil(bgJob);
+          } catch {
+            // ignore waitUntil rejection
+          }
+        }
+      }
+      return {
+        counts: snap.data.counts,
+        fromSnapshot: true,
+        updated_at: String(snap.data.updated_at || ""),
+      };
+    }
+  } catch {
+    // fall through to bootstrap
+  }
+
+  if (!token) {
+    return { counts: {}, fromSnapshot: false, updated_at: "" };
+  }
+  try {
+    const synced = await syncReleaseDownloadsSnapshot(repo, token, knownModIds);
+    return {
+      counts: (synced && synced.counts) || {},
+      fromSnapshot: false,
+      updated_at: (synced && synced.updated_at) || "",
+    };
+  } catch {
+    return { counts: {}, fromSnapshot: false, updated_at: "" };
+  }
 }
 
 export async function mutateStatsJson(repo, token, mutateFn, _commitMessage = "Update workshop stats") {
@@ -405,4 +483,5 @@ export function clearStatsCachesForTest() {
   _releaseDlCache.clear();
   _statsCache.clear();
   _releaseDlInflight.clear();
+  _dlSnapSyncInflight.clear();
 }

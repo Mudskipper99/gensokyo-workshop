@@ -596,7 +596,7 @@
           <small id="webCmtSub" style="font-size:11.5px;color:var(--muted);">文明交流，系统自动过滤违反公序良俗内容</small>
         </div>
         <div class="web-modal-tools">
-          <button type="button" class="web-mini-btn" onclick="reloadWebComments()">🔄 刷新</button>
+          <button type="button" class="web-mini-btn" onclick="reloadWebComments(true)">🔄 刷新</button>
           <button type="button" class="web-mini-btn" onclick="closeWebCommentsModal()">✕ 关闭</button>
         </div>
       </div>
@@ -755,7 +755,8 @@
     async function loadMods(nocache = false) {
       const grid = document.getElementById("modsGrid");
       try {
-        const data = await fetchJsonStrict("/api/mods?_t=" + Date.now() + (nocache ? "&nocache=1" : ""));
+        const modsUrl = nocache ? `/api/mods?nocache=1&_t=${Date.now()}` : "/api/mods";
+        const data = await fetchJsonStrict(modsUrl);
         usingFallbackSource = false;
         allMods = Array.isArray(data.mods) ? data.mods : [];
         document.getElementById("repoInfo").textContent = `仓库：${data.repo || DEFAULT_REPO_NAME} · 已上架 ${allMods.length} 款 MOD`;
@@ -1127,13 +1128,16 @@
       if (b) b.classList.add("hidden");
     }
 
-    async function reloadWebComments() {
+    async function reloadWebComments(nocache = false) {
       if (!_webCmtModId) return;
       const listEl = document.getElementById("webCmtList");
       listEl.innerHTML = `<div class="empty" style="padding:20px;">正在读取评论...</div>`;
       try {
+        const qs = nocache
+          ? `&client_id=${encodeURIComponent(getClientId())}&nocache=1&_t=${Date.now()}`
+          : `&client_id=${encodeURIComponent(getClientId())}`;
         const res = await fetchJsonStrict(
-          `/api/comments?mod_id=${encodeURIComponent(_webCmtModId)}&client_id=${encodeURIComponent(getClientId())}&nocache=1&_t=${Date.now()}`
+          `/api/comments?mod_id=${encodeURIComponent(_webCmtModId)}${qs}`
         );
         renderWebCommentsPayload(res);
       } catch (e) {

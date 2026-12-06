@@ -1,7 +1,7 @@
 import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../_lib/auth.js";
 import { getCommentsMeta } from "../../_lib/comments.js";
 import { getPublicIndexJson } from "../../_lib/github.js";
-import { aggregateReleaseDownloads, createEmptyStats, fetchCachedReleases, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
+import { createEmptyStats, getDownloadsSnapshotOrSync, getStatsJson, mergeStatsIntoMods } from "../../_lib/stats.js";
 import { getServiceState } from "../../_lib/service_state.js";
 import { applyPlatformViewToMod, detectClientPlatform } from "../../_lib/workshop_ops.js";
 
@@ -37,7 +37,8 @@ export async function onRequestGet(context) {
   try {
     const reqUrl = new URL(context.request.url);
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getReadToken(context);
+    const readToken = getReadToken(context);
+    const writeToken = getEnv(context, "GITHUB_TOKEN", "");
     const nocache = reqUrl.searchParams.get("nocache") === "1";
     const platform = detectClientPlatform(context.request, reqUrl);
 
@@ -52,24 +53,23 @@ export async function onRequestGet(context) {
       }
     }
 
-    const svcState = await getServiceState(context, { forceRefresh: nocache });
-    const [indexRes, rawReleases, statsRes, commentsMeta] = svcState.paused
-      ? await Promise.all([
-          getPublicIndexJson(repo, "", { forceRefresh: false }),
-          Promise.resolve([]),
-          Promise.resolve({ stats: createEmptyStats() }),
-          Promise.resolve({ mods: {} }),
-        ])
-      : await Promise.all([
-          getPublicIndexJson(repo, token, { forceRefresh: nocache }),
-          fetchCachedReleases(repo, token, { forceRefresh: nocache }).catch(() => []),
-          getStatsJson(repo, token, { forceRefresh: nocache }).catch(() => ({ stats: createEmptyStats() })),
-          getCommentsMeta(repo, token, { forceRefresh: nocache }).catch(() => ({ mods: {} })),
-        ]);
+    const [svcState, indexRes, statsRes, commentsMeta] = await Promise.all([
+      getServiceState(context, { forceRefresh: nocache }),
+      getPublicIndexJson(repo, readToken, { forceRefresh: nocache }),
+      getStatsJson(repo, readToken, { forceRefresh: nocache }).catch(() => ({ stats: createEmptyStats() })),
+      getCommentsMeta(repo, readToken, { forceRefresh: nocache }).catch(() => ({ mods: {} })),
+    ]);
     const data = (indexRes && indexRes.index) || { schema_version: 1, updated_at: "", repo, mods: [] };
-
     const knownIds = data.mods.map((m) => m && m.id).filter(Boolean);
-    const finalReleaseDl = aggregateReleaseDownloads(rawReleases, knownIds);
+
+    const dlSnapToken = svcState && svcState.paused ? "" : writeToken;
+    const dlWaitUntil =
+      typeof context.waitUntil === "function" ? (p) => context.waitUntil(p) : null;
+    const dlSnapRes = await getDownloadsSnapshotOrSync(repo, dlSnapToken, knownIds, {
+      forceRefresh: nocache,
+      waitUntil: dlWaitUntil,
+    }).catch(() => ({ counts: {} }));
+    const finalReleaseDl = (dlSnapRes && dlSnapRes.counts) || {};
 
     const q = (reqUrl.searchParams.get("q") || "").trim().toLowerCase();
     const category = (reqUrl.searchParams.get("category") || "").trim().toLowerCase();
