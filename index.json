@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:26:18.090Z",
+  "updated_at": "2026-12-06T13:36:48.060Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-ncipzg",
       "title": "东方沙盒_合欢宗MOD",
-      "version": "v1.0",
+      "version": "v1.1",
       "author": "弹涂",
       "category": "gameplay",
       "description": "不想被妖怪老婆榨干的xdm必备！亲密过程中每回合随机回体+涨灵魔，还能和特定强者双修破境，所有数值和流派都能自由魔改。一起来越凿越强吧~",
       "changelog": "",
-      "filename": "东方沙盒_合欢宗MOD_v1.0.pck",
-      "size": 142684,
-      "sha256": "451cd9238d168326dcfb826a652f677ac8416d0bfde34eb2da24003c52378996",
+      "filename": "东方沙盒_合欢宗MOD_v1.1.pck",
+      "size": 157564,
+      "sha256": "9bd5a6c9a42c447b5bdc843b6f135b29dee7d2dbd2efd55eecd67835948407d0",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ncipzg-v1.0-tf89m/mod-ncipzg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ncipzg-v1.0-tf89m",
-      "release_tag": "mod-mod-ncipzg-v1.0-tf89m",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ncipzg-v1.1-vxwdh/mod-ncipzg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ncipzg-v1.1-vxwdh",
+      "release_tag": "mod-mod-ncipzg-v1.1-vxwdh",
       "media_release_tag": "mod-mod-ncipzg-v1.0-s0146",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ncipzg-v1.0-s0146/cover_brzslzs49.webp",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "弹涂",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T11:46:10.015Z",
-      "updated_at": "2026-12-06T12:26:13.521Z"
+      "updated_at": "2026-12-06T13:36:43.761Z"
     },
     {
       "id": "a-r6xu1q",
