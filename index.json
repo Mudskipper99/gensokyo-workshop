@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T15:29:20.693Z",
+  "updated_at": "2026-12-06T15:30:02.558Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -202,7 +202,7 @@
       "title": "东方沙盒_极暗地牢_幻想深渊MOD_测试版",
       "version": "v0.7.10",
       "author": "A",
-      "category": "gameplay",
+      "category": "overhaul",
       "description": "我求你...回家吧...索取你的继承权！！\n本MOD为早期测试版本，欢迎进入官方群1136415636反馈意见和BUG。\n极暗地牢MOD在魔法森林新增一处特殊地点，可邀请高好感NPC或雇佣NPC组成四人队伍（不包含主控）探索地牢。\n在通关地牢后将获得大量五维经验、货币和珍稀材料。已与神兵录MOD联动，可获得高阶装备。\n若不幸战败……将可以选择被魅魔老祖战败处♂♀刑……同时可以连带同伴一起处♂♀刑……\n你小子，可别故意认输啊！",
       "changelog": "",
       "filename": "东方沙盒_极暗地牢_幻想深渊MOD_v0.7.10测试版.pck",
@@ -262,7 +262,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T14:33:52.580Z",
-      "updated_at": "2026-12-06T14:45:54.933Z"
+      "updated_at": "2026-12-06T15:30:02.558Z"
     },
     {
       "id": "mod-eul4aq",
