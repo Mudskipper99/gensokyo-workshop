@@ -1,8 +1,64 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:00:00.292Z",
+  "updated_at": "2026-12-06T08:53:51.438Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "rpg-zc4baw",
+      "title": "回合制rpg战斗",
+      "version": "v0.2",
+      "author": "爬爬爬",
+      "category": "gameplay",
+      "description": "为《东方幻想沙盒》加入原生融合式多敌/队友回合制战斗系统！涵盖幻想乡 T1–T10 战力体系、HP/EP 双轨胜负、40+ 状态（时停/不死/领域/召唤/连击/瞬发/冷却）、六槽位装备与装备附带技，以及可读取捏人括号设定的 Lua 动态技能生成；战后自动回传战报续写剧情。零侵入单包支持 PC/手机双端，已适配绘卷总线 v2、《帕秋莉书库》v1.1、《东方神兵录》及第三方角色 MOD。",
+      "changelog": "",
+      "filename": "回合制rpg战斗v0.2.pck",
+      "size": 1226188,
+      "sha256": "60d50a3b00a52bbfed57c7c8a3b1526199f6b7a2c3af52e0de130a555e70bb5e",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-rpg-zc4baw-v0.2-lu1wh/rpg-zc4baw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-rpg-zc4baw-v0.2-lu1wh",
+      "release_tag": "mod-rpg-zc4baw-v0.2-lu1wh",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-rpg-zc4baw-v0.2-lu1wh/cover_blsxip4q1.jpg",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-rpg-zc4baw-v0.2-lu1wh/manual_bltcl5yul.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "RPG战斗_MOD使用说明书.pdf",
+      "manual_size": 1850565,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "MgqpBattleModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "mod-hxkzsq",
+          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+          "autoloads": [
+            "EquipOverhaulModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 15 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "4491ebb6b5f6037b42817f880edad0d892a75f82b77870395068b79db0fe3d17",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-06T08:52:49.164Z",
+      "updated_at": "2026-12-06T08:53:48.660Z"
+    },
     {
       "id": "ai-amtuaa",
       "title": "AI洞察",
