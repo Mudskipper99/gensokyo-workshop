@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T14:45:20.878Z",
+  "updated_at": "2026-12-06T14:45:54.933Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -21,10 +21,10 @@
       "media_release_tag": "mod-mod-8x9ha-v0.7.10-y5rly",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/cover_by8ns3jgs.webp",
       "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/manual_byercjh8v.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "东方沙盒_极暗地牢_幻想深渊MOD_v0.7.11测试版_玩法说明书.pdf",
+      "manual_size": 727535,
       "mobile_package": null,
       "dual_platform": false,
       "godot_version": "4.7.2",
@@ -68,7 +68,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T14:33:52.580Z",
-      "updated_at": "2026-12-06T14:45:20.878Z"
+      "updated_at": "2026-12-06T14:45:54.933Z"
     },
     {
       "id": "mod-eul4aq",
