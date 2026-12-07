@@ -101,12 +101,12 @@ function _normalizeLoadedIndex(parsed, repo) {
   return idx;
 }
 
-export async function getPublicIndexJson(repo, token = "", { forceRefresh = false, timeoutMs = 9000 } = {}) {
+export async function getPublicIndexJson(repo, token = "", { forceRefresh = false, timeoutMs = 9000, clone = false } = {}) {
   const now = Date.now();
   const cached = _publicIndexCache.get(repo);
   if (!forceRefresh && cached && now - cached.ts < PUBLIC_INDEX_TTL_MS && cached.index) {
     return {
-      index: JSON.parse(JSON.stringify(cached.index)),
+      index: clone ? JSON.parse(JSON.stringify(cached.index)) : cached.index,
       sha: null,
       source: "cache",
     };
@@ -116,7 +116,7 @@ export async function getPublicIndexJson(repo, token = "", { forceRefresh = fals
   if (_publicIndexInflight.has(inflightKey)) {
     const shared = await _publicIndexInflight.get(inflightKey);
     return {
-      index: JSON.parse(JSON.stringify(shared.index)),
+      index: clone ? JSON.parse(JSON.stringify(shared.index)) : shared.index,
       sha: shared.sha || null,
       source: shared.source || "inflight",
     };
@@ -184,7 +184,7 @@ export async function getPublicIndexJson(repo, token = "", { forceRefresh = fals
     }
 
     if (result && result.index) {
-      _publicIndexCache.set(repo, { ts: Date.now(), index: JSON.parse(JSON.stringify(result.index)) });
+      _publicIndexCache.set(repo, { ts: Date.now(), index: result.index });
       return result;
     }
 
@@ -198,7 +198,7 @@ export async function getPublicIndexJson(repo, token = "", { forceRefresh = fals
   try {
     const resolved = await job;
     return {
-      index: JSON.parse(JSON.stringify(resolved.index)),
+      index: clone ? JSON.parse(JSON.stringify(resolved.index)) : resolved.index,
       sha: resolved.sha || null,
       source: resolved.source || "raw",
     };

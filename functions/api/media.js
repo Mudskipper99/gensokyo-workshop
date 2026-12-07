@@ -4,6 +4,23 @@ import { guessMediaMime } from "../../_lib/media.js";
 
 const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
 
+function getMediaEdgeCache() {
+  try {
+    if (typeof caches !== "undefined" && caches && caches.default) {
+      return caches.default;
+    }
+  } catch {
+    // ignore unsupported runtimes
+  }
+  return null;
+}
+
+function buildMediaEdgeCacheReq(reqUrl) {
+  const u = new URL(reqUrl.toString());
+  u.searchParams.delete("_t");
+  return new Request(u.toString(), { method: "GET" });
+}
+
 export function resetMediaIndexCache() {
   clearGithubIndexCacheForTest();
 }
@@ -18,6 +35,8 @@ export async function onRequestGet(context) {
     const modId = String(reqUrl.searchParams.get("id") || "").trim();
     const kind = String(reqUrl.searchParams.get("kind") || "cover").trim().toLowerCase();
     const wantDownload = reqUrl.searchParams.get("download") === "1";
+    const wantProxy = reqUrl.searchParams.get("proxy") === "1";
+    const preferDirect = reqUrl.searchParams.get("direct") === "1";
     const nocache = reqUrl.searchParams.get("nocache") === "1";
 
     if (!modId) {
@@ -25,6 +44,18 @@ export async function onRequestGet(context) {
     }
     if (kind !== "cover" && kind !== "manual") {
       return jsonResponse({ ok: false, error: "kind 参数必须为 cover 或 manual" }, 400);
+    }
+
+    const useRedirect = !wantProxy && (kind === "cover" || wantDownload);
+    const edgeCache = !nocache ? getMediaEdgeCache() : null;
+    const edgeCacheReq = edgeCache && useRedirect ? buildMediaEdgeCacheReq(reqUrl) : null;
+    if (edgeCache && edgeCacheReq) {
+      try {
+        const hit = await edgeCache.match(edgeCacheReq);
+        if (hit) return hit;
+      } catch {
+        // ignore cache lookup failure
+      }
     }
 
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
@@ -46,8 +77,37 @@ export async function onRequestGet(context) {
       return jsonResponse({ ok: false, error: `该 MOD 暂未上传${kind === "cover" ? "封面图" : "说明书"}` }, 404);
     }
 
+    if (useRedirect) {
+      const redirectTarget =
+        targetUrl.startsWith("https://github.com/") && !preferDirect
+          ? `${DEFAULT_MIRRORS[0]}${targetUrl}`
+          : targetUrl;
+      const resp = new Response(null, {
+        status: 302,
+        headers: corsHeaders({
+          Location: redirectTarget,
+          "Cache-Control": nocache ? "no-store" : "public, max-age=86400, s-maxage=86400",
+        }),
+      });
+      if (edgeCache && edgeCacheReq) {
+        try {
+          const putPromise = edgeCache.put(edgeCacheReq, resp.clone());
+          if (typeof context.waitUntil === "function") {
+            context.waitUntil(putPromise);
+          } else {
+            await putPromise;
+          }
+        } catch {
+          // ignore cache store failure
+        }
+      }
+      return resp;
+    }
+
     const targets = targetUrl.startsWith("https://github.com/")
-      ? [targetUrl, ...DEFAULT_MIRRORS.map((p) => `${p}${targetUrl}`)]
+      ? (preferDirect
+        ? [targetUrl, ...DEFAULT_MIRRORS.map((p) => `${p}${targetUrl}`)]
+        : [...DEFAULT_MIRRORS.map((p) => `${p}${targetUrl}`), targetUrl])
       : [targetUrl];
 
     const mime = guessMediaMime(targetUrl, kind, mod.manual_type || "");
@@ -64,17 +124,28 @@ export async function onRequestGet(context) {
       try {
         const upResp = await fetch(u, { headers: { "User-Agent": "gensokyo-workshop-media/1.0" } });
         if (!upResp.ok) continue;
+        const respHeaders = {
+          "Content-Type": mime,
+          "Content-Disposition": `${dispType}; filename="media"; filename*=UTF-8''${encName}`,
+          "X-Content-Type-Options": "nosniff",
+          "Cache-Control": nocache ? "no-store" : "public, max-age=86400, s-maxage=86400",
+        };
+        if (upResp.body) {
+          const upLen = upResp.headers && typeof upResp.headers.get === "function" ? upResp.headers.get("content-length") : "";
+          if (upLen) {
+            respHeaders["Content-Length"] = String(upLen);
+          }
+          return new Response(upResp.body, {
+            status: 200,
+            headers: corsHeaders(respHeaders),
+          });
+        }
         const ab = await upResp.arrayBuffer();
         if (!ab || ab.byteLength === 0) continue;
+        respHeaders["Content-Length"] = String(ab.byteLength);
         return new Response(ab, {
           status: 200,
-          headers: corsHeaders({
-            "Content-Type": mime,
-            "Content-Length": String(ab.byteLength),
-            "Content-Disposition": `${dispType}; filename="media"; filename*=UTF-8''${encName}`,
-            "X-Content-Type-Options": "nosniff",
-            "Cache-Control": nocache ? "no-store" : "public, max-age=86400, s-maxage=86400",
-          }),
+          headers: corsHeaders(respHeaders),
         });
       } catch {
         continue;

@@ -2,9 +2,26 @@ import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from
 import { base64ToUtf8 } from "../../../_lib/bytes.js";
 
 const API_BASE = "https://api.github.com";
-const MANIFEST_CACHE_TTL_MS = 60 * 1000;
+const MANIFEST_CACHE_TTL_MS = 180 * 1000;
 const _manifestCache = new Map(); // repo -> { ts, manifest }
 const _manifestInflight = new Map(); // `${repo}::${forceRefresh}` -> Promise
+
+function getUpdateEdgeCache() {
+  try {
+    if (typeof caches !== "undefined" && caches && caches.default) {
+      return caches.default;
+    }
+  } catch {
+    // ignore unsupported runtimes
+  }
+  return null;
+}
+
+function buildUpdateEdgeCacheReq(reqUrl) {
+  const u = new URL(reqUrl.toString());
+  u.searchParams.delete("_t");
+  return new Request(u.toString(), { method: "GET" });
+}
 
 export function clearFrameworkManifestCacheForTest() {
   _manifestCache.clear();
@@ -66,13 +83,13 @@ export async function readFrameworkManifest(repo, token, { requireSha = false, f
   const now = Date.now();
   const cached = _manifestCache.get(repo);
   if (!forceRefresh && cached && now - cached.ts < MANIFEST_CACHE_TTL_MS && cached.manifest) {
-    return { manifest: JSON.parse(JSON.stringify(cached.manifest)), sha: null };
+    return { manifest: cached.manifest, sha: null };
   }
 
   const inflightKey = `${repo}::${forceRefresh ? "1" : "0"}`;
   if (_manifestInflight.has(inflightKey)) {
     const shared = await _manifestInflight.get(inflightKey);
-    return { manifest: shared.manifest ? JSON.parse(JSON.stringify(shared.manifest)) : null, sha: shared.sha || null };
+    return { manifest: shared.manifest || null, sha: shared.sha || null };
   }
 
   const job = (async () => {
@@ -128,7 +145,7 @@ export async function readFrameworkManifest(repo, token, { requireSha = false, f
     }
 
     if (manifest) {
-      _manifestCache.set(repo, { ts: Date.now(), manifest: JSON.parse(JSON.stringify(manifest)) });
+      _manifestCache.set(repo, { ts: Date.now(), manifest });
       return { manifest, sha: null };
     }
     if (cached && cached.manifest) {
@@ -140,7 +157,7 @@ export async function readFrameworkManifest(repo, token, { requireSha = false, f
   _manifestInflight.set(inflightKey, job);
   try {
     const res = await job;
-    return { manifest: res.manifest ? JSON.parse(JSON.stringify(res.manifest)) : null, sha: null };
+    return { manifest: res.manifest || null, sha: null };
   } finally {
     _manifestInflight.delete(inflightKey);
   }
@@ -152,6 +169,18 @@ export async function onRequestGet(context) {
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getReadToken(context);
     const nocache = reqUrl.searchParams.get("nocache") === "1";
+
+    const edgeCache = !nocache ? getUpdateEdgeCache() : null;
+    const edgeCacheReq = edgeCache ? buildUpdateEdgeCacheReq(reqUrl) : null;
+    if (edgeCache && edgeCacheReq) {
+      try {
+        const hit = await edgeCache.match(edgeCacheReq);
+        if (hit) return hit;
+      } catch {
+        // ignore cache lookup failure
+      }
+    }
+
     const { manifest } = await readFrameworkManifest(repo, token, { forceRefresh: nocache });
     if (!manifest || !manifest.version) {
       return jsonResponse({
@@ -165,7 +194,7 @@ export async function onRequestGet(context) {
         require_full_package: false,
       });
     }
-    return new Response(
+    const resp = new Response(
       JSON.stringify({
         ok: true,
         has_release: Boolean(manifest.patch_url || manifest.patch_asset_id),
@@ -176,10 +205,23 @@ export async function onRequestGet(context) {
         status: 200,
         headers: corsHeaders({
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": nocache ? "no-store" : "public, max-age=30, s-maxage=60, stale-while-revalidate=180",
+          "Cache-Control": nocache ? "no-store" : "public, max-age=120, s-maxage=300, stale-while-revalidate=600",
         }),
       }
     );
+    if (edgeCache && edgeCacheReq) {
+      try {
+        const putPromise = edgeCache.put(edgeCacheReq, resp.clone());
+        if (typeof context.waitUntil === "function") {
+          context.waitUntil(putPromise);
+        } else {
+          await putPromise;
+        }
+      } catch {
+        // ignore cache store failure
+      }
+    }
+    return resp;
   } catch (err) {
     return jsonResponse({ ok: false, error: (err && err.message) || String(err) }, 500);
   }

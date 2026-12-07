@@ -143,7 +143,7 @@ export async function onRequestGet(context) {
         headers: corsHeaders({
           "Content-Type": "application/json; charset=utf-8",
           Vary: "User-Agent",
-          "Cache-Control": nocache ? "no-store" : "public, max-age=30, s-maxage=60, stale-while-revalidate=180",
+          "Cache-Control": nocache ? "no-store" : "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
         }),
       }
     );

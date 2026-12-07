@@ -33,5 +33,5 @@ export async function onRequestGet(context) {
       max_direct_bytes: 25 * 1024 * 1024,
       chunk_bytes: 750000,
     },
-  });
+  }, 200, { "Cache-Control": "public, max-age=15, s-maxage=30" });
 }

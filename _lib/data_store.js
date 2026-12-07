@@ -224,7 +224,7 @@ export async function fetchPublicDataAssets(repo, { forceRefresh = false, timeou
   }
 }
 
-export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = false, timeoutMs = 10000 } = {}) {
+export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = false, timeoutMs = 10000, clone = false } = {}) {
   const cleanPrefix = sanitizePrefix(prefix);
   if (!cleanPrefix) {
     return { exists: false, data: null, assetName: "", assetId: 0 };
@@ -235,7 +235,7 @@ export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = 
   if (!forceRefresh && cached && now - cached.ts < ASSET_READ_TTL_MS) {
     return {
       exists: cached.exists,
-      data: cached.data ? JSON.parse(JSON.stringify(cached.data)) : null,
+      data: cached.data ? (clone ? JSON.parse(JSON.stringify(cached.data)) : cached.data) : null,
       assetName: cached.assetName,
       assetId: cached.assetId,
     };
@@ -246,7 +246,7 @@ export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = 
     const shared = await _assetInflight.get(inflightKey);
     return {
       exists: shared.exists,
-      data: shared.data ? JSON.parse(JSON.stringify(shared.data)) : null,
+      data: shared.data ? (clone ? JSON.parse(JSON.stringify(shared.data)) : shared.data) : null,
       assetName: shared.assetName,
       assetId: shared.assetId,
     };
@@ -355,7 +355,7 @@ export async function readLatestJsonAsset(repo, token, prefix, { forceRefresh = 
     const res = await job;
     return {
       exists: res.exists,
-      data: res.data ? JSON.parse(JSON.stringify(res.data)) : null,
+      data: res.data ? (clone ? JSON.parse(JSON.stringify(res.data)) : res.data) : null,
       assetName: res.assetName,
       assetId: res.assetId,
     };

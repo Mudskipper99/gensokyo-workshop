@@ -32,7 +32,7 @@ export async function onRequestGet(context) {
         status: 302,
         headers: corsHeaders({
           Location: redirectTarget,
-          "Cache-Control": "public, max-age=300",
+          "Cache-Control": "public, max-age=300, s-maxage=600",
         }),
       });
     }

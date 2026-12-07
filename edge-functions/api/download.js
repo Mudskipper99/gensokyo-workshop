@@ -81,7 +81,7 @@ export async function onRequestGet(context) {
       Location: redirectTarget,
       "X-Mod-Variant": activeVariant,
       Vary: "User-Agent",
-      "Cache-Control": nocache ? "no-store" : "public, max-age=60, s-maxage=120",
+      "Cache-Control": nocache ? "no-store" : "public, max-age=300, s-maxage=600",
     }),
   });
 }

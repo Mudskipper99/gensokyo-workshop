@@ -568,7 +568,7 @@
           <button type="button" class="web-mini-btn" onclick="closeWebCoverLightbox()">✕ 关闭</button>
         </div>
       </div>
-      <img id="webCoverLightboxImg" class="web-lightbox-img" alt="MOD 封面原图" />
+      <img id="webCoverLightboxImg" class="web-lightbox-img" alt="MOD 封面原图" onerror="handleWebCoverError(this)" />
     </div>
   </div>
 
@@ -627,46 +627,74 @@
     let usingFallbackSource = false;
     const DEFAULT_REPO_NAME = "Mudskipper99/gensokyo-workshop";
     const FALLBACK_MIRROR_PREFIX = "https://gh-proxy.com/";
+    const EXTRA_MIRROR_PREFIXES = ["https://ghfast.top/", "https://mirror.ghproxy.com/"];
     const IS_MOBILE_BROWSER = /android|iphone|ipad|ipod|harmonyos|mobile/i.test(navigator.userAgent || "");
 
-    function wrapFallbackUrl(rawUrl) {
+    function wrapFallbackUrl(rawUrl, prefix = FALLBACK_MIRROR_PREFIX) {
       const u = String(rawUrl || "").trim();
       if (!u) return "";
-      return u.startsWith("https://github.com/") ? `${FALLBACK_MIRROR_PREFIX}${u}` : u;
+      return u.startsWith("https://github.com/") ? `${prefix}${u}` : u;
+    }
+
+    function buildMirrorFallbacks(rawUrl, gatewayFallback = "") {
+      const u = String(rawUrl || "").trim();
+      const out = [];
+      if (u && u.startsWith("https://github.com/")) {
+        for (const p of EXTRA_MIRROR_PREFIXES) {
+          const cand = `${p}${u}`;
+          if (!out.includes(cand)) out.push(cand);
+        }
+        if (!out.includes(u)) out.push(u);
+      }
+      if (gatewayFallback && !out.includes(gatewayFallback)) {
+        out.push(gatewayFallback);
+      }
+      return out;
+    }
+
+    function handleWebCoverError(img) {
+      if (!img || !img.getAttribute("src")) return;
+      let list = [];
+      try {
+        list = JSON.parse(img.getAttribute("data-fallbacks") || "[]");
+      } catch {
+        list = [];
+      }
+      const idx = Number(img.dataset.fbIdx || "0") || 0;
+      if (idx < list.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = list[idx];
+      }
     }
 
     function resolveModActionUrls(m) {
       const v = encodeURIComponent(m.updated_at || m.cover_url || m.manual_url || "");
       const pcRaw = (m.pc_package && m.pc_package.download_url) || m.download_url || "";
       const mobRaw = (m.mobile_package && m.mobile_package.download_url) || "";
-      if (usingFallbackSource) {
-        const dlPc = wrapFallbackUrl(pcRaw);
-        const dlMob = wrapFallbackUrl(mobRaw || pcRaw);
-        const cov = wrapFallbackUrl(m.cover_url);
-        const man = wrapFallbackUrl(m.manual_url);
-        return {
-          dlHref: (IS_MOBILE_BROWSER && mobRaw) ? dlMob : (dlPc || "#"),
-          dlPcHref: dlPc || "#",
-          dlMobileHref: dlMob || dlPc || "#",
-          coverSrc: cov,
-          coverRaw: cov,
-          coverDl: cov,
-          manualSrc: man,
-          manualRaw: man,
-          manualDl: man,
-        };
-      }
+      const dlPcDirect = wrapFallbackUrl(pcRaw);
+      const dlMobDirect = wrapFallbackUrl(mobRaw || pcRaw);
+      const covDirect = wrapFallbackUrl(m.cover_url);
+      const manDirect = wrapFallbackUrl(m.manual_url);
       const encId = encodeURIComponent(m.id);
+      const gwCoverProxy = (!usingFallbackSource && m.cover_url)
+        ? `/api/media?id=${encId}&kind=cover&proxy=1&v=${v}`
+        : "";
+      const coverFallbacks = buildMirrorFallbacks(m.cover_url, gwCoverProxy);
+      const dlPcHref = dlPcDirect || (usingFallbackSource ? "#" : `/api/download?id=${encId}&variant=pc`);
+      const dlMobileHref = dlMobDirect || (usingFallbackSource ? "#" : `/api/download?id=${encId}&variant=mobile`);
+      const manualProxy = usingFallbackSource ? manDirect : `/api/media?id=${encId}&kind=manual&proxy=1&v=${v}`;
       return {
-        dlHref: `/api/download?id=${encId}`,
-        dlPcHref: `/api/download?id=${encId}&variant=pc`,
-        dlMobileHref: `/api/download?id=${encId}&variant=mobile`,
-        coverSrc: `/api/media?id=${encId}&kind=cover&v=${v}`,
-        coverRaw: `/api/media?id=${encId}&kind=cover&v=${v}`,
-        coverDl: `/api/media?id=${encId}&kind=cover&download=1&v=${v}`,
-        manualSrc: `/api/media?id=${encId}&kind=manual&v=${v}`,
-        manualRaw: `/api/media?id=${encId}&kind=manual&v=${v}`,
-        manualDl: `/api/media?id=${encId}&kind=manual&download=1&v=${v}`,
+        dlHref: (IS_MOBILE_BROWSER && mobRaw) ? dlMobileHref : dlPcHref,
+        dlPcHref,
+        dlMobileHref,
+        coverSrc: covDirect || gwCoverProxy,
+        coverRaw: covDirect || String(m.cover_url || "").trim(),
+        coverDl: covDirect || (usingFallbackSource ? "" : `/api/media?id=${encId}&kind=cover&download=1&v=${v}`),
+        coverFallbacks,
+        manualSrc: manualProxy,
+        manualDirect: manDirect,
+        manualRaw: manDirect || manualProxy,
+        manualDl: manDirect || (usingFallbackSource ? "" : `/api/media?id=${encId}&kind=manual&download=1&v=${v}`),
       };
     }
 
@@ -912,7 +940,7 @@
                 <div><span class="badge ${lvl}">${esc(m.security_badge || "已审核")}</span>${dualBadgeHtml}</div>
               </div>
               <div class="cover-thumb${coverFitCls}" onclick="openWebCoverLightbox('${esc(m.id)}')" title="点击查看封面原图">
-                <img src="${coverSrc}" alt="${esc(m.title)} 封面" loading="lazy" />
+                <img src="${coverSrc}" data-fallbacks="${esc(JSON.stringify(urls.coverFallbacks || []))}" data-fb-idx="0" onerror="handleWebCoverError(this)" alt="${esc(m.title)} 封面" loading="lazy" />
                 <span class="cover-zoom-badge">🔍 原图</span>
               </div>
             </div>
@@ -1022,16 +1050,22 @@
       const urls = resolveModActionUrls(m);
       const url = urls.coverSrc;
       const dlUrl = urls.coverDl || url;
+      const lbImg = document.getElementById("webCoverLightboxImg");
       document.getElementById("webCoverLightboxTitle").textContent = `🖼️ ${m.title} (${m.version}) · 封面原图`;
-      document.getElementById("webCoverLightboxImg").src = url;
+      lbImg.dataset.fbIdx = "0";
+      lbImg.setAttribute("data-fallbacks", JSON.stringify(urls.coverFallbacks || []));
+      lbImg.src = url;
       document.getElementById("webCoverDownloadLink").href = dlUrl;
       document.getElementById("webCoverRawLink").href = urls.coverRaw || url;
       document.getElementById("webCoverLightbox").classList.remove("hidden");
     }
 
     function closeWebCoverLightbox() {
+      const lbImg = document.getElementById("webCoverLightboxImg");
       document.getElementById("webCoverLightbox").classList.add("hidden");
-      document.getElementById("webCoverLightboxImg").src = "";
+      lbImg.removeAttribute("data-fallbacks");
+      lbImg.dataset.fbIdx = "0";
+      lbImg.src = "";
     }
 
     async function openWebManualModal(modId) {
@@ -1062,12 +1096,26 @@
         pre.style.display = "block";
         pre.textContent = "⏳ 正在读取 TXT 说明书内容...";
         copyBtn.style.display = "inline-block";
-        try {
-          const resp = await fetch(url);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          pre.textContent = await resp.text();
-        } catch (err) {
-          pre.textContent = `❌ 加载失败：${err && err.message ? err.message : err}（可尝试点击右上角「⬇ 下载原文件」）`;
+        const txtCandidates = [];
+        for (const cand of [urls.manualDirect, ...buildMirrorFallbacks(m.manual_url, ""), url]) {
+          if (cand && !txtCandidates.includes(cand)) txtCandidates.push(cand);
+        }
+        let loadedTxt = null;
+        let lastTxtErr = null;
+        for (const cand of txtCandidates) {
+          try {
+            const resp = await fetch(cand);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            loadedTxt = await resp.text();
+            break;
+          } catch (err) {
+            lastTxtErr = err;
+          }
+        }
+        if (loadedTxt !== null) {
+          pre.textContent = loadedTxt;
+        } else {
+          pre.textContent = `❌ 加载失败：${lastTxtErr && lastTxtErr.message ? lastTxtErr.message : lastTxtErr}（可尝试点击右上角「⬇ 下载原文件」）`;
         }
       }
     }
