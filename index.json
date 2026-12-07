@@ -1,8 +1,53 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:58:27.740Z",
+  "updated_at": "2026-12-07T09:42:04.141Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-rxxuxg",
+      "title": "后宫玩法多功能整合MOD",
+      "version": "v1.6",
+      "author": "0takuBe1uga",
+      "category": "gameplay",
+      "description": "后宫玩法「要你命三千」超全多功能整合！你想要的...这里都有！\n⚠作者鄙视任何使用此mod进行出轨玩弄感情以及NTR剧情的玩家⚠\n⚠后宫也应当是纯爱的！平等的，互相的爱是健康的感情！⚠\n更改后宫机制：\n1.后宫模式默认强制开启\n2.允许多恋多婚\n3.移除后宫失败斩杀结局\n4.出轨背叛惩罚软化(针对AI判定的“出轨”范围过大不得不加入此项，作者完全不鼓励你用这个mod出轨搞ntr)\n更改醋意机制：\n1.醋意上限压低\n2.醋意增长减半\n3.同势力恋人同框醋意值增长极慢\n4.跨势力恋人同框出现「争风吃醋小剧场」\n5.每日醋意自然消退加速\n6.醋意到达上限触发恋人「🍋气鼓鼓要说法」，不会进入失火/柴刀/黑化路线\n7.优化降低醋意方式，「家族与育儿」出现对话选项可选「🍵 哄哄XX（醋意N）」\n8.亲密/同床场景免醋意\n多配偶系统：\n1.可多妻登记：第一位妻子走原版结婚流程（同居/家室/子女照旧），第二位起为平妻（不改变同居家室设定）\n2.「家族与育儿」面板打开时右下角出现「多配偶」按钮；面板内可查看已迎娶与候选名单\n3.和离顺位，妻子\"和离/决裂\"后自动移出多配偶列表；主配偶离开则下一位自动顺位成为主配偶\n提示词规则优化：\n1.删除处决类提示\n2.高危修罗场改写\n3.争风吃醋降级\n4.独占欲降级\n5.出轨剧情软化(再次重申作者不支持任何玩家使用此mod进行出轨ntr玩法)\n6.取消送礼每日次数限制\n7.师徒不禁恋\n8.多配偶 AI 提示\n9.自由剧本创角放宽，允许开局多恋\n其他：\n1.取消每日好感上限\n2.文文新闻绯闻文案软化\n3.与恋人单人独处/送礼降温，可实现醋意下降\n增加独立十项小功能开关(全部默认开启，所有开关即时生效)：\n1.💞 允许后宫模式（多恋/创角多恋人）\n2.💍 多配偶模式（多妻迎娶 & 和离顺位）\n3.🛡️ 封锁斩杀结局 & 软化背叛惩罚\n4.🍋 修罗场降为可爱争风吃醋\n5.⛩️ 同势力姐妹和睦（同阵营不内耗）\n6.🍵 醋意安抚按钮 & 原谅提示\n7.📈 取消每日好感度上限\n8.🎁 取消同日多次送礼限制\t\n9.🌸 取消师徒/师承恋爱禁忌\n10.🛏️ 亲密/同床场景免醋意（R18/同睡）",
+      "changelog": "",
+      "filename": "后宫整合MOD_通用版.pck",
+      "size": 53332,
+      "sha256": "b98425fde4aa501ac29e109ba3e8ec5f9fc1411f7dc897bb5fe868ced01034c3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-rxxuxg-v1.6-2zvpt/mod-rxxuxg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-rxxuxg-v1.6-2zvpt",
+      "release_tag": "mod-mod-rxxuxg-v1.6-2zvpt",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "harem_universal_mod.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "5b4f78448acca2dcda4687c4e864b34a53e11b07b6b2602cefb443dda1a7b864",
+      "key_scheme": "author_v2",
+      "author_id": "0takuBe1uga",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T09:45:48.199Z",
+      "updated_at": "2026-12-07T09:41:59.601Z"
+    },
     {
       "id": "ai-mod-nxjafg",
       "title": "东方沙盒_AI优化代理MOD_测试版",
@@ -2562,42 +2607,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-01T12:06:04.121Z",
       "updated_at": "2026-12-01T12:08:04.636Z"
-    },
-    {
-      "id": "mod-rxxuxg",
-      "title": "后宫玩法多功能整合MOD",
-      "version": "v1.5.1",
-      "author": "0takuBe1uga",
-      "category": "gameplay",
-      "description": "后宫玩法「要你命三千」超全多功能整合！你想要的...这里都有！\n⚠作者鄙视任何使用此mod进行出轨玩弄感情以及NTR剧情的玩家⚠\n⚠后宫也应当是纯爱的！平等的，互相的爱是健康的感情！⚠\n更改后宫机制：\n1.后宫模式默认强制开启\n2.允许多恋多婚\n3.移除后宫失败斩杀结局\n4.出轨背叛惩罚软化(针对AI判定的“出轨”范围过大不得不加入此项，作者完全不鼓励你用这个mod出轨搞ntr)\n更改醋意机制：\n1.醋意上限压低\n2.醋意增长减半\n3.同势力恋人同框醋意值增长极慢\n4.跨势力恋人同框出现「争风吃醋小剧场」\n5.每日醋意自然消退加速\n6.醋意到达上限触发恋人「🍋气鼓鼓要说法」，不会进入失火/柴刀/黑化路线\n7.优化降低醋意方式，「家族与育儿」出现对话选项可选「🍵 哄哄XX（醋意N）」\n8.亲密/同床场景免醋意\n多配偶系统：\n1.可多妻登记：第一位妻子走原版结婚流程（同居/家室/子女照旧），第二位起为平妻（不改变同居家室设定）\n2.「家族与育儿」面板打开时右下角出现「多配偶」按钮；面板内可查看已迎娶与候选名单\n3.和离顺位，妻子\"和离/决裂\"后自动移出多配偶列表；主配偶离开则下一位自动顺位成为主配偶\n提示词规则优化：\n1.删除处决类提示\n2.高危修罗场改写\n3.争风吃醋降级\n4.独占欲降级\n5.出轨剧情软化(再次重申作者不支持任何玩家使用此mod进行出轨ntr玩法)\n6.取消送礼每日次数限制\n7.师徒不禁恋\n8.多配偶 AI 提示\n9.自由剧本创角放宽，允许开局多恋\n其他：\n1.取消每日好感上限\n2.文文新闻绯闻文案软化\n3.与恋人单人独处/送礼降温，可实现醋意下降\n增加独立十项小功能开关(全部默认开启，所有开关即时生效)：\n1.💞 允许后宫模式（多恋/创角多恋人）\n2.💍 多配偶模式（多妻迎娶 & 和离顺位）\n3.🛡️ 封锁斩杀结局 & 软化背叛惩罚\n4.🍋 修罗场降为可爱争风吃醋\n5.⛩️ 同势力姐妹和睦（同阵营不内耗）\n6.🍵 醋意安抚按钮 & 原谅提示\n7.📈 取消每日好感度上限\n8.🎁 取消同日多次送礼限制\t\n9.🌸 取消师徒/师承恋爱禁忌\n10.🛏️ 亲密/同床场景免醋意（R18/同睡）",
-      "changelog": "",
-      "filename": "后宫整合MOD_通用版.pck",
-      "size": 115180,
-      "sha256": "6e9e23c2bf87663e6892f34b0761d0ee75325da6c07043f851da55f05405828d",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-rxxuxg-v1.5.1-75vwb/mod-rxxuxg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-rxxuxg-v1.5.1-75vwb",
-      "release_tag": "mod-mod-rxxuxg-v1.5.1-75vwb",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "harem_universal_mod.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 5 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "5b4f78448acca2dcda4687c4e864b34a53e11b07b6b2602cefb443dda1a7b864",
-      "key_scheme": "author_v2",
-      "author_id": "0takuBe1uga",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-30T09:45:48.199Z",
-      "updated_at": "2026-12-06T18:24:05.901Z"
     },
     {
       "id": "mod-mlinjg",
