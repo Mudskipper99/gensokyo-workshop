@@ -1,8 +1,75 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T12:29:13.846Z",
+  "updated_at": "2026-12-07T12:33:29.394Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-8x9ha",
+      "title": "东方沙盒_极暗地牢_幻想深渊MOD_测试版",
+      "version": "v0.7.12",
+      "author": "A",
+      "category": "overhaul",
+      "description": "我求你...回家吧...索取你的继承权！！\n本MOD为早期测试版本，欢迎进入官方群1136415636反馈意见和BUG。\n极暗地牢MOD在魔法森林新增一处特殊地点，可邀请高好感NPC或雇佣NPC组成四人队伍（不包含主控）探索地牢。\n在通关地牢后将获得大量五维经验、货币和珍稀材料。已与神兵录MOD联动，可获得高阶装备。\n若不幸战败……将可以选择被魅魔老祖战败处♂♀刑……同时可以连带同伴一起处♂♀刑……\n你小子，可别故意认输啊！",
+      "changelog": "",
+      "filename": "东方沙盒_极暗地牢_幻想深渊MOD_v0.7.12测试版.pck",
+      "size": 6171812,
+      "sha256": "e19ee4e47b9f8e50fc559a982c30c9ffaa90a123d3214ad1fabafda13a5a9427",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.12-94c1d/mod-8x9ha.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-8x9ha-v0.7.12-94c1d",
+      "release_tag": "mod-mod-8x9ha-v0.7.12-94c1d",
+      "media_release_tag": "mod-mod-8x9ha-v0.7.10-y5rly",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/cover_by8ns3jgs.webp",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/manual_byercjh8v.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "东方沙盒_极暗地牢_幻想深渊MOD_v0.7.11测试版_玩法说明书.pdf",
+      "manual_size": 727535,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "极暗地牢.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "mod-hxkzsq",
+          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+          "autoloads": [
+            "EquipOverhaulModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-pc-esoqxq",
+          "title": "东方沙盒_帕秋莉书库MOD",
+          "autoloads": [
+            "帕秋莉书库.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 18 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "ba47da9540870e930290e327c57fd1b12c36c5c6a1c86fd3aafa6a211a73a00c",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-06T14:33:52.580Z",
+      "updated_at": "2026-12-07T12:33:25.167Z"
+    },
     {
       "id": "a-r6xu1q",
       "title": "病娇Mod__求救",
@@ -755,73 +822,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T15:24:02.019Z",
       "updated_at": "2026-12-06T15:24:35.045Z"
-    },
-    {
-      "id": "mod-8x9ha",
-      "title": "东方沙盒_极暗地牢_幻想深渊MOD_测试版",
-      "version": "v0.7.10",
-      "author": "A",
-      "category": "overhaul",
-      "description": "我求你...回家吧...索取你的继承权！！\n本MOD为早期测试版本，欢迎进入官方群1136415636反馈意见和BUG。\n极暗地牢MOD在魔法森林新增一处特殊地点，可邀请高好感NPC或雇佣NPC组成四人队伍（不包含主控）探索地牢。\n在通关地牢后将获得大量五维经验、货币和珍稀材料。已与神兵录MOD联动，可获得高阶装备。\n若不幸战败……将可以选择被魅魔老祖战败处♂♀刑……同时可以连带同伴一起处♂♀刑……\n你小子，可别故意认输啊！",
-      "changelog": "",
-      "filename": "东方沙盒_极暗地牢_幻想深渊MOD_v0.7.10测试版.pck",
-      "size": 6158544,
-      "sha256": "1e3daef6b44fb941fea31e6f4b50b6a09aa2389644b72a2cd35d1bdfa7e41690",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/mod-8x9ha.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-8x9ha-v0.7.10-y5rly",
-      "release_tag": "mod-mod-8x9ha-v0.7.10-y5rly",
-      "media_release_tag": "mod-mod-8x9ha-v0.7.10-y5rly",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/cover_by8ns3jgs.webp",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-8x9ha-v0.7.10-y5rly/manual_byercjh8v.pdf",
-      "manual_type": "pdf",
-      "manual_filename": "东方沙盒_极暗地牢_幻想深渊MOD_v0.7.11测试版_玩法说明书.pdf",
-      "manual_size": 727535,
-      "mobile_package": null,
-      "dual_platform": false,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "极暗地牢.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "mod-hxkzsq",
-          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
-          "autoloads": [
-            "EquipOverhaulModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-pc-esoqxq",
-          "title": "东方沙盒_帕秋莉书库MOD",
-          "autoloads": [
-            "帕秋莉书库.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 18 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "ba47da9540870e930290e327c57fd1b12c36c5c6a1c86fd3aafa6a211a73a00c",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-06T14:33:52.580Z",
-      "updated_at": "2026-12-06T15:30:02.558Z"
     },
     {
       "id": "mod-eul4aq",
