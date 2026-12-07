@@ -14,10 +14,15 @@ export async function onRequestGet(context) {
   const autoApprove = getEnv(context, "AUTO_APPROVE_LEVEL", "none").toLowerCase();
   const svcState = await getServiceState(context);
 
+  const runtime =
+    typeof process !== "undefined" && process && process.versions && process.versions.node
+      ? "cloud-node"
+      : "edge";
+
   return jsonResponse({
     ok: true,
     service: "gensokyo-workshop-gateway",
-    runtime: "edge",
+    runtime,
     repo,
     paused: Boolean(svcState && svcState.paused),
     pause_reason: (svcState && svcState.paused && svcState.reason) || "",

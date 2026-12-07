@@ -783,7 +783,8 @@
     async function loadMods(nocache = false) {
       const grid = document.getElementById("modsGrid");
       try {
-        const modsUrl = nocache ? `/api/mods?nocache=1&_t=${Date.now()}` : "/api/mods";
+        const webPf = /android|iphone|ipad|ipod|harmonyos|mobile/i.test(navigator.userAgent || "") ? "mobile" : "pc";
+        const modsUrl = nocache ? `/api/mods?platform=${webPf}&nocache=1&_t=${Date.now()}` : `/api/mods?platform=${webPf}`;
         const data = await fetchJsonStrict(modsUrl);
         usingFallbackSource = false;
         allMods = Array.isArray(data.mods) ? data.mods : [];

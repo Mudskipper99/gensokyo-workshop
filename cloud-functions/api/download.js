@@ -46,7 +46,14 @@ export async function onRequestGet(context) {
     ? [...DEFAULT_MIRRORS.map((p) => `${p}${directUrl}`), directUrl]
     : [directUrl];
 
+  const hasExplicitPlatform = Boolean(
+    String(reqUrl.searchParams.get("platform") || reqUrl.searchParams.get("variant") || "").trim()
+  );
   if (wantMeta) {
+    const metaHeaders = {
+      "Cache-Control": nocache ? "no-store" : "public, max-age=30, s-maxage=120",
+    };
+    if (!hasExplicitPlatform) metaHeaders.Vary = "User-Agent";
     return jsonResponse(
       {
         ok: true,
@@ -62,10 +69,7 @@ export async function onRequestGet(context) {
         mirrors,
       },
       200,
-      {
-        Vary: "User-Agent",
-        "Cache-Control": nocache ? "no-store" : "public, max-age=30, s-maxage=60",
-      }
+      metaHeaders
     );
   }
 
@@ -75,13 +79,14 @@ export async function onRequestGet(context) {
       ? `${DEFAULT_MIRRORS[0]}${directUrl}`
       : directUrl;
 
+  const redirHeaders = {
+    Location: redirectTarget,
+    "X-Mod-Variant": activeVariant,
+    "Cache-Control": nocache ? "no-store" : "public, max-age=300, s-maxage=600",
+  };
+  if (!hasExplicitPlatform) redirHeaders.Vary = "User-Agent";
   return new Response(null, {
     status: 302,
-    headers: corsHeaders({
-      Location: redirectTarget,
-      "X-Mod-Variant": activeVariant,
-      Vary: "User-Agent",
-      "Cache-Control": nocache ? "no-store" : "public, max-age=300, s-maxage=600",
-    }),
+    headers: corsHeaders(redirHeaders),
   });
 }

@@ -120,6 +120,16 @@ export async function onRequestGet(context) {
       mods.sort((a, b) => parseModTimeMs(b) - parseModTimeMs(a));
     }
 
+    const hasExplicitPlatform = Boolean(
+      String(reqUrl.searchParams.get("platform") || reqUrl.searchParams.get("variant") || "").trim()
+    );
+    const respHeaders = {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": nocache ? "no-store" : "public, max-age=60, s-maxage=180, stale-while-revalidate=300",
+    };
+    if (!hasExplicitPlatform) {
+      respHeaders.Vary = "User-Agent";
+    }
     const resp = new Response(
       JSON.stringify({
         ok: true,
@@ -140,11 +150,7 @@ export async function onRequestGet(context) {
       }),
       {
         status: 200,
-        headers: corsHeaders({
-          "Content-Type": "application/json; charset=utf-8",
-          Vary: "User-Agent",
-          "Cache-Control": nocache ? "no-store" : "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
-        }),
+        headers: corsHeaders(respHeaders),
       }
     );
     if (edgeCache && edgeCacheReq) {
