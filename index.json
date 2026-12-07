@@ -1,8 +1,75 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T12:33:29.394Z",
+  "updated_at": "2026-12-07T12:35:24.410Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-2-2-3-mod-tycsg",
+      "title": "烈幻入符卡对决 战斗机制大修MOD",
+      "version": "v0.5.7",
+      "author": "A",
+      "category": "gameplay",
+      "description": "v0.5.6更新NPC斗蛐蛐，可以在一旁撺掇对决并下注赌钱。更新主控的战斗托管功能。\n非口胡流的战斗爱好者强推，劲推，猛推！是作者心血之作！\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。通过不断战斗，来解锁更多符卡，特殊被动，成为新一代最强吧！\n与东方神兵录MOD联动，可降低前期难度并加以挑战lunatic与extra难度。",
+      "changelog": "",
+      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5.7测试版.pck",
+      "size": 751447,
+      "sha256": "407cb6edd9bcc96c771b7c3b831b6b51c0ed067a3b0b643946dd7eeacf60105a",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.7-96sp4/1-2-2-3-mod-tycsg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.5.7-96sp4",
+      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.7-96sp4",
+      "media_release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.31-m8y4x",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.6-0850p/cover_9076jf0yr.jpg",
+      "cover_fit": "contain",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.31-m8y4x/manual_7m88o7xcp.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "烈幻入符卡对决MOD_v0.5.3_玩法说明书.pdf",
+      "manual_size": 943467,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TacticalSpellModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "mod-m53a",
+          "title": "幻想乡动态异变录MOD_测试版",
+          "autoloads": [
+            "IncidentModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-hxkzsq",
+          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+          "autoloads": [
+            "EquipOverhaulModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:29:50.701Z",
+      "updated_at": "2026-12-07T12:35:20.070Z"
+    },
     {
       "id": "mod-8x9ha",
       "title": "东方沙盒_极暗地牢_幻想深渊MOD_测试版",
@@ -2028,71 +2095,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-04T14:54:29.837Z",
       "updated_at": "2026-12-04T14:54:45.752Z"
-    },
-    {
-      "id": "1-2-2-3-mod-tycsg",
-      "title": "烈幻入符卡对决 战斗机制大修MOD",
-      "version": "v0.5.6",
-      "author": "A",
-      "category": "gameplay",
-      "description": "v0.5.6更新NPC斗蛐蛐，可以在一旁撺掇对决并下注赌钱。更新主控的战斗托管功能。\n非口胡流的战斗爱好者强推，劲推，猛推！是作者心血之作！\n接管原作战斗系统，以烈幻入的战斗机制为原型的回合制卡牌对战。通过不断战斗，来解锁更多符卡，特殊被动，成为新一代最强吧！\n与东方神兵录MOD联动，可降低前期难度并加以挑战lunatic与extra难度。",
-      "changelog": "",
-      "filename": "东方沙盒_烈幻入符卡对决MOD_v0.5.6测试版.pck",
-      "size": 717828,
-      "sha256": "92f6857480072ff19b7a39d8350cc15295cb5c185b0fd2da8aa7e204bb92facd",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.6-0850p/1-2-2-3-mod-tycsg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-2-2-3-mod-tycsg-v0.5.6-0850p",
-      "release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.6-0850p",
-      "media_release_tag": "mod-1-2-2-3-mod-tycsg-v0.5.31-m8y4x",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.6-0850p/cover_9076jf0yr.jpg",
-      "cover_fit": "contain",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-2-2-3-mod-tycsg-v0.5.31-m8y4x/manual_7m88o7xcp.pdf",
-      "manual_type": "pdf",
-      "manual_filename": "烈幻入符卡对决MOD_v0.5.3_玩法说明书.pdf",
-      "manual_size": 943467,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "TacticalSpellModUI.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "mod-m53a",
-          "title": "幻想乡动态异变录MOD_测试版",
-          "autoloads": [
-            "IncidentModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-hxkzsq",
-          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
-          "autoloads": [
-            "EquipOverhaulModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 9 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "266f24590ed09f31a74c1c3a77cf34522500ebac30c40d405899f6bdbb27d0d1",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:29:50.701Z",
-      "updated_at": "2026-12-06T11:01:21.665Z"
     },
     {
       "id": "mod-qdgzra",
