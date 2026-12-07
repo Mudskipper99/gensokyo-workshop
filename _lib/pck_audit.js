@@ -127,14 +127,14 @@ export function parsePckBuffer(input) {
     metaList.push({ path: relPath, off, sz, fflags });
   }
 
-  const relBase = (flags & 2) !== 0;
+  // Godot PCK v2/v3/v4 规范：独立 .pck 中条目偏移一律叠加 fileBase（v0/v1 时 fileBase=0）
   const entries = [];
   let hasEncryptedEntry = false;
   for (const m of metaList) {
     if ((m.fflags & 1) !== 0) {
       hasEncryptedEntry = true;
     }
-    const actualOff = relBase ? fileBase + m.off : m.off;
+    const actualOff = fileBase + m.off;
     if (actualOff < 0 || m.sz < 0 || actualOff + m.sz > buf.byteLength) {
       throw new Error(`PCK 条目越界: ${m.path}`);
     }
