@@ -1,8 +1,73 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T12:50:52.809Z",
+  "updated_at": "2026-12-07T13:04:33.418Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-fxg9pw",
+      "title": "角色切换",
+      "version": "V1.0.0",
+      "author": "23号",
+      "category": "gameplay",
+      "description": "可以在游戏内切换操控的角色，支持切换原版角色和oc，mod里也内置了创建oc的功能。如果遇到bug，欢迎到群里@23号反馈",
+      "changelog": "",
+      "filename": "CharSwitch_V1.0.0.pck",
+      "size": 116404,
+      "sha256": "8413c19e8b37b38da972f2dd33be53761bc41ff7fe819747a23b59406e45eb60",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-fxg9pw-V1.0.0-a8bbi/CharSwitch_V1.0.0.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-fxg9pw-V1.0.0-a8bbi",
+      "release_tag": "mod-mod-fxg9pw-V1.0.0-a8bbi",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-fxg9pw-V1.0.0-a8bbi/manual_da7vo9kbp.txt",
+      "manual_type": "txt",
+      "manual_filename": "CharSwitch使用说明.txt",
+      "manual_size": 7021,
+      "mobile_package": {
+        "filename": "CharSwitch_V1.0.0.pck",
+        "asset_name": "mobile__mod-fxg9pw_89ib.pck",
+        "size": 116404,
+        "sha256": "8413c19e8b37b38da972f2dd33be53761bc41ff7fe819747a23b59406e45eb60",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-fxg9pw-V1.0.0-a8bbi/mobile__mod-fxg9pw_89ib.pck",
+        "release_tag": "mod-mod-fxg9pw-V1.0.0-a8bbi",
+        "autoloads": [
+          "CharSwitch.gd"
+        ],
+        "security_level": "safe",
+        "security_badge": "🟢 零联网绿标",
+        "zero_network": true,
+        "capabilities": [
+          "纯明文源码",
+          "零联网",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+        "updated_at": "2026-12-07T13:04:32.909Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "CharSwitch.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "43476c503d4805b6ca361ebd1342a0a496337f830142f297568ac92ded982005",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-07T13:04:07.061Z",
+      "updated_at": "2026-12-07T13:04:30.803Z"
+    },
     {
       "id": "mod-pabidw",
       "title": "东方沙盒_日文配音字幕MOD",
