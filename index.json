@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T20:08:12.012Z",
+  "updated_at": "2026-12-08T20:20:29.063Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,15 +9,15 @@
       "version": "v1.1",
       "author": "星云Blue_Sky",
       "category": "gameplay",
-      "description": "⚠️ 使用的是绘卷框架现有的 MOD 发现与开关逻辑，因此在新旧版本的绘卷框架上部分功能可能失灵。\n✅ 现支持 v2.12.1 绘卷。\n🐋 100% 大肥鱼代码。\n\n一个可以将绝大多数 MOD 的悬浮球、额外选项等收纳到一起的项目，同时也支持显示已有 MOD 的快捷键。\n可以在 ⚙ 设置里选择在侧栏隐藏哪些选项。\n如果找不到了，可按 F12 或直接打开 MOD 总控界面，在抽屉里打开 ModSideDockUI 就能重新唤出。\n\n【1.1】\n修复了悬浮球未被正确隐藏的 bug。",
+      "description": "⚠️ 使用的是绘卷框架现有的 MOD 发现与开关逻辑，因此在新旧版本的绘卷框架上部分功能可能失灵。\n✅ 现支持 v2.12.1 绘卷。\n🐋 100% 大肥鱼代码。\n\n一个可以将绝大多数 MOD 的悬浮球、额外选项等收纳到一起的项目，同时也支持显示已有 MOD 的快捷键。\n在 ⚙ 设置里选择在侧栏隐藏哪些选项。\n如果找不到了，可按 F12 或直接打开 MOD 总控界面，在抽屉里打开 ModSideDockUI 就能重新唤出。\n\n【1.1】\n修复了悬浮球未被正确隐藏的 bug。",
       "changelog": "",
       "filename": "MOD侧栏收纳器_v1.1.pck",
-      "size": 60933,
-      "sha256": "474d2f022da9693087cab25084b596ed73f30946a62159a91f053de9488e9d06",
+      "size": 61148,
+      "sha256": "422b451f0ab29c916f178da2cb1b50c7af66b82bf9c284a9f8dba5c3e3de58a3",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-wzdllw-v1.1-4sza3/mod-wzdllw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-wzdllw-v1.1-4sza3",
-      "release_tag": "mod-mod-wzdllw-v1.1-4sza3",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-wzdllw-v1.1-58rmm/mod-wzdllw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-wzdllw-v1.1-58rmm",
+      "release_tag": "mod-mod-wzdllw-v1.1-58rmm",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-08T18:19:42.846Z",
-      "updated_at": "2026-12-08T20:08:09.862Z"
+      "updated_at": "2026-12-08T20:20:26.449Z"
     },
     {
       "id": "mod-xz00qa",
