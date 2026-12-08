@@ -1,8 +1,84 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T09:51:51.687Z",
+  "updated_at": "2026-12-08T11:44:24.244Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-b9vqeq",
+      "title": "便携炼金盘",
+      "version": "v1.0",
+      "author": "大米洗澡",
+      "category": "gameplay",
+      "description": "炼金功能需要【购买魔理沙的便携炼金盘】或【灵魔属性大于84并且表明自己对炼金术有所了解】\n模组内有一些固定配方，也可以自己投入材料进行练成。\n模组练出的药物支持在部分模组的战斗中使用。\n并且可以练出神兵录模组中的高级装备",
+      "changelog": "",
+      "filename": "便携炼金盘_v1.0.pck",
+      "size": 76287,
+      "sha256": "06b7cde5ccabfabec580649d02c9e61f619d308fd6dcef4f1756e5ca4f9b19d0",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b9vqeq-v1.0-mt3f1/mod-b9vqeq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b9vqeq-v1.0-mt3f1",
+      "release_tag": "mod-mod-b9vqeq-v1.0-mt3f1",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b9vqeq-v1.0-mt3f1/cover_emsuuf8rc.png",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "PortableAlchemyUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-hxkzsq",
+          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+          "autoloads": [
+            "EquipOverhaulModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-8x9ha",
+          "title": "东方沙盒_极暗地牢_幻想深渊MOD_测试版",
+          "autoloads": [
+            "极暗地牢.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 5 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "486fce748f6d25b4dfdb01495f9b60542d4e4392745c374c0b6941fd1823c063",
+      "key_scheme": "author_v2",
+      "author_id": "大米洗澡",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-08T11:44:00.707Z",
+      "updated_at": "2026-12-08T11:44:22.176Z"
+    },
     {
       "id": "mod-ma0fq",
       "title": "魔法MOD",
