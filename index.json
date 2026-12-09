@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T18:45:12.560Z",
+  "updated_at": "2026-12-09T18:46:52.673Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 82836,
       "sha256": "86018b544f4a42d9ddf3a8dfc543ece8d6fc4e17a616c8c331e7df1e9ed8f886",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-wzdllw-v1.2.1-ha1rm/mod-wzdllw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-wzdllw-v1.2.1-ha1rm",
-      "release_tag": "mod-mod-wzdllw-v1.2.1-ha1rm",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-wzdllw-v1.2.1-hc8fo/mod-wzdllw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-wzdllw-v1.2.1-hc8fo",
+      "release_tag": "mod-mod-wzdllw-v1.2.1-hc8fo",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-08T18:19:42.846Z",
-      "updated_at": "2026-12-09T18:45:07.749Z"
+      "updated_at": "2026-12-09T18:46:49.659Z"
     },
     {
       "id": "1-2-2-3-mod-tycsg",
