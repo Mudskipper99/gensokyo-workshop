@@ -1,8 +1,73 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T10:06:42.310Z",
+  "updated_at": "2026-12-09T10:30:38.472Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-1youvg",
+      "title": "如果电话亭",
+      "version": "v1.0",
+      "author": "23号",
+      "category": "gameplay",
+      "description": "灵感源自哆啦A梦的「如果电话亭」：在游戏里打开本 MOD 面板，输入一句「如果……」的愿望并「拨号」，幻想乡的世界规则就会被临时改写。例如输入：如果大家都变成如同妈妈的存在，然后大家就会变得很会且很喜欢照顾人,之后，全幻想乡登场角色的性格、言行、态度与事件走向都会服从这条改写——大家真的会变得像妈妈一样，很会照顾人。",
+      "changelog": "",
+      "filename": "如果电话亭_v1.0.pck",
+      "size": 46734,
+      "sha256": "b7cf2511cbe8a9e9099e0cd9b84b5e97ca4162d024bd9d775e97d07a50f357d3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-1youvg-v1.0-zm28e/mod-1youvg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-1youvg-v1.0-zm28e",
+      "release_tag": "mod-mod-1youvg-v1.0-zm28e",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-1youvg-v1.0-zm28e/manual_fzljdnhux.txt",
+      "manual_type": "txt",
+      "manual_filename": "如果电话亭_使用说明书.txt",
+      "manual_size": 7122,
+      "mobile_package": {
+        "filename": "如果电话亭_v1.0.pck",
+        "asset_name": "mobile__mod-1youvg_m144.pck",
+        "size": 46734,
+        "sha256": "b7cf2511cbe8a9e9099e0cd9b84b5e97ca4162d024bd9d775e97d07a50f357d3",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-1youvg-v1.0-zm28e/mobile__mod-1youvg_m144.pck",
+        "release_tag": "mod-mod-1youvg-v1.0-zm28e",
+        "autoloads": [
+          "IfPhoneBooth.gd"
+        ],
+        "security_level": "safe",
+        "security_badge": "🟢 零联网绿标",
+        "zero_network": true,
+        "capabilities": [
+          "纯明文源码",
+          "零联网",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+        "updated_at": "2026-12-09T10:30:37.734Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "IfPhoneBooth.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "5af8d1e39310c958c81e7080afc1f6ddf778156d1b0d3ca67766bf792c4033bf",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-09T10:30:07.636Z",
+      "updated_at": "2026-12-09T10:30:35.123Z"
+    },
     {
       "id": "mod-w4cohq",
       "title": "幻想魔法",
