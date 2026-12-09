@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T14:37:07.978Z",
+  "updated_at": "2026-12-09T14:49:55.616Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-hxkzsq",
       "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
-      "version": "v0.3.3",
+      "version": "v0.3.4",
       "author": "A",
       "category": "gameplay",
       "description": "增加了装备栏、自动检索存档包裹中的装备品、新的采集与锻造系统。\n共包含左右手武器槽位、两个法宝槽位与三个饰品槽位。\n装备可增加原版的五维属性。强烈建议同时下载烈幻入弹幕对决MOD与动态异变MOD，与两者皆有联动。\n不如说本MOD就是为了烈幻入弹幕对决而设计的补强MOD。",
       "changelog": "",
-      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.3.3测试版.pck",
-      "size": 290867,
-      "sha256": "3a45c844c4898a8d1c36be328b33b361ecc03f02933939cfbcab2e63e245b7b6",
+      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.3.4测试版.pck",
+      "size": 297559,
+      "sha256": "9a26cea225fe3a81948c867ecf3077456c6b44737de5249861b5a9d776f35076",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.3-8f2q0/mod-hxkzsq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.3.3-8f2q0",
-      "release_tag": "mod-mod-hxkzsq-v0.3.3-8f2q0",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.4-8vipv/mod-hxkzsq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.3.4-8vipv",
+      "release_tag": "mod-mod-hxkzsq-v0.3.4-8vipv",
       "media_release_tag": "mod-mod-hxkzsq-v0.3.1-me8r0",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.1-me8r0/cover_a8rv1qm0a.webp",
       "cover_fit": "contain",
@@ -68,7 +68,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-30T15:55:09.672Z",
-      "updated_at": "2026-12-09T14:37:05.674Z"
+      "updated_at": "2026-12-09T14:49:53.023Z"
     },
     {
       "id": "mod-1youvg",
