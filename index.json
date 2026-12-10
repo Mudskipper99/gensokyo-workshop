@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:28:57.595Z",
+  "updated_at": "2026-12-10T15:30:22.883Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,9 +15,9 @@
       "size": 49031,
       "sha256": "150bd45071475e0d24bcf69158dfea47ffbf9bac56e3ee6f90ffcc1da710f0ec",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-fey1pg-v1.17-ppkpd/yuri-fey1pg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-fey1pg-v1.17-ppkpd",
-      "release_tag": "mod-yuri-fey1pg-v1.17-ppkpd",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-fey1pg-v1.17-prdri/yuri-fey1pg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-fey1pg-v1.17-prdri",
+      "release_tag": "mod-yuri-fey1pg-v1.17-prdri",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "yuri",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T05:21:08.595Z",
-      "updated_at": "2026-12-10T15:28:55.236Z"
+      "updated_at": "2026-12-10T15:30:19.587Z"
     },
     {
       "id": "1-2-2-3-mod-wvjjcw",
