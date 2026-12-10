@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T05:19:38.200Z",
+  "updated_at": "2026-12-10T05:20:14.477Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-jnebqg",
+      "title": "作弊菜单",
+      "version": "v1.4",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "作弊菜单_v1.4\n\n定位：作弊 / 调参面板。可以不装。\n\n【怎么用】\n- 游戏里按 Esc 打开 / 关闭\n- 还没创角的时候不会弹出来\n- 面板里改的都是本地数值，直接生效\n\n【能改什么】\n- 金钱：直接改成想要的值\n- 五维（体魄 / 灵魔 / 学艺 / 言胆 / 厨艺）：可以加减，升级和破限还是按游戏规则自己结算\n- 五维上限：直接改上限，想拉多高拉多高\n- 体力：可以改当前值，也能「锁定体力」——锁上以后每 0.2 秒回满上限\n- 背包格：改随身能带多少格\n- 好感：改对某个角色的好感\n- 时间：改第几天、几点\n\n【提示】\n- 锁体力适合想安心跑图 / 推剧情的时候，用完记得关；\n- 上限改过之后，实际数值还是要点属性面板里的升级来涨；\n- 改完把面板关掉再继续，免得跟别的界面叠在一起。",
+      "changelog": "",
+      "filename": "作弊菜单_v1.4.pck",
+      "size": 15738,
+      "sha256": "2b3aa3b77733af482039853947949b8d2248f6d7e8874b17b99dc70604c3ae25",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jnebqg-v1.4-3yqlb/mod-jnebqg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jnebqg-v1.4-3yqlb",
+      "release_tag": "mod-mod-jnebqg-v1.4-3yqlb",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "cheat_menu.gd"
+      ],
+      "dependencies": [],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-10T05:20:07.223Z",
+      "updated_at": "2026-12-10T05:20:11.191Z"
+    },
     {
       "id": "mod-oj1rsa",
       "title": "大地图移动",
