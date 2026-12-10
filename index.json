@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T05:04:41.749Z",
+  "updated_at": "2026-12-10T05:17:01.867Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-xb0jwg",
+      "title": "AI输入语义",
+      "version": "v1.7",
+      "author": "yuri",
+      "category": "gameplay",
+      "description": "AI输入语义_v1.7\n\n定位：输入解析 MOD。可以不装；装了以后 AI 会分清你在说话、在动、还是在想。\n\n【三条基本规则】\n1. 什么都不加的文字 = 旁白 / 动作 / 环境叙述。NPC 不会把它当成你说的话，\n   也不会回「你刚才说……」这种。\n2. 引号里的文字 = 你真的说出口的台词，在场角色听得见、会回应、会记住。\n   四种引号都认：「」『』“”\"\" 。\n3. 括号里的文字 = 心里话，NPC 默认听不到。\n   除非某个角色这一回合明确用了读心 / 他心通 / 精神感应，才可能知道大意和情绪，\n   而且不能逐字复述。\n\n【一段话可以三种都有】\n输入：我推开门，屋里很暗（她应该没发现我）“晚上好。”\n- NPC 听到的只有「晚上好。」\n- 旁白是「推开门、屋里很暗」\n- 括号里的「她应该没发现我」NPC 不知道\n\n【还有两条细节】\n- 你这一回合一句话都没说的时候，NPC 不会突然开口回应你。\n- 历史记录里存的是你的原话，不会带上「旁白/台词/心里话」这些分类标记。\n\n【提示】\n- 想让 NPC 接、想让剧情推进对话，就把话放引号里；\n- 心里话可以放心写，它不会穿帮（除非对方用读心能力）；\n- 旁白里的动作 NPC 会看见，但不会当成你说出口的话。",
+      "changelog": "",
+      "filename": "AI输入语义_v1.7.pck",
+      "size": 17233,
+      "sha256": "054e906cb8d07b241215d1da24901c8290ec82ca1148c5d5eaeb21ed264d3e29",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-xb0jwg-v1.7-3umgb/ai-xb0jwg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-xb0jwg-v1.7-3umgb",
+      "release_tag": "mod-ai-xb0jwg-v1.7-3umgb",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "input_semantics.gd"
+      ],
+      "dependencies": [],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "检出 1 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
+      "key_scheme": "author_v2",
+      "author_id": "yuri",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-10T05:16:55.674Z",
+      "updated_at": "2026-12-10T05:16:59.310Z"
+    },
     {
       "id": "ai-tei87a",
       "title": "AI自动生成选项V1.5",
