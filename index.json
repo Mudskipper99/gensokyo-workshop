@@ -1,8 +1,73 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T17:56:03.815Z",
+  "updated_at": "2026-12-10T18:36:21.279Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-mod-nxjafg",
+      "title": "东方沙盒_AI优化代理MOD_测试版",
+      "version": "V0.4.0",
+      "author": "清影",
+      "category": "gameplay",
+      "description": "###如有问题请在群里提交日志反馈###\n东方沙盒 AI优化代理MOD V0.4.0 测试版\n让 AI 回合更稳、更流畅，也更懂规则。\n\nV0.4.0 是面向游戏 1.2.4 的测试发布版。本版保留流式正文、JSON 修复、Prefill 稳定交付、PC/Android 自适应布局和人工确认，并新增三项默认关闭的实验功能：强复写、玩家行动一致性和双层文风\n动态守卫。\n\n内置高重复剧情检测、对象立绘恢复、防截断、正文格式和 AI 文风贴合等可选功能。实验性功能默认关闭，可避免干扰在线模型和其他 MOD。未知字段、其他 MOD 的提示词与脚本，以及游戏中人物、物品和状态数据都会尽量原样保留。简易诊断仅保存在内存，不记录 API Key、Authorization 或完整剧情。\n\n## 本版重点\nV0.4.0 重点改善“玩家明明写了要求，模型却没有落实”的问题。\n\n## 本版能做什么\n\n- 支持用 `【继续推进剧情，重点描述旧校舍庭院】` 指定剧情重点。\n- 支持用 `【切换地图至旧校舍入口】`、`【地图变换为旧校舍入口】` 指定地图目标。\n- 支持用 `【换上蓝白巫女服】` 指定衣物变化，并让后续正文保持这件衣服的连续状态。\n- 支持用 `【把护身符交给文文】` 处理当前行囊里确实存在的护身符，并在正文确认后同步库存移除。\n- 文风优化不再把“衣物、物品、地点、伤势、关系”等持续事实当成重复描写一并清掉。\n- 与其他 MOD 保持独立拆分：不共享代码、Hook 或状态文件，禁用、停止或移出 PCK 都能作为独立退出层。\n\n## 安全边界\n\n- 不知道准确地图 node_id 时，不猜地图 ID。\n- 不知道新物品来源和数量时，不凭空生成库存物品。\n- 正文没有执行成功或明确表示失败时，不自动换衣、不自动扣物品。\n- 普通文本、非标准回合和其他 MOD 的未知字段继续原样保留。\n- 禁用或正常退出时会尽力恢复游戏原接口，但不会覆盖玩家或另一个代理后来写入的新地址。\n\n## 推荐写法\n\n```text\n我在神社门前整理行装【继续推进剧情，重点描述前往旧校舍前的准备工作】\n```\n\n```text\n我动身出发【切换地图至旧校舍入口】\n```\n\n```text\n我打开衣柜【换上蓝白巫女服】\n```\n\n```text\n我取出护身符【把护身符交给文文】\n```\n\n普通圆括号仍用于内心戏，例如：\n\n```text\n我在长椅上坐着（我有点担心她）\n```\n\n内心戏只影响语气和人物反应，不会自动变成已经执行的动作。",
+      "changelog": "",
+      "filename": "东方沙盒_AI优化代理MOD_V0.4.0测试版.pck",
+      "size": 709584,
+      "sha256": "e04028bfd9d7a0469a5b42281c9732719997ab184aacbf01cfbb9c3591953540",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.4.0-wek59/ai-mod-nxjafg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.4.0-wek59",
+      "release_tag": "mod-ai-mod-nxjafg-V0.4.0-wek59",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.4.0-wek59/manual_hwe4k7khx.txt",
+      "manual_type": "txt",
+      "manual_filename": "玩家使用说明.txt",
+      "manual_size": 26333,
+      "mobile_package": {
+        "filename": "东方沙盒_AI优化代理MOD_V0.4.0测试版.pck",
+        "asset_name": "mobile__ai-mod-nxjafg_eisg.pck",
+        "size": 709584,
+        "sha256": "e04028bfd9d7a0469a5b42281c9732719997ab184aacbf01cfbb9c3591953540",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.4.0-wek59/mobile__ai-mod-nxjafg_eisg.pck",
+        "release_tag": "mod-ai-mod-nxjafg-V0.4.0-wek59",
+        "autoloads": [
+          "THAIProxyModUI.gd"
+        ],
+        "security_level": "danger",
+        "security_badge": "🔴 高危预警·需严审",
+        "zero_network": false,
+        "capabilities": [
+          "纯明文源码",
+          "含网络/外链能力",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+        "updated_at": "2026-12-10T18:36:20.405Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "THAIProxyModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
+      "key_scheme": "author_v2",
+      "author_id": "清影",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-11-30T11:51:04.166Z",
+      "updated_at": "2026-12-10T18:36:18.523Z"
+    },
     {
       "id": "yuri-fey1pg",
       "title": "Yuri大无敌",
@@ -1599,71 +1664,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T01:29:57.970Z",
       "updated_at": "2026-12-07T20:01:09.736Z"
-    },
-    {
-      "id": "ai-mod-nxjafg",
-      "title": "东方沙盒_AI优化代理MOD_测试版",
-      "version": "V0.3.9",
-      "author": "清影",
-      "category": "gameplay",
-      "description": "###如有问题请在群里提交日志反馈###\n东方沙盒 AI优化代理MOD V0.3.9 测试版\n让 AI 回合更稳、更流畅，也更懂规则。\n\nV0.3.9 是面向游戏 1.2.4 的测试发布版。本版保留流式正文、JSON 修复、Prefill 稳定交付、PC/Android 自适应布局和人工确认，并新增三项默认关闭的实验功能：强复写、玩家行动一致性和双层文风\n动态守卫。\n\n内置高重复剧情检测、对象立绘恢复、防截断、正文格式和 AI 文风贴合等可选功能。实验性功能默认关闭，可避免干扰在线模型和其他 MOD。未知字段、其他 MOD 的提示词与脚本，以及游戏中人物、物品和状态数据都会尽量原样保留。简易诊断仅保存在内存，不记录 API Key、Authorization 或完整剧情。\n\n## 本版重点\n本版基于 V0.3.8 发布物继续修复，配置 schema 保持 `12`，policy 保持 `9`，\n不新增配置迁移，也不改变已有玩家配置。\n\n## 强复写\n\n- 玩家确认强复写后，在游戏中撤回并重发相同行动即可执行一次强复写。\n- 兼容游戏在撤回重发时将回合号递增 `1`。\n- 玩家提交、流式显示、结算、复审和自动重写期间，强复写入口自动置灰并显示\n  “回合处理中”，代理端也会拒绝绕过界面的请求。\n- 修复带 assistant prefill 的重发请求把 prefill 与完整回合 JSON 重复拼接，\n  导致误报“JSON 解析失败”的问题。\n- 强复写失败时保留候选，不覆盖原正文；成功时仍只替换 `narrative`，\n  立绘、结算和未知 MOD 字段保持不变。\n\n## 玩家行动与正文\n\n- 玩家行动新增分隔符交叉判断：普通圆括号中的内心戏只影响语气和人物反应；\n  `【】`、`[]`、`{}` 及带命令语义的圆括号内容按强制要求处理。\n- 括号内的“推进时间、续写剧情、写出人物回应、不要停在等待玩家”等要求会进入\n  强制清单，并在游戏回合前再次强调，避免被长提示词稀释。\n- 明确时间推进要求会写入 `time_cost_mins`；模型返回时长少于明示时长时，\n  结算阶段补足到明示分钟数，模糊的“过一会儿”不会擅自猜测具体分钟数。\n- 穿衣、换衣、脱衣、披上、补衣和衣物破损会要求同步\n  `state_and_memory_updates.update_outfit_to`，不会只修改正文。\n- 模型误写顶层 `current_outfit`、`new_outfit`、`outfit`、`clothing` 时，\n  代理会在标准字段缺失时复制到 `update_outfit_to`，原字段继续保留，避免破坏\n  其他 MOD 数据。\n- 吃饭、进食和饮用会识别为饮食行动。食物来自行囊时要求使用\n  `inventory_changes.remove_items` 扣除准确名称；实际耗时写入\n  `time_cost_mins`；购买食物同时检查 `money_delta` 与\n  `inventory_changes.add_items`。\n- 游戏没有单独的 `eat` 字段。普通茶屋用餐只要求正文、时间和规则允许的数值，\n  不会因为“吃饭”自动扣除物品、补满体力或凭空生成食物。\n- 当前行动上下文新增 `inventory_directions`、`time_advance_requested`、\n  `time_advance_minutes`、`narrative_progression_requested`、\n  `outfit_change_requested`、`food_action_requested` 和\n  `food_from_inventory_requested`，便于模型按游戏真实字段结算。\n- 普通物品消耗新增当前 `pocket_items`、`key_items` 精确名称匹配：\n  “使用护身符、把符纸交给文文、递给 NPC、吃掉随身食物”等会进入\n  `inventory_changes.remove_items` 提醒；没有物品名的“使用轻功”不会误扣库存。\n- 修复 `你好\\n！` 被拆开的问题，流式显示不会提前显示半句或丢失后续标点。\n- 普通半句中的单个换行会并回同段，完整句末或双换行仍保留段落。\n- 文本还原的 `\\n`、CRLF 和流式预填充内容继续保持安全处理。\n\n## 诊断与构建\n\n- 简易诊断不再显示未替换的 `%d`、`%s` 占位符。\n- 时间线保持最多 24 条请求，只记录脱敏聚合信息，不写入 API Key、\n  Authorization 或完整正文。\n- PCK 构建不再误收录 `.pck.sha256`，测试 PCK 只包含四个运行文件。\n\n## 使用边界\n\n- 强复写不会主动控制游戏执行撤回操作。候选准备完成后，仍需由玩家在游戏中\n  撤回并重发相同行动。\n- 已经发送到游戏的流式正文不能事后撤回；强复写只处理尚可重发的候选回合。\n- 本轮已完成默认路径、实验格式与扩展补写预算、文风贴合、带 prefill 的强复写\n  重发、括号内时间/续写/穿衣/吃饭、非流式与流式路径和混合 MOD 压力回归。",
-      "changelog": "",
-      "filename": "东方沙盒_AI优化代理MOD_V0.3.9测试版.pck",
-      "size": 679820,
-      "sha256": "051586b5a5ec9eb5e4dd9a2ff96b42109bbc5500d8d0bbfec8218ea1f5c88e7a",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.9-jm0ex/ai-mod-nxjafg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-mod-nxjafg-V0.3.9-jm0ex",
-      "release_tag": "mod-ai-mod-nxjafg-V0.3.9-jm0ex",
-      "media_release_tag": "mod-ai-mod-nxjafg-V0.3.9-gr379",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.9-gr379/manual_dgqlfo0kt.txt",
-      "manual_type": "txt",
-      "manual_filename": "玩家使用说明.txt",
-      "manual_size": 24113,
-      "mobile_package": {
-        "filename": "东方沙盒_AI优化代理MOD_V0.3.9测试版.pck",
-        "asset_name": "mobile__ai-mod-nxjafg_lxq5.pck",
-        "size": 679820,
-        "sha256": "051586b5a5ec9eb5e4dd9a2ff96b42109bbc5500d8d0bbfec8218ea1f5c88e7a",
-        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-mod-nxjafg-V0.3.9-jm0ex/mobile__ai-mod-nxjafg_lxq5.pck",
-        "release_tag": "mod-ai-mod-nxjafg-V0.3.9-jm0ex",
-        "autoloads": [
-          "THAIProxyModUI.gd"
-        ],
-        "security_level": "danger",
-        "security_badge": "🔴 高危预警·需严审",
-        "zero_network": false,
-        "capabilities": [
-          "纯明文源码",
-          "含网络/外链能力",
-          "本地存档/配置读写"
-        ],
-        "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-        "updated_at": "2026-12-07T17:27:09.549Z"
-      },
-      "dual_platform": true,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "THAIProxyModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 5 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "8c3d868f2e6e4fd6863bfe02ab67fc97f9dc9639eab4987973e5cb1bee282d3f",
-      "key_scheme": "author_v2",
-      "author_id": "清影",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-11-30T11:51:04.166Z",
-      "updated_at": "2026-12-07T17:27:06.006Z"
     },
     {
       "id": "token-mod-psqgow",
