@@ -1,8 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T11:08:47.174Z",
+  "updated_at": "2026-12-10T11:39:08.801Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "ai-tei87a",
+      "title": "AI自动生成选项V1.5.1",
+      "version": "v1.5.1",
+      "author": "Jiemi天狗",
+      "category": "gameplay",
+      "description": "-每回合正文生成后，在输入框上方给出 3 个不同的行动选项；点击即等同玩家输入该文本。\n-懒得打字玩家的福音。AI代劳！根据选项弹出就可以选择啦。\n-V1.5.1更新  无尽的综合体验优化,还有修了bug。\n\n有bug的话可以评论区反馈x。\n\n-如果没有选项的话，则可能是本轮api未返回选项，此时发条新的手动输入行动即可更新选项。\n-功能性小模组，并没有对本体做大的改动。\n-左侧小开关 ◂ / ▸ 可手动收起 / 展开；↺可以显示选项更新状态。\n-打开游戏内弹窗（主菜单、地图等）时，选项自动让位隐藏。\n\n-刷新按钮什么时候是灰的？：\n---------------------------------------------------------------\n　以下两种情况 ↺ 会变灰、点了也没反应：\n　1）正文正在生成\n　　 · 你点了选项、回合结果还没回来\n　　 · 游戏刚开始流式输出正文\n　　 · 正文在最近 1.2 秒内还在变化\n\n　2）本回合生成失败\n　　 · 游戏回合结束了，但 AI 没有按格式返回 player_options\n　　 · 这一回合就没有新选项（上一批选项会保留、仍可点）\n　　 · 此时 ↺ 没有东西可刷新，所以置灰\n\n　3）手机端版本中，刷新会向api发起一个短请求以输出新选项，\n这会有额外的小token消耗。\n\n　下一回合正常生成后，↺ 会自动恢复可点。",
+      "changelog": "",
+      "filename": "AI自动生成选项V1.5.pck",
+      "size": 53279,
+      "sha256": "f3193b8aff9b6d52965635ad0bf67fd02f69e8376e4a9b35587856e11f4f5e94",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.5.1-hi1du/ai-tei87a.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-tei87a-v1.5.1-hi1du",
+      "release_tag": "mod-ai-tei87a-v1.5.1-hi1du",
+      "media_release_tag": "mod-ai-tei87a-v1.1-6lztv",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-V1.3-snnqk/cover_7snehe5n4.webp",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.5-uuump/manual_guuprbs6f.txt",
+      "manual_type": "txt",
+      "manual_filename": "AI自动生成选项V1.5_说明.txt",
+      "manual_size": 4144,
+      "mobile_package": {
+        "filename": "AI自动生成选项V1.4_手机版.pck",
+        "asset_name": "mobile__ai-tei87a_xagr.pck",
+        "size": 31941,
+        "sha256": "f6f525f461caea7d7b52db9fce81d9b95faf6265b74e35c4baa6166d53729137",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.4-emsr8/mobile__ai-tei87a_xagr.pck",
+        "release_tag": "mod-ai-tei87a-v1.4-emsr8",
+        "autoloads": [
+          "ChoiceBar.gd"
+        ],
+        "security_level": "warn",
+        "security_badge": "🟡 含外链/联网能力",
+        "zero_network": false,
+        "capabilities": [
+          "纯明文源码",
+          "含网络/外链能力",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "检出 3 项中危/联网提示，请站长审核源码确认用途。",
+        "updated_at": "2026-12-07T14:47:56.698Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ChoiceBar.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "f98945d9615e287e7b78ac6720a9c4d508dfe91be4c54bf5c2c08b2c5da126ac",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-02T13:12:21.335Z",
+      "updated_at": "2026-12-10T11:39:06.733Z"
+    },
     {
       "id": "mod-krlfaq",
       "title": "外界",
@@ -316,72 +382,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T05:16:55.674Z",
       "updated_at": "2026-12-10T05:16:59.310Z"
-    },
-    {
-      "id": "ai-tei87a",
-      "title": "AI自动生成选项V1.5",
-      "version": "v1.5",
-      "author": "Jiemi天狗",
-      "category": "gameplay",
-      "description": "-每回合正文生成后，在输入框上方给出 3 个不同的行动选项；点击即等同玩家输入该文本。\n-懒得打字玩家的福音。AI代劳！根据选项弹出就可以选择啦。\n-V1.5更新  无尽的综合体验优化...！\n\n-如果没有选项的话，则可能是本轮api未返回选项，此时发条新的手动输入行动即可更新选项。\n-功能性小模组，并没有对本体做大的改动。\n-左侧小开关 ◂ / ▸ 可手动收起 / 展开；↺可以显示选项更新状态。\n-打开游戏内弹窗（主菜单、地图等）时，选项自动让位隐藏。\n\n-刷新按钮什么时候是灰的？：\n---------------------------------------------------------------\n　以下两种情况 ↺ 会变灰、点了也没反应：\n　1）正文正在生成\n　　 · 你点了选项、回合结果还没回来\n　　 · 游戏刚开始流式输出正文\n　　 · 正文在最近 1.2 秒内还在变化\n\n　2）本回合生成失败\n　　 · 游戏回合结束了，但 AI 没有按格式返回 player_options\n　　 · 这一回合就没有新选项（上一批选项会保留、仍可点）\n　　 · 此时 ↺ 没有东西可刷新，所以置灰\n\n　3）手机端版本中，刷新会向api发起一个短请求以输出新选项，\n这会有额外的小token消耗。\n\n　下一回合正常生成后，↺ 会自动恢复可点。",
-      "changelog": "",
-      "filename": "AI自动生成选项V1.5.pck",
-      "size": 52519,
-      "sha256": "8bc8c90990863ff732a579c2ad3bdc30f90276cff517acc1dd76fc05b0a955a5",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.5-uuump/ai-tei87a.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-ai-tei87a-v1.5-uuump",
-      "release_tag": "mod-ai-tei87a-v1.5-uuump",
-      "media_release_tag": "mod-ai-tei87a-v1.1-6lztv",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-V1.3-snnqk/cover_7snehe5n4.webp",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.5-uuump/manual_guuprbs6f.txt",
-      "manual_type": "txt",
-      "manual_filename": "AI自动生成选项V1.5_说明.txt",
-      "manual_size": 4144,
-      "mobile_package": {
-        "filename": "AI自动生成选项V1.4_手机版.pck",
-        "asset_name": "mobile__ai-tei87a_xagr.pck",
-        "size": 31941,
-        "sha256": "f6f525f461caea7d7b52db9fce81d9b95faf6265b74e35c4baa6166d53729137",
-        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-ai-tei87a-v1.4-emsr8/mobile__ai-tei87a_xagr.pck",
-        "release_tag": "mod-ai-tei87a-v1.4-emsr8",
-        "autoloads": [
-          "ChoiceBar.gd"
-        ],
-        "security_level": "warn",
-        "security_badge": "🟡 含外链/联网能力",
-        "zero_network": false,
-        "capabilities": [
-          "纯明文源码",
-          "含网络/外链能力",
-          "本地存档/配置读写"
-        ],
-        "audit_summary": "检出 3 项中危/联网提示，请站长审核源码确认用途。",
-        "updated_at": "2026-12-07T14:47:56.698Z"
-      },
-      "dual_platform": true,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "ChoiceBar.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 7 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "f98945d9615e287e7b78ac6720a9c4d508dfe91be4c54bf5c2c08b2c5da126ac",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-02T13:12:21.335Z",
-      "updated_at": "2026-12-10T08:17:01.968Z"
     },
     {
       "id": "mod-wzdllw",
