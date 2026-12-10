@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T01:05:15.392Z",
+  "updated_at": "2026-12-10T04:45:28.314Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -1505,51 +1505,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-03T17:09:03.448Z",
       "updated_at": "2026-12-07T10:48:21.626Z"
-    },
-    {
-      "id": "yuri-mod-zkgqpw",
-      "title": "东方沙盒_Yuri实用小功能合集MOD",
-      "version": "v1.0",
-      "author": "yuri",
-      "category": "gameplay",
-      "description": "",
-      "changelog": "",
-      "filename": "东方沙盒_Yuri实用小功能合集MOD_v1.0.pck",
-      "size": 17135,
-      "sha256": "43c9edde581fdbf3ac2f65f082fa0e26e86bd8ceca3b4a0f23bd6dce759ce6f1",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-yuri-mod-zkgqpw-v1.0-5br31/yuri-mod-zkgqpw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-yuri-mod-zkgqpw-v1.0-5br31",
-      "release_tag": "mod-yuri-mod-zkgqpw-v1.0-5br31",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
-      "mobile_package": null,
-      "dual_platform": false,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "YuriUtilsModUI.gd"
-      ],
-      "dependencies": [],
-      "security_level": "safe",
-      "security_badge": "🟢 零联网绿标",
-      "zero_network": true,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
-      "update_key_hash": "94a0c53290a4e8a3163d4c0409705033b1a9c09877fdd72d4e5ec500664fc550",
-      "key_scheme": "author_v2",
-      "author_id": "yuri",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-07T10:47:05.598Z",
-      "updated_at": "2026-12-07T10:47:12.819Z"
     },
     {
       "id": "yuri-avpxcq",
