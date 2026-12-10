@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T10:34:27.948Z",
+  "updated_at": "2026-12-10T10:45:55.060Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-krlfaq",
       "title": "外界",
-      "version": "v1.27",
+      "version": "v1.29",
       "author": "yuri",
       "category": "gameplay",
       "description": "定位：外界地图与内容包。可以不装，不影响其它 MOD。\n\n一、地图上有哪些地方\n- 外界·自己家：客厅、卧室、厨房、浴室、储物间（偏房）\n- 外界街区\n- 旧巷通道（狸猫商人在这儿摆摊）\n- 麦德鸡\n- 菠菜交易所\n- 守矢神社（含早苗的房间）\n- 无名之丘深处的裂隙，通往幻想乡\n\n二、货币与兑换\n- 外界用「門」，和幻想乡的「文」不通用\n- 找旧巷的狸猫商人兑换：10門 = 3文\n- 双向都行：用文换門是 3 文 = 10 門（余数不计）；用門换文是 10 門 = 3 文\n- 还能把随身的东西卖给他：食物 10 門，其它杂物 6 門，关键道具不收\n\n三、麦德鸡\n- 打工：时薪 1230 門，每天一次，每次体力 −50\n  - 可选上 4 小时（4920 門）或 6 小时（7380 門）\n- 点单：先点单再买\n  - 炸鸡 200 門，体力 +35\n  - 汉堡 100 門，体力 +45\n  - 可乐 150 門，体力 +18\n  - 套餐 550 門，体力 +70\n\n四、菠菜交易所\n- 电子彩票 500 門 一张，每天最多 3 张，3 天一期，18:00 开奖\n- 奖级按号码里相同数字的个数：4 个 350 門 / 5 个 3000 門 / 6 个 5 万 / 7 个 10 万 / 8 个 30 万 / 9 个 1000 万門\n- 站点里有「查看规则」，随时能翻\n\n五、守矢神社与早苗\n- 参拜：投香火钱，正常参拜演出\n- 和早苗聊天：她会按当前日期主动提起外界的话题\n- 好感到 45：说话会触发邀请，去她房间玩游戏\n- 之后神社多一个「绕去早苗的房间」入口，可以聊天、一起玩游戏、回参道\n\n六、两条时间线\n- 第一次进外界会问你「要不要扰乱时间线」\n- 早苗线（选『是的』）：从 2004 年 4 月开始提前认识早苗；30 个外界天后切到 2007-04-01，\n  守矢神社变旧址、狸猫摊位和裂隙搬到旧址、旧巷封上\n- 正史线（选『算了』）：外界直接按 2007-04-01 算，神社一开始就是旧址\n\n七、外界的规矩\n- 普通人看不见超自然：用灵力 / 妖力 / 符卡 / 法术 / 飞行被警察撞见会进「外界治安」结局\n- 口头提幻想乡、妖怪这些词，会被「世界」警告（八云紫会出来打圆场），不抓人\n- 外界没有符卡规则，起冲突只能靠躲、跑、嘴或者普通能力\n\n八、同伴与裂隙\n- 带同伴穿过裂隙：同伴好感要在 45 以上\n- 非人同伴需要有人替她遮掩（魔理沙 / 八云紫 / 八云蓝 / 帕秋莉 / 爱丽丝同行，\n  或者你自己灵魔或学艺 30 以上，或者人物设定里写了魔法 / 幻术 / 伪装 / 变化 / 结界）\n- 灵魔不到 15 看不清裂隙\n\n九、日历与其他\n- 客厅和卧室有「📅 查看日历」，显示当前外界年月日\n- 家里的厨房冰箱 20 格（只放食材和食物），储物间箱子 150 格\n- 无名之丘：有梅蒂欣的传闻（好感 45 相关）；铃兰深处有裂隙按钮\n\n十、这套修过的问题（都已修好）\n- 点「和狸猫商人兑换」后右侧面板会空掉、只能退游戏\n- 菠菜交易所、日历、属性/行囊/记事本/存读档按钮被挤掉\n- 刚进自己家只剩一个「返回客厅」\n- 穿裂隙时报错、落点变成空节点\n- 門 / 早苗线 / 冰箱 / 打工记录一读档就清零\n\n【提示】\n- 右侧「前往相邻地点」里没去过的地方显示「？？？」，那是原版迷雾，点进去能到。\n- 狸猫商人在旧巷；早苗线到 2007 后会搬到守矢神社旧址。",
       "changelog": "",
-      "filename": "外界_v1.27.pck",
-      "size": 3910693,
-      "sha256": "5ca3e7a7bd2a2f69328cdc82d20894da712cd653fc8f769ee5bc4b8526d1e570",
+      "filename": "外界_v1.29.pck",
+      "size": 3912189,
+      "sha256": "d79e69f0b405c999b98da2355affc951f77c6e81b055a23742d62dd9172ec00b",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-krlfaq-v1.27-f5tqu/mod-krlfaq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-krlfaq-v1.27-f5tqu",
-      "release_tag": "mod-mod-krlfaq-v1.27-f5tqu",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-krlfaq-v1.29-flkho/mod-krlfaq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-krlfaq-v1.29-flkho",
+      "release_tag": "mod-mod-krlfaq-v1.29-flkho",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -47,7 +47,7 @@
       "author_id": "yuri",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T05:22:16.135Z",
-      "updated_at": "2026-12-10T10:34:27.948Z"
+      "updated_at": "2026-12-10T10:45:52.216Z"
     },
     {
       "id": "yuri-fey1pg",
