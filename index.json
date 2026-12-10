@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T22:45:33.044Z",
+  "updated_at": "2026-12-10T22:45:56.497Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -15,11 +15,11 @@
       "size": 61575,
       "sha256": "9f24d5b64bb808c24ff15fd2c05a50196bb40aa498c7556d02c2d72a03ac3074",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-5b00h/mod-bwohgg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-bwohgg-v1.0-5b00h",
-      "release_tag": "mod-mod-bwohgg-v1.0-5b00h",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-5biu8/mod-bwohgg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-bwohgg-v1.0-5biu8",
+      "release_tag": "mod-mod-bwohgg-v1.0-5biu8",
       "media_release_tag": "",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-5b00h/cover_i5au1vcji.webp",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-5biu8/cover_i5bdej8uc.webp",
       "cover_fit": "cover",
       "manual_url": "",
       "manual_type": "",
@@ -57,7 +57,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T22:45:17.489Z",
-      "updated_at": "2026-12-10T22:45:28.761Z"
+      "updated_at": "2026-12-10T22:45:53.522Z"
     },
     {
       "id": "ai-mod-nxjafg",
