@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:29:19.315Z",
+  "updated_at": "2026-12-10T16:29:29.795Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -18,8 +18,8 @@
       "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-dvbiiq-v1.0-rt3lw/mod-dvbiiq.pck",
       "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-dvbiiq-v1.0-rt3lw",
       "release_tag": "mod-mod-dvbiiq-v1.0-rt3lw",
-      "media_release_tag": "",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-dvbiiq-v1.0-rt3lw/cover_hrqwszzzi.png",
+      "media_release_tag": "mod-mod-dvbiiq-v1.0-rt3lw",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-dvbiiq-v1.0-rt3lw/cover_hrvd3lx0x.png",
       "cover_fit": "cover",
       "manual_url": "",
       "manual_type": "",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T16:25:51.661Z",
-      "updated_at": "2026-12-10T16:29:19.315Z"
+      "updated_at": "2026-12-10T16:29:29.795Z"
     },
     {
       "id": "yuri-fey1pg",
