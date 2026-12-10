@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T23:05:21.109Z",
+  "updated_at": "2026-12-10T23:06:31.159Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -12,13 +12,13 @@
       "description": "================================================\n  东方幻想乡沙盒 — 立绘风格一键切换 MOD (v1.0.0)\n  PortraitStyleSwitcherModUI\n================================================\n\n【MOD 简介】\n当角色同时安装了多套不同画风的立绘（例如自制 AI 立绘、社区移植常服、经典常服、游戏原版立绘等）时，本 MOD 可在不删除任何本地图片文件的前提下，实现全员或单角色的一键切换立绘风格、自定义最高优先画风，并在切换后立即热刷新当前舞台立绘。\n\n【核心功能】\n1. 四种全局一键风格模式（切换即实时刷新舞台）：\n   - ⭐ 优先画风（默认）：优先使用你标记为「★ 优先画风」的立绘套装；未单独标记的角色默认使用外部移植高清常服，自动过滤重叠旧原版 PNG。\n   - 📘 经典 / 旧版常服：一键切换至「经典常服站姿」或次选常服。\n   - 🎞️ 游戏原版立绘：一键切回游戏原版立绘（自动兼容并协调《剧情文本驱动立绘切换模式》MOD，不冲突）。\n   - 🔀 全部风格共存：解除同位常服过滤，所有画风自由混用。\n\n2. 单角色独立切换 + 实时立绘缩略图预览：\n   - 自动扫描并识别每位角色拥有的全部常服风格分组，无需手动编辑配置文件。\n   - 可对任意角色单独锁定某套常服（如双常服角色一键切换造型），支持搜索角色名、按「多风格角色 / 当前在场 / 已设优先 / 全部角色」筛选。\n\n3. 自定义「★ 优先画风」清单：\n   - 点击面板中的「★ 编辑优先画风」，再点击任意角色的常服风格按钮，即可将其加入或移出最高优先清单，适合长期使用自己喜欢的画风或自制立绘包。\n\n4. 保留特殊换装 & 保持当前表情：\n   - 默认开启「保留特殊换装」：泳装、兔女郎、女仆装、婚纱、浴衣、睡衣、内衣、私服、战损及亲密差分均完整保留，剧情触发换装时自动补齐，换回常服时自动回到你的主推画风。\n   - 默认开启「切换时保持当前表情」：切换画风时自动按当前情绪（微笑/害羞/生气/委屈/严肃/平静等）匹配最贴合的表情。\n\n5. 无损可逆：\n   - 所有切换仅在游戏内存图库中动态过滤，绝不删除、移动或修改你的任何立绘原图；停用或卸载 MOD 后立即恢复原样。\n\n【安装方法】\n方式一（推荐 · 东方幻想绘卷框架启动器）：\n  直接将本压缩包（或包内的 `东方沙盒_立绘风格一键切换MOD_v1.0.pck`）拖入启动器的「MOD 符卡」界面，或放入你的符卡库 `mods` 文件夹后点击「重新扫描」并勾选启用即可。\n  * 若同时安装了 `NarrativePortraitMode.pck`（剧情文本驱动立绘切换），建议将本 MOD 排在其后面，或直接点一次「一键排序」。\n\n方式二（手动放置）：\n  将 `东方沙盒_立绘风格一键切换MOD_v1.0.pck` 复制到游戏 MOD 目录并启用。\n\n【游戏内操作与快捷键】\n- 右侧菜单栏自动嵌入「🎨 风格：... (Alt+S)」按钮（也可在 F12 MOD 抽屉中打开）：\n  · 左键点击 / 按 Alt+S：打开或关闭「立绘风格一键切换」面板\n  · 右键点击 / 按 Alt+Shift+S：不打开面板，直接一键循环切换全员立绘风格\n  · 按 Esc：关闭当前面板\n\n【配置文件位置】\n- 你的个人偏好会自动保存在：`user://mods/portrait_style_switcher_cfg.json`\n- 本发布包不含任何预设的个人配置，首次启动后会根据你的本地立绘库自动识别并生成干净配置。\n\n【兼容说明】\n- 适用引擎：Godot 4（《幻想乡沙盒》及东方幻想绘卷框架）\n- 已做好与《全员立绘强制登场 (ForcePortraitsModUI)》的联动兼容。",
       "changelog": "",
       "filename": "东方沙盒_立绘风格一键切换MOD_v1.0.pck",
-      "size": 61575,
-      "sha256": "9f24d5b64bb808c24ff15fd2c05a50196bb40aa498c7556d02c2d72a03ac3074",
+      "size": 61663,
+      "sha256": "4bdf125c36249de59051dcfc6155284dd698a25ceb0d686f0aee9a46ad4b42dd",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-5biu8/mod-bwohgg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-bwohgg-v1.0-5biu8",
-      "release_tag": "mod-mod-bwohgg-v1.0-5biu8",
-      "media_release_tag": "",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-61zfc/mod-bwohgg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-bwohgg-v1.0-61zfc",
+      "release_tag": "mod-mod-bwohgg-v1.0-61zfc",
+      "media_release_tag": "mod-mod-bwohgg-v1.0-5biu8",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-bwohgg-v1.0-5biu8/cover_i5bdej8uc.webp",
       "cover_fit": "cover",
       "manual_url": "",
@@ -57,7 +57,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T22:45:17.489Z",
-      "updated_at": "2026-12-10T23:05:21.109Z"
+      "updated_at": "2026-12-10T23:06:28.049Z"
     },
     {
       "id": "ai-mod-nxjafg",
