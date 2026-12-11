@@ -1,8 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T13:08:57.572Z",
+  "updated_at": "2026-12-11T14:34:04.540Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-vymxmw",
+      "title": "东方沙盒_幻想乡随机安科与好感骰MOD",
+      "version": "v1.22",
+      "author": "弹涂",
+      "category": "gameplay",
+      "description": "v1.22 更新：\n\n优化 AI 推荐稳定性（延长超时、默认低思考量、增强解析与失败提示）；\n安价与大成功/大失败生成新增在场角色人设联动；\n未经 AI 推荐直接投掷后，支持补点一次 AI 推荐修改并重投。\n\n在游戏内提供10个选项与骰子，与角色初见投掷初始好感度骰，与角色道别后提升好感度投掷。",
+      "changelog": "",
+      "filename": "东方沙盒_幻想乡随机安科与好感骰MOD_v1.22.pck",
+      "size": 131222,
+      "sha256": "7ff63b0e045161b6a3c68641b48f05ccb4bafd6f20e574cdc440813d40704702",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-vymxmw-v1.22-36u6p/mod-vymxmw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-vymxmw-v1.22-36u6p",
+      "release_tag": "mod-mod-vymxmw-v1.22-36u6p",
+      "media_release_tag": "mod-mod-vymxmw-v1.21-qz8zf",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-vymxmw-v1.21-qz8zf/cover_a6l11wrfr.webp",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": {
+        "filename": "东方沙盒_幻想乡随机安科与好感骰MOD_手机特供版_v1.22.pck",
+        "asset_name": "mobile__mod-vymxmw_6t3f.pck",
+        "size": 128356,
+        "sha256": "6180c9e87702b9cfdde6bc1d335c4019184b3dda64e675553a66b5ebf7603103",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-vymxmw-v1.22-36u6p/mobile__mod-vymxmw_6t3f.pck",
+        "release_tag": "mod-mod-vymxmw-v1.22-36u6p",
+        "autoloads": [
+          "AnkaModUI.gd"
+        ],
+        "security_level": "warn",
+        "security_badge": "🟡 含外链/联网能力",
+        "zero_network": false,
+        "capabilities": [
+          "纯明文源码",
+          "含网络/外链能力",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "检出 11 项中危/联网提示，请站长审核源码确认用途。",
+        "updated_at": "2026-12-11T14:34:03.461Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "AnkaModUI.gd"
+      ],
+      "dependencies": [],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 11 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-11-28T03:34:15.366Z",
+      "updated_at": "2026-12-11T14:34:01.866Z"
+    },
     {
       "id": "token-mod-psqgow",
       "title": "东方沙盒_Token节流与缓存优化MOD_测试版",
@@ -3971,46 +4037,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T11:28:50.587Z",
       "updated_at": "2026-11-29T11:29:06.214Z"
-    },
-    {
-      "id": "mod-vymxmw",
-      "title": "东方沙盒_幻想乡随机安科与好感骰MOD",
-      "version": "v1.21",
-      "author": "弹涂",
-      "category": "gameplay",
-      "description": "在游戏内提供10个选项与骰子，与角色初见投掷初始好感度骰，与角色道别后提升好感度投掷。",
-      "changelog": "",
-      "filename": "东方沙盒_幻想乡随机安科与好感骰MOD_v1.21.pck",
-      "size": 123841,
-      "sha256": "ef91ab48bac784a591710cabeb3255a1a8332d2a8af6deb876bb3716341ddf8d",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-vymxmw-v1.21-qz8zf/mod-vymxmw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-vymxmw-v1.21-qz8zf",
-      "release_tag": "mod-mod-vymxmw-v1.21-qz8zf",
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "AnkaModUI.gd"
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 8 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
-      "key_scheme": "author_v2",
-      "author_id": "弹涂",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T03:34:15.366Z",
-      "updated_at": "2026-12-05T08:59:14.089Z",
-      "dependencies": [],
-      "media_release_tag": "mod-mod-vymxmw-v1.21-qz8zf",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-vymxmw-v1.21-qz8zf/cover_a6l11wrfr.webp",
-      "cover_fit": "cover"
     },
     {
       "id": "mod-5d0rg",
