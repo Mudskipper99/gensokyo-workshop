@@ -1,8 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T12:58:56.709Z",
+  "updated_at": "2026-12-11T13:03:37.612Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "token-mod-psqgow",
+      "title": "东方沙盒_Token节流与缓存优化MOD_测试版",
+      "version": "v0.6.3",
+      "author": "A",
+      "category": "utility",
+      "description": "v0.63修复了部分情况下切换场景的机制演出缺失。\n通过提供本地化的情绪总结、非重要过场的景色演出、以及各种各样作者也数不出来的节流措施。\n实测节省五成以上的TOKEN消耗。提高三倍以上的响应速度。\n对演出的负面影响待观察。\n作者的体感为：基本没有影响。如果你能感受到，每个角色立绘演出（黄昏绘版本）从一百余张以上的细腻立绘差分变成了二十张左右的没那么细腻的表情差分，其实也很细腻啦，信我，你试不出来的，不如省些真金白银。",
+      "changelog": "",
+      "filename": "东方沙盒_Token节流与缓存优化MOD_v0.6.3测试版.pck",
+      "size": 267643,
+      "sha256": "d0516833549426adab041d7932ef2955e048e478ff76c0554f9a2435dde53903",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-token-mod-psqgow-v0.6.3-zyi50/token-mod-psqgow.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-token-mod-psqgow-v0.6.3-zyi50",
+      "release_tag": "mod-token-mod-psqgow-v0.6.3-zyi50",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TokenSaverModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "mod-pc-esoqxq",
+          "title": "东方沙盒_帕秋莉书库MOD",
+          "autoloads": [
+            "帕秋莉书库.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 10 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "b81b08544cec413f66e4e4e4e3dcd37bf9d59ff532652428f79e3e93b1eca1c2",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-28T09:26:35.420Z",
+      "updated_at": "2026-12-11T13:03:34.230Z"
+    },
     {
       "id": "1-2-2-3-mod-tycsg",
       "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
@@ -1866,63 +1923,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-29T01:29:57.970Z",
       "updated_at": "2026-12-07T20:01:09.736Z"
-    },
-    {
-      "id": "token-mod-psqgow",
-      "title": "东方沙盒_Token节流与缓存优化MOD_测试版",
-      "version": "v0.6.1",
-      "author": "A",
-      "category": "utility",
-      "description": "！！旧版本部分功能失效！！\n通过提供本地化的情绪总结、非重要过场的景色演出、以及各种各样作者也数不出来的节流措施。\n实测节省五成以上的TOKEN消耗。提高三倍以上的响应速度。\n对演出的负面影响待观察。\n作者的体感为：基本没有影响。如果你能感受到，每个角色立绘演出（黄昏绘版本）从一百余张以上的细腻立绘差分变成了二十张左右的没那么细腻的表情差分，其实也很细腻啦，信我，你试不出来的，不如省些真金白银。",
-      "changelog": "",
-      "filename": "东方沙盒_Token节流与缓存优化MOD_v0.6.1测试版.pck",
-      "size": 252217,
-      "sha256": "b62bf556d6d6c7c208333027bde916a7b29691ac19e9b68e53e042a7ad05b82f",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-token-mod-psqgow-v0.6.1-gbb6p/token-mod-psqgow.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-token-mod-psqgow-v0.6.1-gbb6p",
-      "release_tag": "mod-token-mod-psqgow-v0.6.1-gbb6p",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
-      "mobile_package": null,
-      "dual_platform": false,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "TokenSaverModUI.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "mod-pc-esoqxq",
-          "title": "东方沙盒_帕秋莉书库MOD",
-          "autoloads": [
-            "帕秋莉书库.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 10 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "b81b08544cec413f66e4e4e4e3dcd37bf9d59ff532652428f79e3e93b1eca1c2",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-28T09:26:35.420Z",
-      "updated_at": "2026-12-07T15:54:48.018Z"
     },
     {
       "id": "a-r6xu1q",
