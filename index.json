@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T05:52:25.312Z",
+  "updated_at": "2026-12-11T07:19:47.095Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-0rtcg",
       "title": "东方沙盒_春季伴侣反扑MOD",
-      "version": "v1.1",
+      "version": "v1.0",
       "author": "Selena",
       "category": "gameplay",
-      "description": "算是逆推衍射出来的mod吧，如果你安装逆推mod会在春季被双重生命大结合\nv1.1\n增加了俩个新强度，外加多个伴侣判定",
+      "description": "算是逆推衍射出来的mod吧，如果你安装逆推mod会在春季被双重生命大结合\nv1.1\n增加了俩个新强度，外加多个伴侣判定\nv1.2\n增加的满足条件投掷硬币，来评定是否生命大结合还是嘻嘻·我要活下去呀",
       "changelog": "",
       "filename": "东方沙盒_春季伴侣反扑MOD_v1.0.pck",
-      "size": 29465,
-      "sha256": "f20e2ceef9314d43ed354e5eb154e951b57be860baf8b41cf2300c2bd4775e46",
+      "size": 41242,
+      "sha256": "baa998bde7345188b224ffe6713075f9b65456981c2fc20f5a4bedeb9e01849b",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-0rtcg-v1.1-kjzr9/mod-0rtcg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-0rtcg-v1.1-kjzr9",
-      "release_tag": "mod-mod-0rtcg-v1.1-kjzr9",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-0rtcg-v1.0-nobii/mod-0rtcg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-0rtcg-v1.0-nobii",
+      "release_tag": "mod-mod-0rtcg-v1.0-nobii",
       "media_release_tag": "mod-mod-0rtcg-v1.0-itw1f",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-0rtcg-v1.0-itw1f/cover_iitqdtgpd.webp",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-11T05:03:56.269Z",
-      "updated_at": "2026-12-11T05:52:22.900Z"
+      "updated_at": "2026-12-11T07:19:43.697Z"
     },
     {
       "id": "1-0-6kafq",
