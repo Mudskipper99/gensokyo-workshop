@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T09:56:58.441Z",
+  "updated_at": "2026-12-11T09:57:25.562Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,15 +9,15 @@
       "version": "v1.0",
       "author": "Tarmer",
       "category": "gameplay",
-      "description": "允许女自机以及扶她等其他性别自机怀孕，禁止男自机和无性自机怀孕。\n。。。各位想用男自机怀孕的BT，好自为之。",
+      "description": "允许女自机以及扶她等其他性别自机用此MOD直接怀孕，禁止男自机和无性自机怀孕。\n。。。各位想用男自机怀孕的BT，好自为之。",
       "changelog": "",
       "filename": "自机孕及检测MOD.pck",
       "size": 122202,
       "sha256": "5a64aa9073a59df4057639efadcfd89daed276264d4700dfcc37624652ccb882",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-xwrhsw-v1.0-taha5/mod-xwrhsw.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-xwrhsw-v1.0-taha5",
-      "release_tag": "mod-mod-xwrhsw-v1.0-taha5",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-xwrhsw-v1.0-tb1y5/mod-xwrhsw.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-xwrhsw-v1.0-tb1y5",
+      "release_tag": "mod-mod-xwrhsw-v1.0-tb1y5",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -46,7 +46,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-11T09:56:39.755Z",
-      "updated_at": "2026-12-11T09:56:55.638Z"
+      "updated_at": "2026-12-11T09:57:22.046Z"
     },
     {
       "id": "ai-tei87a",
