@@ -1,8 +1,75 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T16:41:46.431Z",
+  "updated_at": "2026-12-11T16:43:02.320Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-hxkzsq",
+      "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+      "version": "v0.3.5",
+      "author": "A",
+      "category": "gameplay",
+      "description": "V0.35更新了祸灵梦的战利品。请额外下载祸灵梦MOD来感受隐藏BOSS战。\n增加了装备栏、自动检索存档包裹中的装备品、新的采集与锻造系统。\n共包含左右手武器槽位、两个法宝槽位与三个饰品槽位。\n装备可增加原版的五维属性。强烈建议同时下载烈幻入弹幕对决MOD与动态异变MOD，与两者皆有联动。\n不如说本MOD就是为了烈幻入弹幕对决而设计的补强MOD。",
+      "changelog": "",
+      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.3.5测试版.pck",
+      "size": 301628,
+      "sha256": "fa938b913da87d2744679675563d4bae165b823a8f7bcc5889c63c8a5449f035",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.5-7soh7/mod-hxkzsq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.3.5-7soh7",
+      "release_tag": "mod-mod-hxkzsq-v0.3.5-7soh7",
+      "media_release_tag": "mod-mod-hxkzsq-v0.3.1-me8r0",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.1-me8r0/cover_a8rv1qm0a.webp",
+      "cover_fit": "contain",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.1-me8r0/manual_7mdn5muvi.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "东方神兵录_装备与锻造扩展MOD_v0.3.1_玩法说明书.pdf",
+      "manual_size": 739423,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "EquipOverhaulModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-8x9ha",
+          "title": "更新联动接口_极暗地牢_幻想深渊MOD_测试版",
+          "autoloads": [
+            "极暗地牢.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 20 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "2510845059f545532f3d24bbc2d485f0f2cac2f7d93902fe2068fb7cc440fc76",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-11-30T15:55:09.672Z",
+      "updated_at": "2026-12-11T16:42:59.379Z"
+    },
     {
       "id": "tsp-iuouw",
       "title": "东方沙盒_tsp时停系统",
@@ -1260,73 +1327,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-10T05:16:55.674Z",
       "updated_at": "2026-12-10T05:16:59.310Z"
-    },
-    {
-      "id": "mod-hxkzsq",
-      "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
-      "version": "v0.3.4",
-      "author": "A",
-      "category": "gameplay",
-      "description": "增加了装备栏、自动检索存档包裹中的装备品、新的采集与锻造系统。\n共包含左右手武器槽位、两个法宝槽位与三个饰品槽位。\n装备可增加原版的五维属性。强烈建议同时下载烈幻入弹幕对决MOD与动态异变MOD，与两者皆有联动。\n不如说本MOD就是为了烈幻入弹幕对决而设计的补强MOD。",
-      "changelog": "",
-      "filename": "东方沙盒_东方神兵录_装备与锻造扩展MOD_v0.3.4测试版.pck",
-      "size": 297559,
-      "sha256": "9a26cea225fe3a81948c867ecf3077456c6b44737de5249861b5a9d776f35076",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.4-8vipv/mod-hxkzsq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-hxkzsq-v0.3.4-8vipv",
-      "release_tag": "mod-mod-hxkzsq-v0.3.4-8vipv",
-      "media_release_tag": "mod-mod-hxkzsq-v0.3.1-me8r0",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.1-me8r0/cover_a8rv1qm0a.webp",
-      "cover_fit": "contain",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-hxkzsq-v0.3.1-me8r0/manual_7mdn5muvi.pdf",
-      "manual_type": "pdf",
-      "manual_filename": "东方神兵录_装备与锻造扩展MOD_v0.3.1_玩法说明书.pdf",
-      "manual_size": 739423,
-      "mobile_package": null,
-      "dual_platform": false,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "EquipOverhaulModUI.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "1-2-2-3-mod-tycsg",
-          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
-          "autoloads": [
-            "TacticalSpellModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-8x9ha",
-          "title": "更新联动接口_极暗地牢_幻想深渊MOD_测试版",
-          "autoloads": [
-            "极暗地牢.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 20 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "2510845059f545532f3d24bbc2d485f0f2cac2f7d93902fe2068fb7cc440fc76",
-      "key_scheme": "legacy",
-      "author_id": "",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-11-30T15:55:09.672Z",
-      "updated_at": "2026-12-09T14:49:53.023Z"
     },
     {
       "id": "mod-1youvg",
