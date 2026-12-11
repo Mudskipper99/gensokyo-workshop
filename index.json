@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T16:45:13.361Z",
+  "updated_at": "2026-12-11T16:45:22.459Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -85,8 +85,8 @@
       "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-tsp-iuouw-v3.2.1-7r1dp/tsp-iuouw.pck",
       "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-tsp-iuouw-v3.2.1-7r1dp",
       "release_tag": "mod-tsp-iuouw-v3.2.1-7r1dp",
-      "media_release_tag": "",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-tsp-iuouw-v3.2.1-7r1dp/cover_j7quuf6ww.webp",
+      "media_release_tag": "mod-tsp-iuouw-v3.2.1-7r1dp",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-tsp-iuouw-v3.2.1-7r1dp/cover_j7vn9ivrl.jpg",
       "cover_fit": "cover",
       "manual_url": "",
       "manual_type": "",
@@ -114,7 +114,7 @@
       "author_id": "目尘Edakllis",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-11T16:41:32.189Z",
-      "updated_at": "2026-12-11T16:45:13.360Z"
+      "updated_at": "2026-12-11T16:45:22.459Z"
     },
     {
       "id": "mod-vymxmw",
