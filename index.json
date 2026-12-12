@@ -1,8 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T06:39:18.495Z",
+  "updated_at": "2026-12-12T09:33:11.057Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mtc-mod-vt2ofq",
+      "title": "多轮缓存引擎MTC_MOD",
+      "version": "v0.2.2",
+      "author": "A",
+      "category": "gameplay",
+      "description": "信我，这个劲儿大。\n本MOD可以激活各家模型的前缀缓存机制，用以极大降低同场景连续对话的TOKEN输入，就算十几张角色卡同时在场，也可以将TOKEN输入量压制在1W以下。\n建议搭配TOKEN节流MOD使用效果更强。\n请注意，网络波动会导致切换效果变差，但这点主要针对外国模型。",
+      "changelog": "",
+      "filename": "东方沙盒_原生多轮缓存引擎MTC_MOD_v0.2.2热挂载版.pck",
+      "size": 127291,
+      "sha256": "ad27efce230c73c144abe8a933323a5ff6bbda93cd35f9949d2d4d3ef4e2c72f",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mtc-mod-vt2ofq-v0.2.2-7vqc4/mtc-mod-vt2ofq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mtc-mod-vt2ofq-v0.2.2-7vqc4",
+      "release_tag": "mod-mtc-mod-vt2ofq-v0.2.2-7vqc4",
+      "media_release_tag": "",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mtc-mod-vt2ofq-v0.2.2-7vqc4/cover_k7ufp8uc6.webp",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mtc-mod-vt2ofq-v0.2.2-7vqc4/manual_k7vgj2ko2.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "东方沙盒_原生多轮缓存引擎MTC_MOD_v0.2.2热挂载版_使用与安装说明.pdf",
+      "manual_size": 999763,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "MultiTurnCacheModUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "token-mod-psqgow",
+          "title": "东方沙盒_Token节流与缓存优化MOD_测试版",
+          "autoloads": [
+            "TokenSaverModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 7 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "2e9c75e4065aa578d60a77047eab0e52e1abec26fa6f0f897310ebbcb58f8872",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-12T09:31:51.676Z",
+      "updated_at": "2026-12-12T09:33:08.028Z"
+    },
     {
       "id": "mod-b8svvw",
       "title": "幻想乡宴会总管小特修改版",
