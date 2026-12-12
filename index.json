@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T09:33:11.057Z",
+  "updated_at": "2026-12-12T09:37:31.423Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -580,6 +580,16 @@
           "required": false,
           "external": false,
           "note": ""
+        },
+        {
+          "mod_id": "mtc-mod-vt2ofq",
+          "title": "多轮缓存引擎MTC_MOD",
+          "autoloads": [
+            "MultiTurnCacheModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
         }
       ],
       "security_level": "warn",
@@ -597,7 +607,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T09:26:35.420Z",
-      "updated_at": "2026-12-11T13:08:55.469Z"
+      "updated_at": "2026-12-12T09:37:31.423Z"
     },
     {
       "id": "yuri-fey1pg",
