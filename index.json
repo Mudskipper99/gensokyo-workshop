@@ -1,8 +1,64 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T17:48:45.333Z",
+  "updated_at": "2026-12-12T01:46:23.033Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "1-0-6kafq",
+      "title": "更主动的安科骰子与对话优化",
+      "version": "v1.01",
+      "author": "momo",
+      "category": "gameplay",
+      "description": "-v1.01：兼容了原mod更新\n本mod旨在优化安科mod的体验，让骰子主导下的剧情尽量向有趣的安科作品靠拢.\n①加入了事件暗骰机制，会在对话冷场与过于平淡(主要)，跨地点或跨时段时随机自动触发1d10的事件骰子(提供符合情景的互动引子，乱入，发生意外情况以及大成功/大失败)加入下文以推动剧情发展，日常约5-10回合触发一次，可开关。\n②优化了预设提示词，使生成的骰子选项主动引导，推进剧情，避免一律被动接受，并根据好感度分阶段生成。\n③生成骰子选项时通过加入读取人物独特记忆，关系与环境等内容的方式，让选项与情景更加符合。\n④每日新增默认一次直接1d2的大成功/大失败机会，次数可在控制面板修改。\n⑤补充了mod角色的乱入兼容。\n——单次发送的token消耗约为原版安科mod的2-3倍，但安科骰的消耗原本就只有正文的十几分之一。故增加的成本主要在于平均每5-10个对话回合触发的事件暗骰带来的额外一次发送请求。\n——置于原版安科mod后生效。\n——附件内为mod的具体提示词及其判断机制，可通过游戏内填写自定义提示词优先覆盖内置提示词，以达到更好的个性化效果。",
+      "changelog": "",
+      "filename": "更主动的安科骰子1.01.pck",
+      "size": 128891,
+      "sha256": "5725b0d0b0e30bf555bd6725ee62781ec27ce2a5c4ea34fd3843d7d74d2f2bb8",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-0-6kafq-v1.01-r7fut/1-0-6kafq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-0-6kafq-v1.01-r7fut",
+      "release_tag": "mod-1-0-6kafq-v1.01-r7fut",
+      "media_release_tag": "mod-1-0-6kafq-v1.0-dwr5o",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-0-6kafq-v1.0-dwr5o/cover_idwi7vqvj.jpg",
+      "cover_fit": "contain",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-0-6kafq-v1.0-dwr5o/manual_idwlybp6g.txt",
+      "manual_type": "txt",
+      "manual_filename": "更主动的安科骰子1.0_机制数值与提示词说明.txt",
+      "manual_size": 32263,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "ZZAnkaOptPatch.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "mod-vymxmw",
+          "title": "东方沙盒_幻想乡随机安科与好感骰MOD",
+          "autoloads": [
+            "AnkaModUI.gd"
+          ],
+          "required": true,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 8 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "0d47c4beacf8230d509859eb926007fdf15d9e171f70a744587a91c6721e933f",
+      "key_scheme": "author_v2",
+      "author_id": "momo",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-11T02:46:07.187Z",
+      "updated_at": "2026-12-12T01:46:20.772Z"
+    },
     {
       "id": "mod-zyeyng",
       "title": "东方天空璋",
@@ -596,62 +652,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-11T05:03:56.269Z",
       "updated_at": "2026-12-11T07:25:40.601Z"
-    },
-    {
-      "id": "1-0-6kafq",
-      "title": "更主动的安科骰子与对话优化1.0",
-      "version": "v1.0",
-      "author": "momo",
-      "category": "gameplay",
-      "description": "本mod旨在优化安科mod的体验，让骰子主导下的剧情尽量向有趣的安科作品靠拢.\n①加入了事件暗骰机制，会在对话冷场与过于平淡(主要)，跨地点或跨时段时随机自动触发1d10的事件骰子(提供符合情景的互动引子，乱入，发生意外情况以及大成功/大失败)加入下文以推动剧情发展，日常约5-10回合触发一次，可开关。\n②优化了预设提示词，使生成的骰子选项主动引导，推进剧情，避免一律被动接受，并根据好感度分阶段生成。\n③生成骰子选项时通过加入读取人物独特记忆，关系与环境等内容的方式，让选项与情景更加符合。\n④每日新增默认一次直接1d2的大成功/大失败机会，次数可在控制面板修改。\n⑤补充了mod角色的乱入兼容。\n——单次发送的token消耗约为原版安科mod的2-3倍，但安科骰的消耗原本就只有正文的十几分之一。故增加的成本主要在于平均每5-10个对话回合触发的事件暗骰带来的额外一次发送请求。\n——置于原版安科mod后生效。\n——附件内为mod的具体提示词及其判断机制，可通过游戏内填写自定义提示词优先覆盖内置提示词，以达到更好的个性化效果。",
-      "changelog": "",
-      "filename": "更主动的安科骰子1.0.pck",
-      "size": 126915,
-      "sha256": "e1e506f3c23771b0bd38fc664d1938b2a2bb267ab81b4ada28d6fffbf9537515",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-0-6kafq-v1.0-dwr5o/1-0-6kafq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-1-0-6kafq-v1.0-dwr5o",
-      "release_tag": "mod-1-0-6kafq-v1.0-dwr5o",
-      "media_release_tag": "",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-0-6kafq-v1.0-dwr5o/cover_idwi7vqvj.jpg",
-      "cover_fit": "contain",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-1-0-6kafq-v1.0-dwr5o/manual_idwlybp6g.txt",
-      "manual_type": "txt",
-      "manual_filename": "更主动的安科骰子1.0_机制数值与提示词说明.txt",
-      "manual_size": 32263,
-      "mobile_package": null,
-      "dual_platform": false,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "ZZAnkaOptPatch.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "mod-vymxmw",
-          "title": "东方沙盒_幻想乡随机安科与好感骰MOD",
-          "autoloads": [
-            "AnkaModUI.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 8 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "0d47c4beacf8230d509859eb926007fdf15d9e171f70a744587a91c6721e933f",
-      "key_scheme": "author_v2",
-      "author_id": "momo",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-11T02:46:07.187Z",
-      "updated_at": "2026-12-11T09:27:17.478Z"
     },
     {
       "id": "mod-xz00qa",
