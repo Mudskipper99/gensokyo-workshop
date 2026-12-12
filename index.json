@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T12:05:15.367Z",
+  "updated_at": "2026-12-12T12:43:45.598Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-pc-esoqxq",
       "title": "东方沙盒_帕秋莉书库MOD",
-      "version": "v2.0",
+      "version": "v2.01",
       "author": "弹涂",
       "category": "utility",
       "description": "《帕秋莉书库》v2.0 —— 幻想乡沙盒可扩展世界书管理、多 MOD 仲裁与零代码制书工坊（PC 版 & 手机特供版同步支持）\n\n本作基于 v1.6 无损升级，既可以作为管理世界书与多 MOD 提示词的“红魔馆魔导书架”，也内置全新革新的零代码「制书工坊」，让你无需写代码就能自己做出可分享的独立 .pck 扩展包。\n\n【核心功能】\n\n1. 全新首页导航与全局检索\n新增「今天想做点什么？」快捷入口，一键直达制作 MOD、导入书籍、写个人便签、检查效果与继续编辑最近草稿；顶部新增全局搜索框，可快速查找书库词条、工坊草稿、已装外部 MOD 与常用设置。\n\n2. 零代码「制书工坊」与 AI 辅助设计（v2.0 重点新增）\n- 新手简易模式：提供文风切换、人物互动、场景氛围、随机奇遇、世界设定、快捷指令、游戏数据、空白作品 8 张开局卡片，选一张即可改名开写。\n- 8 种直观积木：支持开关、1~10 强度滑杆、多选一、自由填写、按地点/在场角色/关键词/概率触发的剧情事件、单次指令，以及全新的金钱变化/好感变化（局内按钮需玩家主动点击并确认后才会改值，带单次幅度与安全上下限保护，支持正常存档）。\n- 本地试玩与一键导出：支持自动保存、版本备份、撤销恢复、本地零请求试玩，完成后可直接导出依赖帕秋莉书库运行的独立 .pck 作品包。\n- 「用 AI 设计」：用一句话描述想做的玩法，可调用游戏当前配置的聊天接口生成结构化草案，审阅后再继续修改（未配 API 也可直接选卡片手写）。\n- 进阶模式全保留：原 v1.6 的四步进阶编辑器、6 套样板、变量积木、微调栏分流、可视化拖放定位、快捷键、源码预览与旧作品包回导全部保留。\n\n3. 我的书库与多 MOD 冲突仲裁\n- 世界书与便签：支持外部世界书（JSON / Profile / TXT）导入导出、个人便签、单书细调、自定义微调与 JSON 预填充，并支持托管其他 MOD 的控制面板。\n- MOD 管理与净化融合：自动扫描已启用的外部 MOD 并隔离游戏本体原生提示词；支持调整注入优先级、规则过滤、冲突雷达检测与一键仲裁融合，同时提供字数上限控制与防后期角色剧透。\n\n4. 效果检查与字数分析\n随时在「效果检查」中查看本轮最终发给 AI 的四类提示词（含微调与 JSON 预填充），一键定位最占字数的来源，并支持导出 TXT 排查，帮助减少规则打架与长文截断。\n\n【安装与升级注意事项】\n\n1. 双端二选一，切勿混装：\n- PC 版：将「东方沙盒_帕秋莉书库MOD_v2.0.pck」放入游戏 mods 目录启用（使用幻想绘卷框架时请重新扫描并勾选）。\n- 手机版：通过兼容的手机 MOD 底座导入「东方沙盒_帕秋莉书库MOD_手机特供版_v2.0.pck」。\n\n2. 从 v1.6 升级：\n请先将旧版 v1.6 的 .pck 移出加载目录，切勿同时启用两版书库。原有配置、世界书与草稿路径会自动沿用，升级前建议先备份重要存档、草稿与 lpv_config.json。\n\n3. 旧作品与回退提示：\nv1.6 导出的自制 .pck 不会自动升级，若想使用新版单次指令与触发判定，可在工坊回导后重新导出；如需退回 v1.6，请先停用依赖 v2.0 数值变动的新导出作品。\n\n4. 其他说明：\n「用 AI 设计」会调用游戏已配置的聊天接口（可能产生模型计费），不会主动附加存档或历史对话。配套已附带《帕秋莉书库 v2.0 图解上手》与《v2.0 更新内容说明》PDF，新手对照看一遍就能轻松上手。",
-      "changelog": "添加手机版",
-      "filename": "东方沙盒_帕秋莉书库MOD_v2.0.pck",
-      "size": 924036,
-      "sha256": "5a2b4f35eb3df01a978405b165055acdadc63dd631ef7b8e91ee5c4ea9351559",
+      "changelog": "【帕秋莉书库 v2.01 更新】修复了后台高频轮询检测、悬浮胶囊扫树与长文本输入导致的卡顿问题，并新增 API 包级在场/条件门控（支持角色限定包在静默期彻底不注入提示词）。",
+      "filename": "东方沙盒_帕秋莉书库MOD_v2.01.pck",
+      "size": 930244,
+      "sha256": "20e842fc1d9ad90bd0eae59c2da1a0d02943910dcb2a5ffe2aa66623c7952296",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.0-dbblw/mod-pc-esoqxq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v2.0-dbblw",
-      "release_tag": "mod-mod-pc-esoqxq-v2.0-dbblw",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.01-eotvm/mod-pc-esoqxq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v2.01-eotvm",
+      "release_tag": "mod-mod-pc-esoqxq-v2.01-eotvm",
       "media_release_tag": "mod-mod-pc-esoqxq-v1.4-4n6pf",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.4-4n6pf/cover_a5ifzl8q1.webp",
       "cover_fit": "cover",
@@ -26,12 +26,12 @@
       "manual_filename": "帕秋莉书库_v2.0_更新内容说明.pdf",
       "manual_size": 1005721,
       "mobile_package": {
-        "filename": "东方沙盒_帕秋莉书库MOD_手机特供版_v2.0.pck",
-        "asset_name": "mobile__mod-pc-esoqxq_b9i3.pck",
-        "size": 922144,
-        "sha256": "f232a82f11ac737e2578552813c57d660ed517cdc92a823f9a4c5eca021499e2",
-        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.0-dbblw/mobile__mod-pc-esoqxq_b9i3.pck",
-        "release_tag": "mod-mod-pc-esoqxq-v2.0-dbblw",
+        "filename": "东方沙盒_帕秋莉书库MOD_手机特供版_v2.01.pck",
+        "asset_name": "mobile__mod-pc-esoqxq_os14.pck",
+        "size": 928352,
+        "sha256": "1d4f3bce786efc2e07f92718985eb155c1f61120828f1643a0a0565d7b06e735",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.01-eotvm/mobile__mod-pc-esoqxq_os14.pck",
+        "release_tag": "mod-mod-pc-esoqxq-v2.01-eotvm",
         "autoloads": [
           "帕秋莉书库.gd"
         ],
@@ -44,7 +44,7 @@
           "本地存档/配置读写"
         ],
         "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-        "updated_at": "2026-12-12T12:05:15.069Z"
+        "updated_at": "2026-12-12T12:43:44.920Z"
       },
       "dual_platform": true,
       "godot_version": "4.7.2",
@@ -67,7 +67,7 @@
       "author_id": "弹涂",
       "reviewer_note": "whitelist-auto",
       "created_at": "2026-12-02T07:00:32.529Z",
-      "updated_at": "2026-12-12T12:05:13.070Z"
+      "updated_at": "2026-12-12T12:43:43.331Z"
     },
     {
       "id": "mtc-mod-vt2ofq",
