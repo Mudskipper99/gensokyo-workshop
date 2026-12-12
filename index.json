@@ -1,8 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T09:42:40.154Z",
+  "updated_at": "2026-12-12T12:05:15.367Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-pc-esoqxq",
+      "title": "东方沙盒_帕秋莉书库MOD",
+      "version": "v2.0",
+      "author": "弹涂",
+      "category": "utility",
+      "description": "《帕秋莉书库》v2.0 —— 幻想乡沙盒可扩展世界书管理、多 MOD 仲裁与零代码制书工坊（PC 版 & 手机特供版同步支持）\n\n本作基于 v1.6 无损升级，既可以作为管理世界书与多 MOD 提示词的“红魔馆魔导书架”，也内置全新革新的零代码「制书工坊」，让你无需写代码就能自己做出可分享的独立 .pck 扩展包。\n\n【核心功能】\n\n1. 全新首页导航与全局检索\n新增「今天想做点什么？」快捷入口，一键直达制作 MOD、导入书籍、写个人便签、检查效果与继续编辑最近草稿；顶部新增全局搜索框，可快速查找书库词条、工坊草稿、已装外部 MOD 与常用设置。\n\n2. 零代码「制书工坊」与 AI 辅助设计（v2.0 重点新增）\n- 新手简易模式：提供文风切换、人物互动、场景氛围、随机奇遇、世界设定、快捷指令、游戏数据、空白作品 8 张开局卡片，选一张即可改名开写。\n- 8 种直观积木：支持开关、1~10 强度滑杆、多选一、自由填写、按地点/在场角色/关键词/概率触发的剧情事件、单次指令，以及全新的金钱变化/好感变化（局内按钮需玩家主动点击并确认后才会改值，带单次幅度与安全上下限保护，支持正常存档）。\n- 本地试玩与一键导出：支持自动保存、版本备份、撤销恢复、本地零请求试玩，完成后可直接导出依赖帕秋莉书库运行的独立 .pck 作品包。\n- 「用 AI 设计」：用一句话描述想做的玩法，可调用游戏当前配置的聊天接口生成结构化草案，审阅后再继续修改（未配 API 也可直接选卡片手写）。\n- 进阶模式全保留：原 v1.6 的四步进阶编辑器、6 套样板、变量积木、微调栏分流、可视化拖放定位、快捷键、源码预览与旧作品包回导全部保留。\n\n3. 我的书库与多 MOD 冲突仲裁\n- 世界书与便签：支持外部世界书（JSON / Profile / TXT）导入导出、个人便签、单书细调、自定义微调与 JSON 预填充，并支持托管其他 MOD 的控制面板。\n- MOD 管理与净化融合：自动扫描已启用的外部 MOD 并隔离游戏本体原生提示词；支持调整注入优先级、规则过滤、冲突雷达检测与一键仲裁融合，同时提供字数上限控制与防后期角色剧透。\n\n4. 效果检查与字数分析\n随时在「效果检查」中查看本轮最终发给 AI 的四类提示词（含微调与 JSON 预填充），一键定位最占字数的来源，并支持导出 TXT 排查，帮助减少规则打架与长文截断。\n\n【安装与升级注意事项】\n\n1. 双端二选一，切勿混装：\n- PC 版：将「东方沙盒_帕秋莉书库MOD_v2.0.pck」放入游戏 mods 目录启用（使用幻想绘卷框架时请重新扫描并勾选）。\n- 手机版：通过兼容的手机 MOD 底座导入「东方沙盒_帕秋莉书库MOD_手机特供版_v2.0.pck」。\n\n2. 从 v1.6 升级：\n请先将旧版 v1.6 的 .pck 移出加载目录，切勿同时启用两版书库。原有配置、世界书与草稿路径会自动沿用，升级前建议先备份重要存档、草稿与 lpv_config.json。\n\n3. 旧作品与回退提示：\nv1.6 导出的自制 .pck 不会自动升级，若想使用新版单次指令与触发判定，可在工坊回导后重新导出；如需退回 v1.6，请先停用依赖 v2.0 数值变动的新导出作品。\n\n4. 其他说明：\n「用 AI 设计」会调用游戏已配置的聊天接口（可能产生模型计费），不会主动附加存档或历史对话。配套已附带《帕秋莉书库 v2.0 图解上手》与《v2.0 更新内容说明》PDF，新手对照看一遍就能轻松上手。",
+      "changelog": "添加手机版",
+      "filename": "东方沙盒_帕秋莉书库MOD_v2.0.pck",
+      "size": 924036,
+      "sha256": "5a2b4f35eb3df01a978405b165055acdadc63dd631ef7b8e91ee5c4ea9351559",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.0-dbblw/mod-pc-esoqxq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v2.0-dbblw",
+      "release_tag": "mod-mod-pc-esoqxq-v2.0-dbblw",
+      "media_release_tag": "mod-mod-pc-esoqxq-v1.4-4n6pf",
+      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.4-4n6pf/cover_a5ifzl8q1.webp",
+      "cover_fit": "cover",
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.0-dbblw/manual_kdand613j.pdf",
+      "manual_type": "pdf",
+      "manual_filename": "帕秋莉书库_v2.0_更新内容说明.pdf",
+      "manual_size": 1005721,
+      "mobile_package": {
+        "filename": "东方沙盒_帕秋莉书库MOD_手机特供版_v2.0.pck",
+        "asset_name": "mobile__mod-pc-esoqxq_b9i3.pck",
+        "size": 922144,
+        "sha256": "f232a82f11ac737e2578552813c57d660ed517cdc92a823f9a4c5eca021499e2",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v2.0-dbblw/mobile__mod-pc-esoqxq_b9i3.pck",
+        "release_tag": "mod-mod-pc-esoqxq-v2.0-dbblw",
+        "autoloads": [
+          "帕秋莉书库.gd"
+        ],
+        "security_level": "danger",
+        "security_badge": "🔴 高危预警·需严审",
+        "zero_network": false,
+        "capabilities": [
+          "纯明文源码",
+          "含网络/外链能力",
+          "本地存档/配置读写"
+        ],
+        "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+        "updated_at": "2026-12-12T12:05:15.069Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "帕秋莉书库.gd"
+      ],
+      "dependencies": [],
+      "security_level": "danger",
+      "security_badge": "🔴 高危预警·需严审",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写",
+        "核心脚本Hook"
+      ],
+      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
+      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
+      "key_scheme": "author_v2",
+      "author_id": "弹涂",
+      "reviewer_note": "whitelist-auto",
+      "created_at": "2026-12-02T07:00:32.529Z",
+      "updated_at": "2026-12-12T12:05:13.070Z"
+    },
     {
       "id": "mtc-mod-vt2ofq",
       "title": "削减TOKEN用量 多轮缓存引擎MTC_MOD",
@@ -2880,72 +2946,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-06T08:52:49.164Z",
       "updated_at": "2026-12-06T08:53:48.660Z"
-    },
-    {
-      "id": "mod-pc-esoqxq",
-      "title": "东方沙盒_帕秋莉书库MOD",
-      "version": "v1.6",
-      "author": "弹涂",
-      "category": "utility",
-      "description": "《帕秋莉书库》v1.6（PC版）\n游戏内按 F7 一键打开面板（也支持右侧按钮或 F12 绘卷菜单打开）\n\n【这个 MOD 是干嘛的？】\n装的 MOD 多了之后，经常会遇到：不知道每轮到底给 AI 发了多少字、两个 MOD 的要求互相打架导致 AI 乱写、某条规矩看着不顺眼想删掉、或者想导入自己的世界书/文风预设。\n《帕秋莉书库》把这些事集中到一个可视化面板里解决，全过程纯本地处理，不修改任何其他 MOD 的原文件，随时可以恢复原样。\n\n【主要功能】\n1. 管理已装 MOD 的提示词\n自动扫描本地已装 MOD 发给 AI 的规则，清楚区分“当前这一轮真的在生效的”和“还没触发、实际占 0 字的”内容。如果多个 MOD 设定打架，顶部会直接提示是哪几条冲突；还可以打开弹窗拖动卡片排优先级，或者给单条规则直接开关、修改内容、限定只在特定时段/地点/好感下生效。\n\n2. 管理自己的世界书和文风预设\n支持导入自备的 JSON 世界书（兼容常见的酒馆世界书）和 TXT 预设，也可以随手写几句个人常驻要求。支持切换省流版/完整版、设置每轮最多加多少字、开启防后期角色剧透，防止提示词越叠越长。\n\n3. 独立的“净化与融合”工作台\n可以把书库预设或者其他已装 MOD 的提示词放进左右两栏对照查看，不喜欢的句子直接点屏蔽或就地修改，也支持按关键词批量删行、去词或替换，右侧实时预览合成结果，不额外消耗 AI 额度。\n\n4. 模拟预览与防截断检查\n随便输入一句你想做的行动，点“模拟预览”就能看到这一轮最终会发给 AI 的全部规则；点“谁最占字数”可以一眼找出最费字数的来源，并给出建议输出上限参考，帮助减少大场面下 AI 回复突然截断或报错的情况。\n\n 压缩包内已自带详细的《帕秋莉书库》v1.3 详细使用教程 PDF，新手照着看一遍就能轻松上手。",
-      "changelog": "添加手机版",
-      "filename": "东方沙盒_帕秋莉书库MOD_v1.6.pck",
-      "size": 691812,
-      "sha256": "60c6daad9780408d45a1cc101ce41f63c0a6a59332ee0c5fa6febbaa857d579c",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-g9cgd/mod-pc-esoqxq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-pc-esoqxq-v1.6-g9cgd",
-      "release_tag": "mod-mod-pc-esoqxq-v1.6-g9cgd",
-      "media_release_tag": "mod-mod-pc-esoqxq-v1.4-4n6pf",
-      "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.4-4n6pf/cover_a5ifzl8q1.webp",
-      "cover_fit": "cover",
-      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-prk02/manual_apr833bmq.pdf",
-      "manual_type": "pdf",
-      "manual_filename": "《帕秋莉书库》v1.6_详细使用教程.pdf",
-      "manual_size": 2865178,
-      "mobile_package": {
-        "filename": "东方沙盒_帕秋莉书库MOD_手机特供版_v1.6.pck",
-        "asset_name": "mobile__mod-pc-esoqxq_9acd.pck",
-        "size": 689952,
-        "sha256": "c987a5e6f75783440122e117c57a449d5dd980630d113ba241463754a0169b2d",
-        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-pc-esoqxq-v1.6-g9cgd/mobile__mod-pc-esoqxq_9acd.pck",
-        "release_tag": "mod-mod-pc-esoqxq-v1.6-g9cgd",
-        "autoloads": [
-          "帕秋莉书库.gd"
-        ],
-        "security_level": "danger",
-        "security_badge": "🔴 高危预警·需严审",
-        "zero_network": false,
-        "capabilities": [
-          "纯明文源码",
-          "零联网",
-          "本地存档/配置读写"
-        ],
-        "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-        "updated_at": "2026-12-06T06:17:46.523Z"
-      },
-      "dual_platform": true,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "帕秋莉书库.gd"
-      ],
-      "dependencies": [],
-      "security_level": "danger",
-      "security_badge": "🔴 高危预警·需严审",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "零联网",
-        "本地存档/配置读写",
-        "核心脚本Hook"
-      ],
-      "audit_summary": "检出 1 项高危行为特征，强烈建议在 /admin 逐行核查源码后再决定是否上架。",
-      "update_key_hash": "abce3f158af5dd05426d9d32b01aa1fd31baf6b6caa098b8e8904752ca27fe26",
-      "key_scheme": "author_v2",
-      "author_id": "弹涂",
-      "reviewer_note": "whitelist-auto",
-      "created_at": "2026-12-02T07:00:32.529Z",
-      "updated_at": "2026-12-06T06:17:43.937Z"
     },
     {
       "id": "mod-ae4fgg",
