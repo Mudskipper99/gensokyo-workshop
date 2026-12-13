@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T10:34:59.875Z",
+  "updated_at": "2026-12-13T10:35:46.036Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
       "id": "mod-tcn4tg",
-      "title": "东方沙盒_人格注入",
+      "title": "幻想乡角色人格注入",
       "version": "v1.3.0",
       "author": "目尘Edakllis",
       "category": "utility",
@@ -47,7 +47,7 @@
       "author_id": "目尘Edakllis",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-13T10:34:53.874Z",
-      "updated_at": "2026-12-13T10:34:57.806Z"
+      "updated_at": "2026-12-13T10:35:46.036Z"
     },
     {
       "id": "mod-w4cohq",
