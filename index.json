@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T02:17:33.566Z",
+  "updated_at": "2026-12-13T03:41:29.899Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -3759,7 +3759,7 @@
     },
     {
       "id": "1-2-2-3-mod-7ounya",
-      "title": "病娇拘禁MOD",
+      "title": "伴侣思慕与逆推MOD",
       "version": "v1.111",
       "author": "A",
       "category": "gameplay",
@@ -3799,7 +3799,7 @@
       "author_id": "",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-11-28T08:55:08.855Z",
-      "updated_at": "2026-12-12T17:09:04.919Z"
+      "updated_at": "2026-12-13T03:41:29.899Z"
     },
     {
       "id": "mod-r5yla",
