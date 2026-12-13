@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T15:33:11.023Z",
+  "updated_at": "2026-12-13T15:33:20.336Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -18,13 +18,13 @@
       "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ocr7fa-v0.5-z3lyk/mod-ocr7fa.pck",
       "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-ocr7fa-v0.5-z3lyk",
       "release_tag": "mod-mod-ocr7fa-v0.5-z3lyk",
-      "media_release_tag": "",
+      "media_release_tag": "mod-mod-ocr7fa-v0.5-z3lyk",
       "cover_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ocr7fa-v0.5-z3lyk/cover_lz38dhi6w.png",
       "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
+      "manual_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-ocr7fa-v0.5-z3lyk/manual_m06qgdedu.txt",
+      "manual_type": "txt",
+      "manual_filename": "成就需求_46条原文.txt",
+      "manual_size": 2931,
       "mobile_package": null,
       "dual_platform": false,
       "godot_version": "4.7.2",
@@ -44,7 +44,7 @@
       "author_id": "引梦归",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-13T15:02:23.528Z",
-      "updated_at": "2026-12-13T15:33:11.023Z"
+      "updated_at": "2026-12-13T15:33:20.336Z"
     },
     {
       "id": "token-mod-psqgow",
