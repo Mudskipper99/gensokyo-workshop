@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T11:36:52.872Z",
+  "updated_at": "2026-12-13T11:37:10.340Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -496,7 +496,18 @@
       "autoloads": [
         "ModSideDockUI.gd"
       ],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "mod_id": "mod-ae4fgg",
+          "title": "东方沙盒_悬浮窗一键收纳MOD",
+          "autoloads": [
+            "FloatDockTrayUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
       "security_level": "safe",
       "security_badge": "🟢 零联网绿标",
       "zero_network": true,
@@ -511,7 +522,7 @@
       "author_id": "星云Blue_Sky",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-08T18:19:42.846Z",
-      "updated_at": "2026-12-13T11:36:52.872Z"
+      "updated_at": "2026-12-13T11:37:10.340Z"
     },
     {
       "id": "mod-b9vqeq",
