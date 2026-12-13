@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T15:02:53.933Z",
+  "updated_at": "2026-12-13T15:33:11.023Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -44,7 +44,7 @@
       "author_id": "引梦归",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-13T15:02:23.528Z",
-      "updated_at": "2026-12-13T15:02:51.417Z"
+      "updated_at": "2026-12-13T15:33:11.023Z"
     },
     {
       "id": "token-mod-psqgow",
