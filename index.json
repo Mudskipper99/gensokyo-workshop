@@ -1,8 +1,94 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T04:12:04.198Z",
+  "updated_at": "2026-12-14T07:07:43.933Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-b9vqeq",
+      "title": "便携炼金盘",
+      "version": "v2.1",
+      "author": "大米洗澡",
+      "category": "gameplay",
+      "description": "本次更新取消了炼金功能的解锁条件，并且增加了可消耗魔力搭建随地搭建的临时仪式（仅支持使用一次魔法）仪式功能需要通过炼制仪式核心解锁\n修复了ai思考token量不足导致复杂练成失败的原因（提高到8192，太过复杂的练成可能还会失败，请试着减少过程描述）\n修改了练成失败时返回的文本\nv2.1\n修复了仪式无法被识别的问题",
+      "changelog": "",
+      "filename": "便携炼金盘_v2.0.pck",
+      "size": 105815,
+      "sha256": "fc2a84aa25a5d2d2c15ffa78e30b435117a558b0f68338bee49797f540bf06c3",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b9vqeq-v2.1-xke1n/mod-b9vqeq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b9vqeq-v2.1-xke1n",
+      "release_tag": "mod-mod-b9vqeq-v2.1-xke1n",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "PortableAlchemyUI.gd"
+      ],
+      "dependencies": [
+        {
+          "mod_id": "1-2-2-3-mod-tycsg",
+          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
+          "autoloads": [
+            "TacticalSpellModUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-hxkzsq",
+          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
+          "autoloads": [
+            "EquipOverhaulModUI.gd"
+          ],
+          "required": true,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-8x9ha",
+          "title": "更新联动接口_极暗地牢_幻想深渊MOD_测试版",
+          "autoloads": [
+            "极暗地牢.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        },
+        {
+          "mod_id": "mod-w4cohq",
+          "title": "幻想魔法",
+          "autoloads": [
+            "GensokyoMagicUI.gd"
+          ],
+          "required": false,
+          "external": false,
+          "note": ""
+        }
+      ],
+      "security_level": "warn",
+      "security_badge": "🟡 含外链/联网能力",
+      "zero_network": false,
+      "capabilities": [
+        "纯明文源码",
+        "含网络/外链能力",
+        "本地存档/配置读写"
+      ],
+      "audit_summary": "检出 5 项中危/联网提示，请站长审核源码确认用途。",
+      "update_key_hash": "486fce748f6d25b4dfdb01495f9b60542d4e4392745c374c0b6941fd1823c063",
+      "key_scheme": "author_v2",
+      "author_id": "大米洗澡",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-08T11:44:00.707Z",
+      "updated_at": "2026-12-14T07:07:41.240Z"
+    },
     {
       "id": "mod-tcn4tg",
       "title": "东方沙盒_人格注入",
@@ -881,92 +967,6 @@
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-08T18:19:42.846Z",
       "updated_at": "2026-12-13T11:40:22.805Z"
-    },
-    {
-      "id": "mod-b9vqeq",
-      "title": "便携炼金盘",
-      "version": "v2.0",
-      "author": "大米洗澡",
-      "category": "gameplay",
-      "description": "本次更新取消了炼金功能的解锁条件，并且增加了可消耗魔力搭建随地搭建的临时仪式（仅支持使用一次魔法）仪式功能需要通过炼制仪式核心解锁\n修复了ai思考token量不足导致复杂练成失败的原因（提高到8192，太过复杂的练成可能还会失败，请试着减少过程描述）\n修改了练成失败时返回的文本",
-      "changelog": "",
-      "filename": "便携炼金盘_v2.0.pck",
-      "size": 97671,
-      "sha256": "812e555af70af4288e22d9a47520b242511237eed811ce4f6d0c84bc049132bf",
-      "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b9vqeq-v2.0-5011d/mod-b9vqeq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b9vqeq-v2.0-5011d",
-      "release_tag": "mod-mod-b9vqeq-v2.0-5011d",
-      "media_release_tag": "",
-      "cover_url": "",
-      "cover_fit": "cover",
-      "manual_url": "",
-      "manual_type": "",
-      "manual_filename": "",
-      "manual_size": 0,
-      "mobile_package": null,
-      "dual_platform": false,
-      "godot_version": "4.7.2",
-      "autoloads": [
-        "PortableAlchemyUI.gd"
-      ],
-      "dependencies": [
-        {
-          "mod_id": "1-2-2-3-mod-tycsg",
-          "title": "东方沙盒_烈幻入符卡对决MOD_测试版",
-          "autoloads": [
-            "TacticalSpellModUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-hxkzsq",
-          "title": "东方沙盒_东方神兵录_装备与锻造扩展MOD_测试版",
-          "autoloads": [
-            "EquipOverhaulModUI.gd"
-          ],
-          "required": true,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-8x9ha",
-          "title": "更新联动接口_极暗地牢_幻想深渊MOD_测试版",
-          "autoloads": [
-            "极暗地牢.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        },
-        {
-          "mod_id": "mod-w4cohq",
-          "title": "幻想魔法",
-          "autoloads": [
-            "GensokyoMagicUI.gd"
-          ],
-          "required": false,
-          "external": false,
-          "note": ""
-        }
-      ],
-      "security_level": "warn",
-      "security_badge": "🟡 含外链/联网能力",
-      "zero_network": false,
-      "capabilities": [
-        "纯明文源码",
-        "含网络/外链能力",
-        "本地存档/配置读写"
-      ],
-      "audit_summary": "检出 5 项中危/联网提示，请站长审核源码确认用途。",
-      "update_key_hash": "486fce748f6d25b4dfdb01495f9b60542d4e4392745c374c0b6941fd1823c063",
-      "key_scheme": "author_v2",
-      "author_id": "大米洗澡",
-      "reviewer_note": "auto-security-pass",
-      "created_at": "2026-12-08T11:44:00.707Z",
-      "updated_at": "2026-12-13T01:00:15.849Z"
     },
     {
       "id": "ai-tei87a",
