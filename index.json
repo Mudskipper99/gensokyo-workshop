@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T08:12:06.375Z",
+  "updated_at": "2026-12-14T08:13:00.837Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -9,15 +9,15 @@
       "version": "v1.3.5",
       "author": "目尘Edakllis",
       "category": "utility",
-      "description": "根据包括风神录DLC在内的40多个人物的角色卡，全部单独写了一套独立的人格提示词注入，能在一定程度上压制住ai人格的体现，优化了每个角色的语气，性格等方面，使得每个角色都更像她们自己而不是ai。\n对于后续添加的新人物，也会追加新的人格提示词。\n进游戏后右侧ui拦打开，每个角色的人格注入需单独开启。\n本次更新：可能是与F12总控冲突导致的吞输入bug，现已修复，如果还有问题最好附上日志在群里私聊作者",
+      "description": "根据包括风神录DLC在内的40多个人物的角色卡，全部单独写了一套独立的人格提示词注入，能在一定程度上压制住ai人格的体现，优化了每个角色的语气，性格等方面，使得每个角色都更像她们自己而不是ai。\n对于后续添加的新人物，也会追加新的人格提示词。\n进游戏后右侧ui拦打开，每个角色的人格注入需单独开启。\n本次更新：\n可能是与F12模组总控框架冲突导致的吞输入bug，现已修复。\n如果还有问题最好附上报错日志在群里私聊作者",
       "changelog": "",
       "filename": "东方沙盒_人格注入_v1.3.5.pck",
       "size": 75586,
       "sha256": "3f49877ed1b7e8a1c43927d89599faf6c04c417be372ee13ba79693f0ce67dae",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-tcn4tg-v1.3.5-zv6br/mod-tcn4tg.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-tcn4tg-v1.3.5-zv6br",
-      "release_tag": "mod-mod-tcn4tg-v1.3.5-zv6br",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-tcn4tg-v1.3.5-zwczz/mod-tcn4tg.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-tcn4tg-v1.3.5-zwczz",
+      "release_tag": "mod-mod-tcn4tg-v1.3.5-zwczz",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -47,7 +47,7 @@
       "author_id": "目尘Edakllis",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-13T10:34:53.874Z",
-      "updated_at": "2026-12-14T08:12:03.679Z"
+      "updated_at": "2026-12-14T08:12:58.985Z"
     },
     {
       "id": "mod-b9vqeq",
