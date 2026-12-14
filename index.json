@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T07:22:56.061Z",
+  "updated_at": "2026-12-14T08:03:17.822Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -12,12 +12,12 @@
       "description": "本次更新取消了炼金功能的解锁条件，并且增加了可消耗魔力搭建随地搭建的临时仪式（仅支持使用一次魔法）仪式功能需要通过炼制仪式核心解锁\n修复了ai思考token量不足导致复杂练成失败的原因（提高到8192，太过复杂的练成可能还会失败，请试着减少过程描述）\n修改了练成失败时返回的文本\nv2.1\n修复了仪式无法被识别的问题",
       "changelog": "",
       "filename": "便携炼金盘_v2.1.pck",
-      "size": 106711,
-      "sha256": "e10df0ebc8e4a9ee1fc63709343c5442449e229552fde31c17cb023185557372",
+      "size": 108735,
+      "sha256": "10994bf11145d9aac14641bfe2663c90f389cda9e34254e5c8711cee90c26ef3",
       "mode": "direct",
-      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b9vqeq-v2.1-y3xym/mod-b9vqeq.pck",
-      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b9vqeq-v2.1-y3xym",
-      "release_tag": "mod-mod-b9vqeq-v2.1-y3xym",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-b9vqeq-v2.1-zjus9/mod-b9vqeq.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-b9vqeq-v2.1-zjus9",
+      "release_tag": "mod-mod-b9vqeq-v2.1-zjus9",
       "media_release_tag": "",
       "cover_url": "",
       "cover_fit": "cover",
@@ -87,7 +87,7 @@
       "author_id": "大米洗澡",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-08T11:44:00.707Z",
-      "updated_at": "2026-12-14T07:22:53.522Z"
+      "updated_at": "2026-12-14T08:03:15.403Z"
     },
     {
       "id": "mod-tcn4tg",
