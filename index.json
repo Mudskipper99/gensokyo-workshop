@@ -1,8 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:22:19.595Z",
+  "updated_at": "2026-12-14T14:31:29.071Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-oduwgw",
+      "title": "性能优化",
+      "version": "v1.0.0",
+      "author": "花咲夜月",
+      "category": "utility",
+      "description": "本 MOD 专治《幻想乡沙盒》在安卓高分平板（~500ms）与手机（~200ms）上点开二级菜单/设置/存档界面的严重卡顿。默认静默生效，兼容原版、内置美化与第三方框架，后续版本更新可自动降级保底。\n\n核心优化：\n- 补全系统中文 + Emoji 字体回退链 & 空闲预热：彻底干掉控件创建时反复扫描系统字库的开销。\n- 高分平板超采样封顶（1.5x）：绕过 Godot 2.5x+ 字形光栅化断崖，1080p 手机保持原生清晰度。\n- 设置面板容器缓存：复用已建好的设置界面，二次进出压至 < 0.2ms 瞬开（改配置/保存/返回键自动同步）。\n- 存档延迟截屏 & 快速关闭：打开存档不再同步卡顿抓全屏，改为保存后异步补录缩略图，关闭弹窗跳过无意义的右侧栏全毁重建。\n\n至于为什么一个纯 2D 文字游戏居然需要玩家自己写性能优化 MOD，全拜原作那套闭眼许愿写出来的代码所赐：顶着 Forward Plus + Jolt Physics 打包，15 个脚本硬塞 4.1 万行代码，连个内置字体都不带却往每个按钮里狂塞彩色 Emoji；每次点开“设置”就把右侧 47 个控件全数销毁再从零新建，打开存档先硬卡一帧同步抓全屏；自带的那个美化更是重量级，单文件一万一千行的脚本，挂着全局信号把原版卡顿再乘个 3～6 倍——有没有一种可能，性能大于美化？\n\n手里攥着 Gemini API 写代码跑剧情，却连一点上下文都不肯分出来重构优化，每天只管许愿堆新功能，留着半小时就能定位修完的底层烂摊子让玩家自己擦屁股。\n\n源码、性能剖析与后续更新均已开源在 GitHub：https://github.com/yotsuki233/Touhou-Sandbox-PerfFix",
+      "changelog": "",
+      "filename": "TouhouSandboxPerfFix_v1.0.0.pck",
+      "size": 31184,
+      "sha256": "183a8ea9464ae93605a6a30a67ecb2830c0aa67cb11c9706fef98f6441617a7e",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-oduwgw-v1.0.0-df2g3/TouhouSandboxPerfFix_v1.0.0.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-oduwgw-v1.0.0-df2g3",
+      "release_tag": "mod-mod-oduwgw-v1.0.0-df2g3",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": null,
+      "dual_platform": false,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "TouhouSandboxPerfFix.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 2 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "c9ea60ba3ce584364f93a9f3cd07302d48882ca069f9084f1be893eec472bf71",
+      "key_scheme": "legacy",
+      "author_id": "",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-14T14:31:19.501Z",
+      "updated_at": "2026-12-14T14:31:26.577Z"
+    },
     {
       "id": "ai-tei87a",
       "title": "AI自动生成选项",
