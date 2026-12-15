@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T02:28:24.394Z",
+  "updated_at": "2026-12-15T02:32:05.205Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
     {
@@ -8,7 +8,7 @@
       "title": "手机文字乱码修复",
       "version": "v1.0",
       "author": "佚名",
-      "category": "gameplay",
+      "category": "visual",
       "description": "# 手机文字乱码修复\n\n修复游戏默认字体界面中，部分中文字符和全角标点在中英混排时显示为方框的问题，例如角色创建提示末尾的「）：」\n\n保留原有默认字体，缺字时借用设备本地字体补齐。不改动游戏原文",
       "changelog": "",
       "filename": "手机文字乱码修复.pck",
@@ -66,7 +66,7 @@
       "author_id": "佚名",
       "reviewer_note": "auto-security-pass",
       "created_at": "2026-12-15T02:13:45.503Z",
-      "updated_at": "2026-12-15T02:28:21.249Z"
+      "updated_at": "2026-12-15T02:32:05.205Z"
     },
     {
       "id": "mod-jrbgda",
