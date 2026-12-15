@@ -1,8 +1,71 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T02:32:05.205Z",
+  "updated_at": "2026-12-15T02:34:32.205Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-q9dow",
+      "title": "更好的触摸控制-输入栏调节",
+      "version": "v1.0",
+      "author": "佚名",
+      "category": "visual",
+      "description": "该MOD为解决手机原生体验专用，不适配原版绘卷美化，绘卷竖屏优化版可兼容\nMOD 选项位置：游戏内「更多」→「画面调整」→「画面适配」窗口，在留边设置下方找「输入栏高度」。创角页可直接点「画面适配」\n\n# 更好的触摸控制－输入栏调节（竖屏优化）\n\n可独立使用，无需悬浮窗或前置安装「更好的触摸控制-操控优化」\n\n拖动滑条调整主对话输入栏高度，设置即时保存，点「完成」返回。点「恢复默认高度」只重置输入栏，保留留边设置\n\n适用于手机版 1.2.4 原生触控布局，不支持原版绘卷美化布局。横屏空间不足时会暂时限制高度，转回竖屏后恢复\n\n- 衔尾蛇的攻击和生命现在不会在同一场战斗中随死亡获取10次以上的永久提升",
+      "changelog": "",
+      "filename": "更好的触摸控制-输入栏调节.pck",
+      "size": 4580,
+      "sha256": "db79c944f6acb2d811051aeb2c5673769303764d2619ef553455e42b382af7a8",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-q9dow-v1.0-38x8r/mod-q9dow.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-q9dow-v1.0-38x8r",
+      "release_tag": "mod-mod-q9dow-v1.0-38x8r",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": {
+        "filename": "更好的触摸控制-输入栏调节.pck",
+        "asset_name": "mobile__mod-q9dow_8w7x.pck",
+        "size": 4580,
+        "sha256": "db79c944f6acb2d811051aeb2c5673769303764d2619ef553455e42b382af7a8",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-q9dow-v1.0-38x8r/mobile__mod-q9dow_8w7x.pck",
+        "release_tag": "mod-mod-q9dow-v1.0-38x8r",
+        "autoloads": [
+          "更好的触摸控制-输入栏调节.gd"
+        ],
+        "security_level": "safe",
+        "security_badge": "🟢 零联网绿标",
+        "zero_network": true,
+        "capabilities": [
+          "纯明文源码",
+          "零联网"
+        ],
+        "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+        "updated_at": "2026-12-15T02:34:31.696Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "更好的触摸控制-输入栏调节.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "c44522d5eab8f0b23e16ff5d7a8fac37b27c467eaf424004a2d3e9ec625eaed1",
+      "key_scheme": "author_v2",
+      "author_id": "佚名",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-15T02:34:18.546Z",
+      "updated_at": "2026-12-15T02:34:30.060Z"
+    },
     {
       "id": "mod-6o1w",
       "title": "手机文字乱码修复",
