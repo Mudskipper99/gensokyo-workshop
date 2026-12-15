@@ -1,13 +1,10 @@
 import {
   deriveAuthorKeyHash,
-  getEnv,
-  getReadToken,
   jsonResponse,
   optionsResponse,
-  timingSafeEqualStr,
   validateAuthorCredentials,
 } from "../../../_lib/auth.js";
-import { getPublicIndexJson } from "../../../_lib/github.js";
+import { getModsByUpdateKeyHash, stripPrivateModFields } from "../../../_lib/db.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -15,9 +12,6 @@ export function onRequestOptions() {
 
 export async function onRequestPost(context) {
   try {
-    const readToken = getReadToken(context);
-    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-
     let body;
     try {
       body = await context.request.json();
@@ -31,16 +25,7 @@ export async function onRequestPost(context) {
     }
 
     const targetHash = deriveAuthorKeyHash(cred.authorId, cred.masterKey);
-    const { index } = await getPublicIndexJson(repo, readToken, { forceRefresh: Boolean(body.nocache) });
-    const mods = Array.isArray(index && index.mods) ? index.mods : [];
-
-    const matched = mods
-      .filter((m) => m && m.update_key_hash && timingSafeEqualStr(m.update_key_hash, targetHash))
-      .map((m) => {
-        const copy = { ...m };
-        delete copy.update_key_hash;
-        return copy;
-      });
+    const matched = (await getModsByUpdateKeyHash(context, targetHash)).map(stripPrivateModFields);
 
     return jsonResponse({
       ok: true,

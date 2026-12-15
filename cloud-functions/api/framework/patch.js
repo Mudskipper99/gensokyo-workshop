@@ -1,8 +1,7 @@
 import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../../_lib/auth.js";
-import { downloadReleaseAsset } from "../../../_lib/github.js";
+import { downloadBinaryAsset, resolveDownloadTargets } from "../../../_lib/storage.js";
 import { readFrameworkManifest } from "./update.js";
 
-const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
 const UNTAGGED_RELEASE_RE = /\/releases\/download\/untagged-[^/]+\//i;
 
 export function onRequestOptions() {
@@ -15,7 +14,7 @@ export async function onRequestGet(context) {
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
     const token = getReadToken(context);
     const nocache = reqUrl.searchParams.get("nocache") === "1";
-    const { manifest } = await readFrameworkManifest(repo, token, { forceRefresh: nocache });
+    const { manifest } = await readFrameworkManifest(context, repo, token, { forceRefresh: nocache });
     if (!manifest || (!manifest.patch_url && !manifest.patch_asset_id)) {
       return jsonResponse({ ok: false, error: "当前暂无可下载的框架热更新补丁包" }, 404);
     }
@@ -24,10 +23,7 @@ export async function onRequestGet(context) {
     const isUntaggedBrokenUrl = Boolean(directUrl && UNTAGGED_RELEASE_RE.test(directUrl));
     if (directUrl && !isUntaggedBrokenUrl) {
       const preferDirect = reqUrl.searchParams.get("direct") === "1";
-      const redirectTarget =
-        directUrl.startsWith("https://github.com/") && !preferDirect
-          ? `${DEFAULT_MIRRORS[0]}${directUrl}`
-          : directUrl;
+      const { primary: redirectTarget } = resolveDownloadTargets(directUrl, { preferDirect });
       return new Response(null, {
         status: 302,
         headers: corsHeaders({
@@ -41,7 +37,7 @@ export async function onRequestGet(context) {
     const disp = encodeURIComponent(filename);
 
     if (token && manifest.patch_asset_id) {
-      const buf = await downloadReleaseAsset(repo, token, manifest.patch_asset_id);
+      const buf = await downloadBinaryAsset(repo, token, manifest.patch_asset_id);
       return new Response(buf, {
         status: 200,
         headers: corsHeaders({

@@ -1,13 +1,17 @@
 import {
   deriveAuthorKeyHash,
-  getEnv,
   jsonResponse,
   optionsResponse,
-  timingSafeEqualStr,
   validateAuthorCredentials,
   verifyModCredential,
 } from "../../../_lib/auth.js";
-import { putIndexJson } from "../../../_lib/github.js";
+import {
+  dbUpdate,
+  getModsByIds,
+  getModsByUpdateKeyHash,
+  invalidateModsCache,
+  patchModRecord,
+} from "../../../_lib/db.js";
 import { guardNotPaused } from "../../../_lib/service_state.js";
 
 export function onRequestOptions() {
@@ -18,11 +22,6 @@ export async function onRequestPost(context) {
   try {
     const pausedResp = await guardNotPaused(context);
     if (pausedResp) return pausedResp;
-    const token = getEnv(context, "GITHUB_TOKEN", "");
-    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    if (!token) {
-      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
-    }
 
     let body;
     try {
@@ -48,56 +47,60 @@ export async function onRequestPost(context) {
     const failed = [];
     const nowIso = new Date().toISOString();
 
-    await putIndexJson(
-      repo,
-      token,
-      (idx) => {
-        const list = Array.isArray(idx.mods) ? idx.mods : [];
-        rekeyedIds.length = 0;
-        failed.length = 0;
+    if (items && items.length > 0) {
+      const requestedIds = items
+        .map((it) => String((it && it.mod_id) || "").trim())
+        .filter(Boolean);
+      const foundMods = await getModsByIds(context, requestedIds);
+      const byId = new Map(foundMods.map((m) => [m.id, m]));
 
-        if (items && items.length > 0) {
-          const byId = new Map(list.map((m) => [m.id, m]));
-          for (const rawIt of items) {
-            const modId = String((rawIt && rawIt.mod_id) || "").trim();
-            const oldKey = String((rawIt && rawIt.old_update_key) || "").trim();
-            if (!modId) continue;
-            const target = byId.get(modId);
-            if (!target) {
-              failed.push({ mod_id: modId, error: "未在工坊列表中找到" });
-              continue;
-            }
-            if (!verifyModCredential(target, { updateKey: oldKey })) {
-              failed.push({ mod_id: modId, error: "原独立更新码校验失败" });
-              continue;
-            }
-            target.update_key_hash = newHash;
-            target.key_scheme = "author_v2";
-            target.author_id = cred.authorId;
-            target.updated_at = nowIso;
-            rekeyedIds.push(modId);
-          }
-          if (!rekeyedIds.length) {
-            const err = new Error("没有任何旧版 MOD 通过更新码校验，无法收编");
-            err.status = 403;
-            throw err;
-          }
-        } else {
-          const oldHash = deriveAuthorKeyHash(oldAuthorId, oldMasterKey);
-          for (const m of list) {
-            if (m && m.update_key_hash && timingSafeEqualStr(m.update_key_hash, oldHash)) {
-              m.update_key_hash = newHash;
-              m.key_scheme = "author_v2";
-              m.author_id = cred.authorId;
-              m.updated_at = nowIso;
-              rekeyedIds.push(m.id);
-            }
-          }
+      for (const rawIt of items) {
+        const modId = String((rawIt && rawIt.mod_id) || "").trim();
+        const oldKey = String((rawIt && rawIt.old_update_key) || "").trim();
+        if (!modId) continue;
+        const target = byId.get(modId);
+        if (!target) {
+          failed.push({ mod_id: modId, error: "未在工坊列表中找到" });
+          continue;
         }
-        return idx;
-      },
-      `Author rekey ${cred.authorId}`
-    );
+        if (!verifyModCredential(target, { updateKey: oldKey })) {
+          failed.push({ mod_id: modId, error: "原独立更新码校验失败" });
+          continue;
+        }
+        await patchModRecord(context, modId, {
+          update_key_hash: newHash,
+          key_scheme: "author_v2",
+          author_id: cred.authorId,
+          updated_at: nowIso,
+        });
+        rekeyedIds.push(modId);
+      }
+
+      if (!rekeyedIds.length) {
+        return jsonResponse({ ok: false, error: "没有任何旧版 MOD 通过更新码校验，无法收编" }, 403);
+      }
+    } else {
+      const oldHash = deriveAuthorKeyHash(oldAuthorId, oldMasterKey);
+      const oldMods = await getModsByUpdateKeyHash(context, oldHash);
+      if (oldMods.length > 0) {
+        await dbUpdate(
+          context,
+          "mods",
+          { update_key_hash: `eq.${oldHash}` },
+          {
+            update_key_hash: newHash,
+            key_scheme: "author_v2",
+            author_id: cred.authorId,
+            updated_at: nowIso,
+          },
+          { returning: false }
+        );
+        invalidateModsCache();
+        for (const m of oldMods) {
+          rekeyedIds.push(m.id);
+        }
+      }
+    }
 
     return jsonResponse({
       ok: true,

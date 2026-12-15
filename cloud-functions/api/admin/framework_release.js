@@ -1,16 +1,20 @@
 import { checkAdminSecret, getEnv, jsonResponse, optionsResponse, sha256HexAsync } from "../../../_lib/auth.js";
 import { bytesToAscii, concatBytes, utf8ToBase64 } from "../../../_lib/bytes.js";
+import { publishFrameworkReleaseRecord } from "../../../_lib/db.js";
 import {
-  createDraftRelease,
-  createPublishedRelease,
-  deleteRelease,
-  deleteReleaseAsset,
-  downloadReleaseAsset,
-  getReleaseById,
-  updateRelease,
-  uploadReleaseAsset,
-} from "../../../_lib/github.js";
-import { clearFrameworkManifestCacheForTest, readFrameworkManifest } from "../framework/update.js";
+  createPublishedContainer,
+  createStagingContainer,
+  deleteBinaryAsset,
+  deleteStagingContainer,
+  downloadBinaryAsset,
+  getStagingContainer,
+  publishStagingContainer,
+  uploadBinaryAsset,
+} from "../../../_lib/storage.js";
+import {
+  clearFrameworkManifestCacheForTest,
+  fetchLegacyFrameworkManifestSha,
+} from "../framework/update.js";
 
 const API_BASE = "https://api.github.com";
 const CHUNK_BYTES = 750000;
@@ -56,10 +60,36 @@ function resolvePublishedAsset(repo, publishedRel, uploadedAsset, fallbackTag, f
   };
 }
 
-async function publishManifestAndRespond(repo, token, { version, changelog, asset, actualSha, size, requireFull }) {
+async function mirrorFrameworkManifestToGitHubBestEffort(repo, token, manifest) {
+  if (!repo || !token) return;
+  try {
+    const existingSha = await fetchLegacyFrameworkManifestSha(repo, token);
+    const putBody = {
+      message: `Release framework hotfix ${manifest.version}`,
+      content: utf8ToBase64(JSON.stringify(manifest, null, 2) + "\n"),
+      branch: "main",
+    };
+    if (existingSha) putBody.sha = existingSha;
+    await fetch(`${API_BASE}/repos/${repo}/contents/framework_update.json`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "gensokyo-framework-releaser/2.0",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(putBody),
+    });
+  } catch {
+    // 非关键操作：仅用于兜底老客户端直连 GitHub Raw 容灾，失败不阻断发布
+  }
+}
+
+async function publishManifestAndRespond(context, repo, token, { version, changelog, asset, actualSha, size, requireFull }) {
   const patchUrl = String((asset && asset.browser_download_url) || "").trim();
   if (!patchUrl || UNTAGGED_RELEASE_RE.test(patchUrl)) {
-    throw new Error(`发布热更新失败：无效的 GitHub 下载链接 (${patchUrl || "empty"})`);
+    throw new Error(`发布热更新失败：无效的下载链接 (${patchUrl || "empty"})`);
   }
 
   const nextManifest = {
@@ -75,28 +105,20 @@ async function publishManifestAndRespond(repo, token, { version, changelog, asse
     published_at: new Date().toISOString(),
   };
 
-  const { sha: existingSha } = await readFrameworkManifest(repo, token, { requireSha: true, forceRefresh: true });
-  const putBody = {
-    message: `Release framework hotfix ${version}`,
-    content: utf8ToBase64(JSON.stringify(nextManifest, null, 2) + "\n"),
-    branch: "main",
-  };
-  if (existingSha) putBody.sha = existingSha;
+  await publishFrameworkReleaseRecord(context, nextManifest);
 
-  const putResp = await fetch(`${API_BASE}/repos/${repo}/contents/framework_update.json`, {
-    method: "PUT",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "gensokyo-framework-releaser/1.0",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(putBody),
-  });
-  if (!putResp.ok) {
-    const errTxt = await putResp.text();
-    throw new Error(`写入 framework_update.json 失败: HTTP ${putResp.status} ${errTxt}`);
+  const mirrorFlag = getEnv(context, "MIRROR_FRAMEWORK_MANIFEST_TO_GITHUB", "1").toLowerCase();
+  if (mirrorFlag !== "0" && mirrorFlag !== "false") {
+    const mirrorJob = mirrorFrameworkManifestToGitHubBestEffort(repo, token, nextManifest);
+    if (typeof context.waitUntil === "function") {
+      try {
+        context.waitUntil(mirrorJob);
+      } catch {
+        await mirrorJob;
+      }
+    } else {
+      await mirrorJob;
+    }
   }
 
   clearFrameworkManifestCacheForTest();
@@ -146,7 +168,7 @@ export async function onRequestPost(context) {
 
       const { tagName, assetName } = makeAssetMeta(version);
       const relBody = changelog || `热更新补丁 ${version}${expectedSha ? `\nSHA-256: \`${expectedSha}\`` : ""}`;
-      const relObj = await createDraftRelease(repo, token, {
+      const relObj = await createStagingContainer(repo, token, {
         tagName,
         name: `东方幻想绘卷框架 热更新 ${version}`,
         body: relBody,
@@ -173,13 +195,13 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: `分片大小异常 (${partBuf.byteLength} bytes)` }, 400);
       }
       if (partIdx === 0 && (partBuf.byteLength < 2 || bytesToAscii(partBuf.subarray(0, 2)) !== "PK")) {
-        await deleteRelease(repo, token, releaseId).catch(() => {});
+        await deleteStagingContainer(repo, token, releaseId);
         return jsonResponse({ ok: false, error: "上传的文件不是有效的 .zip 热更新补丁包" }, 400);
       }
 
-      const relObj = await getReleaseById(repo, token, releaseId);
+      const relObj = await getStagingContainer(repo, token, releaseId);
       const partName = `__fw_part_${partIdx}.bin`;
-      await uploadReleaseAsset(repo, token, relObj.upload_url, partName, partBuf, "application/octet-stream");
+      await uploadBinaryAsset(repo, token, relObj.upload_url, partName, partBuf, "application/octet-stream");
       return jsonResponse({ ok: true, part: partIdx, size: partBuf.byteLength });
     }
 
@@ -200,7 +222,7 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: "缺少合法的 release_id 或版本号" }, 400);
       }
 
-      const relObj = await getReleaseById(repo, token, releaseId);
+      const relObj = await getStagingContainer(repo, token, releaseId);
       const assets = Array.isArray(relObj.assets) ? relObj.assets : [];
       const partAssets = [];
       const tempAssetIds = [];
@@ -215,35 +237,37 @@ export async function onRequestPost(context) {
         tempAssetIds.push(a.id);
       }
 
-      const partBufs = await Promise.all(
-        partAssets.map((a) => downloadReleaseAsset(repo, token, a.id, 25000))
-      );
+      const partBufs = await Promise.all(partAssets.map((a) => downloadBinaryAsset(repo, token, a.id, 25000)));
       const zipBuf = concatBytes(partBufs);
 
       if (expectedSize > 0 && zipBuf.byteLength !== expectedSize) {
-        await deleteRelease(repo, token, releaseId).catch(() => {});
+        await deleteStagingContainer(repo, token, releaseId);
         return jsonResponse({ ok: false, error: "合并后补丁体积与声明不一致，草稿已丢弃" }, 400);
       }
       if (zipBuf.byteLength < 100 || zipBuf.byteLength > MAX_HOTFIX_BYTES || bytesToAscii(zipBuf.subarray(0, 2)) !== "PK") {
-        await deleteRelease(repo, token, releaseId).catch(() => {});
+        await deleteStagingContainer(repo, token, releaseId);
         return jsonResponse({ ok: false, error: "合并后的文件不是有效的 .zip 热更新补丁包" }, 400);
       }
 
       const actualSha = await sha256HexAsync(zipBuf);
       if (expectedSha && expectedSha !== actualSha) {
-        await deleteRelease(repo, token, releaseId).catch(() => {});
+        await deleteStagingContainer(repo, token, releaseId);
         return jsonResponse({ ok: false, error: "补丁包 SHA-256 与清单不一致，请检查是否选对了对应版本的补丁" }, 400);
       }
 
       const meta = makeAssetMeta(version);
       const assetName = meta.assetName;
-      const uploadedAsset = await uploadReleaseAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
-      await Promise.all(tempAssetIds.map((tid) => deleteReleaseAsset(repo, token, tid).catch(() => false)));
+      const uploadedAsset = await uploadBinaryAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
+      await Promise.all(tempAssetIds.map((tid) => deleteBinaryAsset(repo, token, tid).catch(() => false)));
       const finalTag = String(relObj.tag_name || "").trim() || meta.tagName;
-      const publishedRel = await updateRelease(repo, token, releaseId, { tag_name: finalTag, draft: false, prerelease: false });
+      const publishedRel = await publishStagingContainer(repo, token, releaseId, {
+        tag_name: finalTag,
+        draft: false,
+        prerelease: false,
+      });
       const finalAsset = resolvePublishedAsset(repo, publishedRel, uploadedAsset, finalTag, assetName);
 
-      return await publishManifestAndRespond(repo, token, {
+      return await publishManifestAndRespond(context, repo, token, {
         version,
         changelog,
         asset: finalAsset,
@@ -253,7 +277,7 @@ export async function onRequestPost(context) {
       });
     }
 
-    // 单次 POST 兼容路径（适用于 ≤ 700 KB 小补丁或无 1 MB 请求体限制的环境）
+    // 单次 POST 兼容路径
     const hdrs = context.request.headers;
     const version = decodeURIComponent(hdrs.get("X-Fw-Version") || "").trim();
     const changelog = decodeURIComponent(hdrs.get("X-Fw-Changelog") || "").trim().slice(0, 4000);
@@ -278,15 +302,15 @@ export async function onRequestPost(context) {
     }
 
     const { tagName, assetName } = makeAssetMeta(version);
-    const relObj = await createPublishedRelease(repo, token, {
+    const relObj = await createPublishedContainer(repo, token, {
       tagName,
       name: `东方幻想绘卷框架 热更新 ${version}`,
       body: changelog || `热更新补丁 ${version}\nSHA-256: \`${actualSha}\``,
     });
 
-    const uploadedAsset = await uploadReleaseAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
+    const uploadedAsset = await uploadBinaryAsset(repo, token, relObj.upload_url, assetName, zipBuf, "application/zip");
     const finalAsset = resolvePublishedAsset(repo, relObj, uploadedAsset, tagName, assetName);
-    return await publishManifestAndRespond(repo, token, {
+    return await publishManifestAndRespond(context, repo, token, {
       version,
       changelog,
       asset: finalAsset,

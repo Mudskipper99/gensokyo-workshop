@@ -10,9 +10,14 @@ import {
   validateAuthorCredentials,
   verifyModCredential,
 } from "../../../_lib/auth.js";
-import { createDraftRelease, deleteGitTag, deleteRelease, getIndexJson, uploadReleaseAsset } from "../../../_lib/github.js";
+import { getModById } from "../../../_lib/db.js";
 import { guardNotPaused } from "../../../_lib/service_state.js";
-import { normalizeDependencies, publishSubmissionRelease } from "../../../_lib/workshop_ops.js";
+import { createStagingContainer, deleteStagingContainer } from "../../../_lib/storage.js";
+import {
+  normalizeDependenciesWithDb,
+  publishSubmissionRelease,
+  saveSubmissionRecord,
+} from "../../../_lib/workshop_ops.js";
 
 const VALID_CATEGORIES = new Set(["gameplay", "story", "visual", "utility", "overhaul", "other"]);
 const MAX_DIRECT_BYTES = 25 * 1024 * 1024;
@@ -46,10 +51,6 @@ export async function onRequestPost(context) {
   const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
   let draftRelease = null;
   try {
-    if (!token) {
-      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
-    }
-
     let body;
     try {
       body = await context.request.json();
@@ -114,16 +115,20 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: "文件体积无效" }, 400);
     }
     if (clientAudit && clientAudit.level === "blocked") {
-      return jsonResponse({ ok: false, error: `本地安检已拒收：${clientAudit.blocked_reason || "包含违禁文件或加密"}` }, 400);
+      return jsonResponse(
+        { ok: false, error: `本地安检已拒收：${clientAudit.blocked_reason || "包含违禁文件或加密"}` },
+        400
+      );
     }
 
     if (hasMobile) {
       mobileFilename = sanitizeFilename(mobileFileRaw.filename || "mobile.pck");
       mobileSize = Number(mobileFileRaw.size || 0);
       mobileSha256 = String(mobileFileRaw.sha256 || "").trim().toLowerCase();
-      mobileClientAudit = mobileFileRaw.client_audit && typeof mobileFileRaw.client_audit === "object"
-        ? mobileFileRaw.client_audit
-        : null;
+      mobileClientAudit =
+        mobileFileRaw.client_audit && typeof mobileFileRaw.client_audit === "object"
+          ? mobileFileRaw.client_audit
+          : null;
       if (!mobileFilename.toLowerCase().endsWith(".pck")) {
         return jsonResponse({ ok: false, error: "手机优化版文件名必须以 .pck 结尾" }, 400);
       }
@@ -134,7 +139,10 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: "手机优化版直传体积需在 32 B ~ 25 MB 之间" }, 400);
       }
       if (mobileClientAudit && mobileClientAudit.level === "blocked") {
-        return jsonResponse({ ok: false, error: `手机优化版安检拒收：${mobileClientAudit.blocked_reason || "包含违禁文件或加密"}` }, 400);
+        return jsonResponse(
+          { ok: false, error: `手机优化版安检拒收：${mobileClientAudit.blocked_reason || "包含违禁文件或加密"}` },
+          400
+        );
       }
       mobileTotalParts = Math.max(1, Math.ceil(mobileSize / CHUNK_BYTES));
       if (mobileTotalParts > 40) {
@@ -160,17 +168,19 @@ export async function onRequestPost(context) {
       }
     }
 
+    const needsBinaryStorage = mode === "direct" || hasMobile;
+    if (needsBinaryStorage && !token) {
+      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
+    }
+
     let modId = reqModId;
     let updateKeyToReturn = "";
     let updateKeyHash = "";
     let keyScheme = "legacy";
     let boundAuthorId = "";
-    let cachedIndex = null;
 
     if (modId) {
-      const { index } = await getIndexJson(repo, token);
-      cachedIndex = index;
-      const existing = (index.mods || []).find((m) => m.id === modId);
+      const existing = await getModById(context, modId);
       if (!existing) {
         return jsonResponse({ ok: false, error: `未找到要更新的 MOD ID: ${modId}` }, 404);
       }
@@ -202,16 +212,7 @@ export async function onRequestPost(context) {
       }
     }
 
-    if (!cachedIndex && hasDeps && rawDependencies.length > 0) {
-      try {
-        const { index } = await getIndexJson(repo, token);
-        cachedIndex = index;
-      } catch {
-        cachedIndex = null;
-      }
-    }
-    const cachedMods = Array.isArray(cachedIndex && cachedIndex.mods) ? cachedIndex.mods : [];
-    const dependencies = normalizeDependencies(rawDependencies, cachedMods, modId);
+    const dependencies = hasDeps ? await normalizeDependenciesWithDb(context, rawDependencies, modId) : [];
 
     const whitelisted = isWhitelistedKey(context, whitelistKey);
     if (whitelistKey && !whitelisted) {
@@ -264,7 +265,7 @@ export async function onRequestPost(context) {
         created_at: createdAt,
         release_id: 0,
       };
-      const published = await publishSubmissionRelease(repo, token, null, extSubmissionObj, "whitelist-auto");
+      const published = await publishSubmissionRelease(context, repo, token, null, extSubmissionObj, "whitelist-auto");
       return jsonResponse({
         ok: true,
         completed: true,
@@ -280,7 +281,67 @@ export async function onRequestPost(context) {
       });
     }
 
-    draftRelease = await createDraftRelease(repo, token, {
+    // 纯外链（无手机版）待审直接写进 Supabase 审核队列表，无需在 GitHub 创建垃圾 Draft Release
+    if (mode === "external" && !hasMobile) {
+      const extPendingObj = {
+        submission_id: subId,
+        mod_id: modId,
+        is_update: Boolean(reqModId),
+        title,
+        version,
+        author,
+        category,
+        description,
+        changelog,
+        mode,
+        filename,
+        size,
+        sha256,
+        external_url: externalUrl,
+        total_parts: 0,
+        has_mobile: false,
+        whitelisted,
+        update_key_hash: updateKeyHash,
+        key_scheme: keyScheme,
+        author_id: boundAuthorId,
+        dependencies,
+        dependencies_provided: hasDeps,
+        cover_fit: coverFit,
+        cover_fit_provided: coverFitProvided,
+        clear_cover: clearCover,
+        clear_manual: clearManual,
+        clear_mobile: clearMobile,
+        client_audit: clientAudit,
+        server_audit: clientAudit || {
+          level: "warn",
+          badge: "🟡 外链包·待审",
+          zero_network: false,
+          summary: "超大外链包（客户端提交，站长需复核外链域名与内容）。",
+          findings: [],
+        },
+        status: "pending_review",
+        created_at: createdAt,
+        release_id: 0,
+        tag_name: `pending-${subId}`,
+      };
+      await saveSubmissionRecord(context, extPendingObj);
+      return jsonResponse({
+        ok: true,
+        mode: "external",
+        status: "pending_review",
+        submission_id: subId,
+        mod_id: modId,
+        release_id: subId,
+        update_key: updateKeyToReturn,
+        key_scheme: keyScheme,
+        author_id: boundAuthorId,
+        message: updateKeyToReturn
+          ? "外链投稿已提交待审队列，请妥善保管您的创作者更新码！"
+          : "外链投稿已提交待审队列，已绑定您的作者通用更新码！",
+      });
+    }
+
+    draftRelease = await createStagingContainer(repo, token, {
       tagName: `pending-${subId}`,
       name: `[待审] ${title} ${version} (${modId})`,
       body: `submission_id=${subId}\nauthor=${author}\nmode=${mode}\nsha256=${sha256}${hasMobile ? `\nmobile=${mobileFilename}` : ""}`,
@@ -330,43 +391,17 @@ export async function onRequestPost(context) {
               findings: [],
             }
           : null,
-      status: mode === "external" && !hasMobile ? "pending_review" : "uploading",
+      status: "uploading",
       created_at: createdAt,
       release_id: draftRelease.id,
+      tag_name: draftRelease.tag_name || `pending-${subId}`,
     };
 
     try {
-      await uploadReleaseAsset(
-        repo,
-        token,
-        draftRelease.upload_url,
-        "submission.json",
-        JSON.stringify(submissionObj, null, 2),
-        "application/json"
-      );
-    } catch (assetErr) {
-      await deleteRelease(repo, token, draftRelease.id).catch(() => {});
-      if (draftRelease.tag_name) {
-        await deleteGitTag(repo, token, draftRelease.tag_name).catch(() => {});
-      }
-      throw assetErr;
-    }
-
-    if (mode === "external" && !hasMobile) {
-      return jsonResponse({
-        ok: true,
-        mode: "external",
-        status: "pending_review",
-        submission_id: subId,
-        mod_id: modId,
-        release_id: draftRelease.id,
-        update_key: updateKeyToReturn,
-        key_scheme: keyScheme,
-        author_id: boundAuthorId,
-        message: updateKeyToReturn
-          ? "外链投稿已提交待审队列，请妥善保管您的创作者更新码！"
-          : "外链投稿已提交待审队列，已绑定您的作者通用更新码！",
-      });
+      await saveSubmissionRecord(context, submissionObj);
+    } catch (dbErr) {
+      await deleteStagingContainer(repo, token, draftRelease.id, draftRelease.tag_name || "");
+      throw dbErr;
     }
 
     const uploadToken = signUploadToken(context, {

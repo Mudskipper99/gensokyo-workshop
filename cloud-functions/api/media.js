@@ -1,8 +1,7 @@
-import { corsHeaders, getEnv, getReadToken, jsonResponse, optionsResponse } from "../../_lib/auth.js";
-import { clearGithubIndexCacheForTest, getPublicIndexJson } from "../../_lib/github.js";
+import { corsHeaders, jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import { clearDbCachesForTest, getModById } from "../../_lib/db.js";
 import { guessMediaMime } from "../../_lib/media.js";
-
-const DEFAULT_MIRRORS = ["https://gh-proxy.com/", "https://ghfast.top/", "https://mirror.ghproxy.com/"];
+import { resolveDownloadTargets } from "../../_lib/storage.js";
 
 function getMediaEdgeCache() {
   try {
@@ -22,7 +21,7 @@ function buildMediaEdgeCacheReq(reqUrl) {
 }
 
 export function resetMediaIndexCache() {
-  clearGithubIndexCacheForTest();
+  clearDbCachesForTest();
 }
 
 export function onRequestOptions() {
@@ -58,16 +57,7 @@ export async function onRequestGet(context) {
       }
     }
 
-    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getReadToken(context);
-    const idxRes = await getPublicIndexJson(repo, token, { forceRefresh: nocache });
-    let mods = Array.isArray(idxRes && idxRes.index && idxRes.index.mods) ? idxRes.index.mods : [];
-    let mod = mods.find((m) => m.id === modId);
-    if (!mod && !nocache) {
-      const freshRes = await getPublicIndexJson(repo, token, { forceRefresh: true });
-      mods = Array.isArray(freshRes && freshRes.index && freshRes.index.mods) ? freshRes.index.mods : [];
-      mod = mods.find((m) => m.id === modId);
-    }
+    const mod = await getModById(context, modId);
     if (!mod) {
       return jsonResponse({ ok: false, error: `未找到 MOD: ${modId}` }, 404);
     }
@@ -77,11 +67,9 @@ export async function onRequestGet(context) {
       return jsonResponse({ ok: false, error: `该 MOD 暂未上传${kind === "cover" ? "封面图" : "说明书"}` }, 404);
     }
 
+    const { primary: redirectTarget, mirrors: targets } = resolveDownloadTargets(targetUrl, { preferDirect });
+
     if (useRedirect) {
-      const redirectTarget =
-        targetUrl.startsWith("https://github.com/") && !preferDirect
-          ? `${DEFAULT_MIRRORS[0]}${targetUrl}`
-          : targetUrl;
       const resp = new Response(null, {
         status: 302,
         headers: corsHeaders({
@@ -104,25 +92,21 @@ export async function onRequestGet(context) {
       return resp;
     }
 
-    const targets = targetUrl.startsWith("https://github.com/")
-      ? (preferDirect
-        ? [targetUrl, ...DEFAULT_MIRRORS.map((p) => `${p}${targetUrl}`)]
-        : [...DEFAULT_MIRRORS.map((p) => `${p}${targetUrl}`), targetUrl])
-      : [targetUrl];
-
     const mime = guessMediaMime(targetUrl, kind, mod.manual_type || "");
-    const fallbackName = kind === "cover"
-      ? `cover.${mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp"}`
-      : `manual.${mime === "application/pdf" ? "pdf" : "txt"}`;
-    const dispFilename = String((kind === "manual" ? mod.manual_filename : "") || fallbackName)
-      .replace(/[\\/:*?"<>|\r\n]+/g, "_")
-      .trim() || fallbackName;
+    const fallbackName =
+      kind === "cover"
+        ? `cover.${mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp"}`
+        : `manual.${mime === "application/pdf" ? "pdf" : "txt"}`;
+    const dispFilename =
+      String((kind === "manual" ? mod.manual_filename : "") || fallbackName)
+        .replace(/[\\/:*?"<>|\r\n]+/g, "_")
+        .trim() || fallbackName;
     const encName = encodeURIComponent(dispFilename);
     const dispType = wantDownload ? "attachment" : "inline";
 
     for (const u of targets) {
       try {
-        const upResp = await fetch(u, { headers: { "User-Agent": "gensokyo-workshop-media/1.0" } });
+        const upResp = await fetch(u, { headers: { "User-Agent": "gensokyo-workshop-media/2.0" } });
         if (!upResp.ok) continue;
         const respHeaders = {
           "Content-Type": mime,
@@ -131,7 +115,10 @@ export async function onRequestGet(context) {
           "Cache-Control": nocache ? "no-store" : "public, max-age=86400, s-maxage=86400",
         };
         if (upResp.body) {
-          const upLen = upResp.headers && typeof upResp.headers.get === "function" ? upResp.headers.get("content-length") : "";
+          const upLen =
+            upResp.headers && typeof upResp.headers.get === "function"
+              ? upResp.headers.get("content-length")
+              : "";
           if (upLen) {
             respHeaders["Content-Length"] = String(upLen);
           }

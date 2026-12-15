@@ -5,11 +5,6 @@ import {
   verifyUploadToken,
 } from "../../../_lib/auth.js";
 import {
-  deleteReleaseAsset,
-  getReleaseById,
-  uploadReleaseAsset,
-} from "../../../_lib/github.js";
-import {
   isCoverAssetName,
   isManualAssetName,
   normalizeCoverFit,
@@ -17,11 +12,9 @@ import {
   validateCoverBuffer,
   validateManualBuffer,
 } from "../../../_lib/media.js";
-import {
-  readSubmissionFromRelease,
-  saveSubmissionToRelease,
-} from "../../../_lib/workshop_ops.js";
 import { guardNotPaused } from "../../../_lib/service_state.js";
+import { deleteBinaryAsset, getStagingContainer, uploadBinaryAsset } from "../../../_lib/storage.js";
+import { loadSubmissionRecord, saveSubmissionRecord } from "../../../_lib/workshop_ops.js";
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -40,7 +33,8 @@ export async function onRequestPost(context) {
     const reqUrl = new URL(context.request.url);
     const uploadToken = reqUrl.searchParams.get("token") || "";
     const kind = String(reqUrl.searchParams.get("kind") || "").trim().toLowerCase();
-    const rawFilename = reqUrl.searchParams.get("filename") || safeDecodeHeader(context.request.headers.get("X-Filename"));
+    const rawFilename =
+      reqUrl.searchParams.get("filename") || safeDecodeHeader(context.request.headers.get("X-Filename"));
     const fitRaw = reqUrl.searchParams.get("fit") || context.request.headers.get("X-Cover-Fit") || "cover";
 
     const verified = verifyUploadToken(context, uploadToken);
@@ -61,25 +55,24 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: `读取附件数据失败: ${err.message}` }, 400);
     }
 
-    const check = kind === "cover"
-      ? validateCoverBuffer(rawBuf, rawFilename || "cover.webp")
-      : validateManualBuffer(rawBuf, rawFilename || "manual.pdf");
+    const check =
+      kind === "cover"
+        ? validateCoverBuffer(rawBuf, rawFilename || "cover.webp")
+        : validateManualBuffer(rawBuf, rawFilename || "manual.pdf");
     if (!check.ok) {
       return jsonResponse({ ok: false, error: check.error }, 400);
     }
 
-    const release = await getReleaseById(repo, ghToken, tok.release_id);
+    const release = await getStagingContainer(repo, ghToken, tok.release_id);
     const assets = Array.isArray(release.assets) ? release.assets : [];
 
     // 清理同一草稿中之前的同类型附件
     const oldAssets = assets.filter((a) =>
       kind === "cover" ? isCoverAssetName(a.name) : isManualAssetName(a.name)
     );
-    await Promise.all(
-      oldAssets.map((a) => deleteReleaseAsset(repo, ghToken, a.id).catch(() => false))
-    );
+    await Promise.all(oldAssets.map((a) => deleteBinaryAsset(repo, ghToken, a.id).catch(() => false)));
 
-    const uploaded = await uploadReleaseAsset(
+    const uploaded = await uploadBinaryAsset(
       repo,
       ghToken,
       release.upload_url,
@@ -90,12 +83,21 @@ export async function onRequestPost(context) {
     );
 
     const subObj =
-      (await readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null)) || {
+      (await loadSubmissionRecord(context, {
+        submissionId: tok.sub_id,
+        releaseId: tok.release_id,
+        repo,
+        token: ghToken,
+        release,
+        timeoutMs: 12000,
+      }).catch(() => null)) || {
         submission_id: tok.sub_id,
         mod_id: tok.mod_id,
         filename: tok.filename,
         size: tok.expected_size,
         sha256: tok.expected_sha256,
+        release_id: tok.release_id,
+        tag_name: release.tag_name || "",
       };
 
     if (kind === "cover") {
@@ -111,7 +113,7 @@ export async function onRequestPost(context) {
       subObj.clear_manual = false;
     }
 
-    await saveSubmissionToRelease(repo, ghToken, release, subObj);
+    await saveSubmissionRecord(context, subObj);
 
     return jsonResponse({
       ok: true,

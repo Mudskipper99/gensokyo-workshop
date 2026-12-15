@@ -1,10 +1,17 @@
 import { sha256Hex } from "./auth.js";
-import { readLatestJsonAsset, writeVersionedJsonAsset } from "./data_store.js";
+import {
+  dbDelete,
+  dbInsert,
+  dbRpc,
+  dbSelect,
+  getModById,
+  invalidateModsCache,
+  patchModRecord,
+} from "./db.js";
 import { loadDynamicModerationRules, moderateCommentInput, normalizeForModeration } from "./moderation.js";
 import { hashClientIp } from "./rate_limit.js";
 
-export const COMMENTS_META_PREFIX = "comments_meta";
-const MAX_COMMENTS_PER_MOD = 300;
+const MAX_COMMENTS_PER_MOD = 500;
 const COOLDOWN_MS = 20 * 1000;
 const MAX_COMMENTS_PER_10M_PER_SENDER = 5;
 const MAX_COMMENTS_PER_1H_PER_SENDER = 12;
@@ -12,7 +19,7 @@ const DUP_SENDER_WINDOW_MS = 30 * 60 * 1000;
 const GLOBAL_DUP_WINDOW_MS = 10 * 60 * 1000;
 const GLOBAL_DUP_MAX_COUNT = 3;
 
-const _cooldownMap = new Map(); // `${modId}:${authorHash}` -> ts
+const _cooldownMap = new Map(); // `${modId}:${key}` -> ts
 
 function validateModId(modId) {
   const clean = String(modId || "").trim();
@@ -24,33 +31,19 @@ function validateModId(modId) {
   return clean;
 }
 
-function commentAssetPrefix(modId) {
-  return `comments__${validateModId(modId)}`;
-}
-
 export function buildCommentAuthorHash(clientId, fallbackIp = "") {
   const seed = String(clientId || "").trim() || String(fallbackIp || "").trim() || "anon";
   return sha256Hex(`gsk_cmt_v1:${seed.slice(0, 128)}`).slice(0, 16);
 }
 
-function createEmptyCommentsDoc(modId) {
-  return {
-    schema_version: 1,
-    mod_id: modId,
-    comments_enabled: true,
-    updated_at: "",
-    items: [],
-  };
-}
-
-function normalizeCommentItem(raw, modId) {
+function rowToCommentItem(raw, modId) {
   if (!raw || typeof raw !== "object") return null;
   const id = String(raw.id || "").trim();
   const content = String(raw.content || "").trim();
   if (!id || !content) return null;
   return {
     id,
-    mod_id: modId,
+    mod_id: String(raw.mod_id || modId || ""),
     nickname: String(raw.nickname || "幻想乡旅人").trim().slice(0, 24) || "幻想乡旅人",
     content: content.slice(0, 300),
     created_at: String(raw.created_at || new Date().toISOString()),
@@ -61,26 +54,6 @@ function normalizeCommentItem(raw, modId) {
     author_hash: String(raw.author_hash || "").trim(),
     ip_hash: String(raw.ip_hash || "").trim(),
   };
-}
-
-function normalizeCommentsDoc(raw, modId) {
-  const base = createEmptyCommentsDoc(modId);
-  if (!raw || typeof raw !== "object") return base;
-  base.comments_enabled = raw.comments_enabled === undefined ? true : Boolean(raw.comments_enabled);
-  base.updated_at = String(raw.updated_at || "");
-  const items = Array.isArray(raw.items) ? raw.items : [];
-  base.items = items.map((it) => normalizeCommentItem(it, modId)).filter(Boolean);
-  return base;
-}
-
-function sortCommentsForDisplay(items) {
-  return [...items].sort((a, b) => {
-    const pinDiff = (b.is_pinned ? 1 : 0) - (a.is_pinned ? 1 : 0);
-    if (pinDiff !== 0) return pinDiff;
-    const ta = Date.parse(a.created_at || "") || 0;
-    const tb = Date.parse(b.created_at || "") || 0;
-    return tb - ta;
-  });
 }
 
 function sanitizeCommentForClient(item, viewerHash = "", { includeIpHash = false } = {}) {
@@ -102,108 +75,57 @@ function sanitizeCommentForClient(item, viewerHash = "", { includeIpHash = false
   return obj;
 }
 
-function createEmptyCommentsMeta() {
-  return {
-    schema_version: 1,
-    updated_at: "",
-    mods: {},
-  };
-}
-
-export function normalizeCommentsMeta(raw) {
-  const base = createEmptyCommentsMeta();
-  if (!raw || typeof raw !== "object") return base;
-  base.updated_at = String(raw.updated_at || "");
-  if (raw.mods && typeof raw.mods === "object") {
-    for (const [mid, val] of Object.entries(raw.mods)) {
-      const id = String(mid || "").trim();
-      if (!id || !val || typeof val !== "object") continue;
-      base.mods[id] = {
-        count: Math.max(0, Math.floor(Number(val.count || 0) || 0)),
-        enabled: val.enabled === undefined ? true : Boolean(val.enabled),
-        pinned_id: String(val.pinned_id || "").trim(),
-        last_comment_at: String(val.last_comment_at || ""),
-      };
-    }
-  }
-  return base;
-}
-
-export async function getCommentsMeta(repo, token, { forceRefresh = false } = {}) {
-  try {
-    const res = await readLatestJsonAsset(repo, token, COMMENTS_META_PREFIX, { forceRefresh, timeoutMs: 8000 });
-    return normalizeCommentsMeta(res && res.data);
-  } catch {
-    return createEmptyCommentsMeta();
-  }
-}
-
-async function syncCommentsMetaForMod(repo, token, modId, doc) {
-  const pinned = doc.items.find((x) => x.is_pinned);
-  const newest = doc.items.reduce((acc, cur) => {
-    const t = Date.parse(cur.created_at || "") || 0;
-    return t > acc.ts ? { ts: t, iso: cur.created_at } : acc;
-  }, { ts: 0, iso: "" });
-
-  const meta = await getCommentsMeta(repo, token, { forceRefresh: true });
-  meta.updated_at = new Date().toISOString();
-  meta.mods[modId] = {
-    count: doc.items.length,
-    enabled: Boolean(doc.comments_enabled),
-    pinned_id: pinned ? pinned.id : "",
-    last_comment_at: newest.iso,
-  };
-  await writeVersionedJsonAsset(repo, token, COMMENTS_META_PREFIX, meta);
-  return meta.mods[modId];
+async function fetchModCommentsRaw(context, modId) {
+  const rows = await dbSelect(context, "mod_comments", {
+    select: "*",
+    mod_id: `eq.${modId}`,
+    order: "is_pinned.desc,created_at.desc",
+    limit: String(MAX_COMMENTS_PER_MOD + 20),
+  });
+  return (Array.isArray(rows) ? rows : []).map((r) => rowToCommentItem(r, modId)).filter(Boolean);
 }
 
 export async function getModComments(
-  repo,
-  token,
+  context,
   modId,
-  { clientId = "", fallbackIp = "", forceRefresh = false, includeIpHash = false } = {}
+  { clientId = "", fallbackIp = "", includeIpHash = false } = {}
 ) {
   const cleanId = validateModId(modId);
   const viewerHash = buildCommentAuthorHash(clientId, fallbackIp);
-  const res = await readLatestJsonAsset(repo, token, commentAssetPrefix(cleanId), { forceRefresh, timeoutMs: 10000 });
-  const doc = normalizeCommentsDoc(res && res.data, cleanId);
-  const sorted = sortCommentsForDisplay(doc.items);
-  const pinned = sorted.find((x) => x.is_pinned);
+  const [modRow, items] = await Promise.all([
+    getModById(context, cleanId).catch(() => null),
+    fetchModCommentsRaw(context, cleanId),
+  ]);
+  const commentsEnabled = modRow ? Boolean(modRow.comments_enabled) : true;
+  const pinned = items.find((x) => x.is_pinned);
   return {
     mod_id: cleanId,
-    comments_enabled: doc.comments_enabled,
+    comments_enabled: commentsEnabled,
     pinned_id: pinned ? pinned.id : "",
-    total: sorted.length,
-    comments: sorted.map((it) => sanitizeCommentForClient(it, viewerHash, { includeIpHash })),
+    total: items.length,
+    comments: items.map((it) => sanitizeCommentForClient(it, viewerHash, { includeIpHash })),
   };
 }
 
-function pruneOverflowComments(items) {
-  if (items.length <= MAX_COMMENTS_PER_MOD) return items;
-  const keep = [...items];
-  while (keep.length > MAX_COMMENTS_PER_MOD) {
-    // 优先淘汰最早的非置顶、非作者回复评论
-    let dropIdx = -1;
-    let oldestTs = Infinity;
-    for (let i = 0; i < keep.length; i++) {
-      const it = keep[i];
-      if (it.is_pinned) continue;
-      const ts = Date.parse(it.created_at || "") || 0;
-      const penalty = it.is_author ? 10 * 365 * 86400 * 1000 : 0;
-      if (ts + penalty < oldestTs) {
-        oldestTs = ts + penalty;
-        dropIdx = i;
-      }
-    }
-    if (dropIdx < 0) break;
-    keep.splice(dropIdx, 1);
-  }
-  return keep;
+async function pruneOverflowCommentsInDb(context, modId, currentItems) {
+  if (!Array.isArray(currentItems) || currentItems.length <= MAX_COMMENTS_PER_MOD) return;
+  const overflowCount = currentItems.length - MAX_COMMENTS_PER_MOD;
+  const candidates = currentItems
+    .filter((it) => it && !it.is_pinned)
+    .sort((a, b) => {
+      const ta = (Date.parse(a.created_at || "") || 0) + (a.is_author ? 10 * 365 * 86400 * 1000 : 0);
+      const tb = (Date.parse(b.created_at || "") || 0) + (b.is_author ? 10 * 365 * 86400 * 1000 : 0);
+      return ta - tb;
+    })
+    .slice(0, overflowCount);
+
+  if (!candidates.length) return;
+  const inExpr = `in.(${candidates.map((c) => `"${String(c.id).replace(/"/g, '\\"')}"`).join(",")})`;
+  await dbDelete(context, "mod_comments", { mod_id: `eq.${modId}`, id: inExpr }).catch(() => {});
 }
 
 export async function createModComment(
-  repo,
-  token,
+  context,
   { modId, nickname = "", content = "", clientId = "", fallbackIp = "", isAuthor = false, replyTo = "", extraBlockWords = [] }
 ) {
   const cleanId = validateModId(modId);
@@ -212,7 +134,7 @@ export async function createModComment(
 
   let dynamicRules = null;
   try {
-    dynamicRules = await loadDynamicModerationRules(repo, token);
+    dynamicRules = await loadDynamicModerationRules(context);
   } catch {
     dynamicRules = null;
   }
@@ -257,10 +179,18 @@ export async function createModComment(
     }
   }
 
-  const res = await readLatestJsonAsset(repo, token, commentAssetPrefix(cleanId), { forceRefresh: true });
-  const doc = normalizeCommentsDoc(res && res.data, cleanId);
+  const [modRow, existingItems] = await Promise.all([
+    getModById(context, cleanId),
+    fetchModCommentsRaw(context, cleanId),
+  ]);
 
-  if (!isAuthor && !doc.comments_enabled) {
+  if (!modRow) {
+    const err = new Error(`未找到已上架的 MOD: ${cleanId}`);
+    err.status = 404;
+    throw err;
+  }
+
+  if (!isAuthor && !modRow.comments_enabled) {
     const err = new Error("作者已暂时关闭该 MOD 的评论区");
     err.status = 403;
     throw err;
@@ -274,10 +204,11 @@ export async function createModComment(
     let globalSame10m = 0;
     let latestSenderTs = 0;
 
-    for (const it of doc.items) {
+    for (const it of existingItems) {
       if (!it || it.is_author) continue;
       const itemTs = Date.parse(it.created_at || "") || 0;
       const age = nowMs - itemTs;
+      if (age > 60 * 60 * 1000) continue;
       const sameSender = Boolean(
         (ipHash && it.ip_hash && it.ip_hash === ipHash) ||
         (authorHash && it.author_hash === authorHash)
@@ -305,7 +236,7 @@ export async function createModComment(
       }
     }
 
-    if (latestSenderTs && (nowMs - latestSenderTs) < COOLDOWN_MS) {
+    if (latestSenderTs && nowMs - latestSenderTs < COOLDOWN_MS) {
       const waitSec = Math.max(1, Math.ceil((COOLDOWN_MS - (nowMs - latestSenderTs)) / 1000));
       const err = new Error(`发言过于频繁，请 ${waitSec} 秒后再试`);
       err.status = 429;
@@ -336,7 +267,7 @@ export async function createModComment(
   let replyToNick = "";
   const cleanReply = String(replyTo || "").trim();
   if (cleanReply) {
-    const target = doc.items.find((x) => x.id === cleanReply);
+    const target = existingItems.find((x) => x.id === cleanReply);
     if (target) {
       replyToId = target.id;
       replyToNick = target.nickname;
@@ -359,30 +290,31 @@ export async function createModComment(
     ip_hash: isAuthor ? "" : ipHash,
   };
 
-  doc.items.unshift(entry);
-  doc.items = pruneOverflowComments(doc.items);
-  doc.updated_at = nowIso;
-
-  await writeVersionedJsonAsset(repo, token, commentAssetPrefix(cleanId), doc);
-  await syncCommentsMetaForMod(repo, token, cleanId, doc);
+  await dbInsert(context, "mod_comments", [entry], { returning: false });
+  invalidateModsCache();
 
   if (!isAuthor) {
     _cooldownMap.set(`${cleanId}:${ipHash || authorHash}`, Date.now());
   }
 
-  const sorted = sortCommentsForDisplay(doc.items);
+  const updatedItems = [entry, ...existingItems];
+  if (updatedItems.length > MAX_COMMENTS_PER_MOD) {
+    await pruneOverflowCommentsInDb(context, cleanId, updatedItems);
+  }
+
+  const freshItems = await fetchModCommentsRaw(context, cleanId);
+  const viewerHash = isAuthor ? "author_official" : authorHash;
   return {
     mod_id: cleanId,
-    comment: sanitizeCommentForClient(entry, isAuthor ? "author_official" : authorHash),
-    comments_enabled: doc.comments_enabled,
-    total: sorted.length,
-    comments: sorted.map((it) => sanitizeCommentForClient(it, isAuthor ? "author_official" : authorHash)),
+    comment: sanitizeCommentForClient(entry, viewerHash),
+    comments_enabled: Boolean(modRow.comments_enabled),
+    total: freshItems.length,
+    comments: freshItems.map((it) => sanitizeCommentForClient(it, viewerHash)),
   };
 }
 
 export async function deleteModComment(
-  repo,
-  token,
+  context,
   { modId, commentId, clientId = "", fallbackIp = "", privileged = false }
 ) {
   const cleanId = validateModId(modId);
@@ -394,37 +326,42 @@ export async function deleteModComment(
   }
 
   const viewerHash = buildCommentAuthorHash(clientId, fallbackIp);
-  const res = await readLatestJsonAsset(repo, token, commentAssetPrefix(cleanId), { forceRefresh: true });
-  const doc = normalizeCommentsDoc(res && res.data, cleanId);
-  const idx = doc.items.findIndex((x) => x.id === cleanCmtId);
-  if (idx < 0) {
+  const rows = await dbSelect(context, "mod_comments", {
+    select: "*",
+    mod_id: `eq.${cleanId}`,
+    id: `eq.${cleanCmtId}`,
+    limit: "1",
+  });
+  const target = Array.isArray(rows) && rows.length > 0 ? rowToCommentItem(rows[0], cleanId) : null;
+  if (!target) {
     const err = new Error("未找到目标评论（可能已被删除）");
     err.status = 404;
     throw err;
   }
-  const target = doc.items[idx];
   if (!privileged && (!target.author_hash || target.author_hash !== viewerHash)) {
     const err = new Error("只能删除自己发表的评论");
     err.status = 403;
     throw err;
   }
 
-  doc.items.splice(idx, 1);
-  doc.updated_at = new Date().toISOString();
-  await writeVersionedJsonAsset(repo, token, commentAssetPrefix(cleanId), doc);
-  await syncCommentsMetaForMod(repo, token, cleanId, doc);
+  await dbDelete(context, "mod_comments", { mod_id: `eq.${cleanId}`, id: `eq.${cleanCmtId}` });
+  invalidateModsCache();
 
-  const sorted = sortCommentsForDisplay(doc.items);
+  const [modRow, freshItems] = await Promise.all([
+    getModById(context, cleanId).catch(() => null),
+    fetchModCommentsRaw(context, cleanId),
+  ]);
+  const outViewer = privileged ? "author_official" : viewerHash;
   return {
     mod_id: cleanId,
     deleted_id: cleanCmtId,
-    comments_enabled: doc.comments_enabled,
-    total: sorted.length,
-    comments: sorted.map((it) => sanitizeCommentForClient(it, privileged ? "author_official" : viewerHash)),
+    comments_enabled: modRow ? Boolean(modRow.comments_enabled) : true,
+    total: freshItems.length,
+    comments: freshItems.map((it) => sanitizeCommentForClient(it, outViewer)),
   };
 }
 
-export async function pinModComment(repo, token, { modId, commentId, pinned = true }) {
+export async function pinModComment(context, { modId, commentId, pinned = true }) {
   const cleanId = validateModId(modId);
   const cleanCmtId = String(commentId || "").trim();
   if (!cleanCmtId) {
@@ -433,54 +370,55 @@ export async function pinModComment(repo, token, { modId, commentId, pinned = tr
     throw err;
   }
 
-  const res = await readLatestJsonAsset(repo, token, commentAssetPrefix(cleanId), { forceRefresh: true });
-  const doc = normalizeCommentsDoc(res && res.data, cleanId);
-  const target = doc.items.find((x) => x.id === cleanCmtId);
-  if (!target) {
+  const rpcRes = await dbRpc(context, "set_pinned_comment", {
+    p_mod_id: cleanId,
+    p_comment_id: cleanCmtId,
+    p_pinned: Boolean(pinned),
+  });
+  if (!rpcRes || rpcRes.found === false) {
     const err = new Error("未找到要置顶的评论");
     err.status = 404;
     throw err;
   }
 
-  const nextPinned = Boolean(pinned);
-  for (const it of doc.items) {
-    it.is_pinned = nextPinned ? it.id === cleanCmtId : false;
-  }
-  doc.updated_at = new Date().toISOString();
-  await writeVersionedJsonAsset(repo, token, commentAssetPrefix(cleanId), doc);
-  await syncCommentsMetaForMod(repo, token, cleanId, doc);
-
-  const sorted = sortCommentsForDisplay(doc.items);
+  invalidateModsCache();
+  const [modRow, freshItems] = await Promise.all([
+    getModById(context, cleanId).catch(() => null),
+    fetchModCommentsRaw(context, cleanId),
+  ]);
   return {
     mod_id: cleanId,
-    pinned_id: nextPinned ? cleanCmtId : "",
-    comments_enabled: doc.comments_enabled,
-    total: sorted.length,
-    comments: sorted.map((it) => sanitizeCommentForClient(it, "author_official")),
+    pinned_id: String(rpcRes.pinned_id || ""),
+    comments_enabled: modRow ? Boolean(modRow.comments_enabled) : true,
+    total: freshItems.length,
+    comments: freshItems.map((it) => sanitizeCommentForClient(it, "author_official")),
+  };
+}
+
+export async function toggleModCommentsEnabled(context, { modId, enabled }) {
+  const cleanId = validateModId(modId);
+  const existing = await getModById(context, cleanId);
+  if (!existing) {
+    const err = new Error(`未找到已上架的 MOD: ${cleanId}`);
+    err.status = 404;
+    throw err;
+  }
+  const nextEnabled = enabled === undefined ? !existing.comments_enabled : Boolean(enabled);
+  await patchModRecord(context, cleanId, {
+    comments_enabled: nextEnabled,
+    updated_at: new Date().toISOString(),
+  });
+  const freshItems = await fetchModCommentsRaw(context, cleanId);
+  return {
+    mod_id: cleanId,
+    comments_enabled: nextEnabled,
+    total: freshItems.length,
+    comments: freshItems.map((it) => sanitizeCommentForClient(it, "author_official")),
   };
 }
 
 export function _resetCommentsCooldownForTests() {
   _cooldownMap.clear();
-}
-
-export async function toggleModCommentsEnabled(repo, token, { modId, enabled }) {
-  const cleanId = validateModId(modId);
-  const res = await readLatestJsonAsset(repo, token, commentAssetPrefix(cleanId), { forceRefresh: true });
-  const doc = normalizeCommentsDoc(res && res.data, cleanId);
-  doc.comments_enabled = enabled === undefined ? !doc.comments_enabled : Boolean(enabled);
-  doc.updated_at = new Date().toISOString();
-
-  await writeVersionedJsonAsset(repo, token, commentAssetPrefix(cleanId), doc);
-  await syncCommentsMetaForMod(repo, token, cleanId, doc);
-
-  const sorted = sortCommentsForDisplay(doc.items);
-  return {
-    mod_id: cleanId,
-    comments_enabled: doc.comments_enabled,
-    total: sorted.length,
-    comments: sorted.map((it) => sanitizeCommentForClient(it, "author_official")),
-  };
 }
 
 export function clearCommentsCooldownForTest() {

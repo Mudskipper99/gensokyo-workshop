@@ -1,5 +1,10 @@
-import { getEnv, jsonResponse, optionsResponse } from "../../_lib/auth.js";
-import { checkBodySizeLimit, checkSlidingRateLimit, extractClientIp, hashClientIp } from "../../_lib/rate_limit.js";
+import { jsonResponse, optionsResponse } from "../../_lib/auth.js";
+import {
+  checkBodySizeLimit,
+  checkSlidingRateLimitDistributed,
+  extractClientIp,
+  hashClientIp,
+} from "../../_lib/rate_limit.js";
 import { guardNotPaused } from "../../_lib/service_state.js";
 import { toggleModLike } from "../../_lib/stats.js";
 
@@ -18,7 +23,7 @@ export async function onRequestPost(context) {
 
     const fallbackIp = extractClientIp(context.request);
     const ipHash = hashClientIp(fallbackIp);
-    const likeLim = checkSlidingRateLimit("like_ip", ipHash || "anon", [
+    const likeLim = await checkSlidingRateLimitDistributed(context, "like_ip", ipHash || "anon", [
       { windowMs: 60 * 1000, maxHits: 20, blockMs: 60 * 1000 },
       { windowMs: 10 * 60 * 1000, maxHits: 80, blockMs: 5 * 60 * 1000 },
     ]);
@@ -46,13 +51,7 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: "不支持的 action 参数" }, 400);
     }
 
-    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getEnv(context, "GITHUB_TOKEN", "");
-    if (!token) {
-      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN，暂无法点赞" }, 500);
-    }
-
-    const res = await toggleModLike(repo, token, {
+    const res = await toggleModLike(context, {
       modId,
       clientId,
       fallbackIp,
