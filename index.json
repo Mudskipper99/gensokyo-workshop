@@ -1,8 +1,71 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T16:15:08.193Z",
+  "updated_at": "2026-12-15T01:54:31.998Z",
   "repo": "Mudskipper99/gensokyo-workshop",
   "mods": [
+    {
+      "id": "mod-jrbgda",
+      "title": "更好的触摸控制-操控优化",
+      "version": "v1.0",
+      "author": "佚名",
+      "category": "visual",
+      "description": "# 更好的触摸控制-操控优化\n\n在手机 MOD 中心导入 PCK或手动导入至/storage/emulated/0/Android/data/com.yourname.touhou/files/mods，重启游戏后自动生效\n\n# 功能介绍\n\n优化了系统和MOD界面操作跟手性\n可以通过点击窗口外区域更方便地关闭绝大部分面板\n输入文字区域优化，选中输入框后可拖动浏览文本\n现在不会再在拖动操作时误触文字输入框\n系统UI布局改进，一些按钮不再会置顶遮挡面板，且不容易误触\n\n# 详情说明\n\n- **轻点与滑动**　轻点选择，滑动浏览列表，减少误点按钮。行动侧栏和存读档列表可独立滚动\n- **输入框**　轻点定位光标，直接拖动查看文字，长按约 0.45 秒再拖动选字。滑动时不会误弹输入法\n- **窗口操作**　多层窗口优先响应最上层。轻点窗外空白处，可关闭 MOD 窗口、当前状态、存读档、画面适配、立绘调节和自动存档面板\n- **移动窗口**　长按 MOD 面板空白处约 0.45 秒再拖动，可找回屏幕外的按钮。MOD 总控可直接拖动标题栏\n\n# 改进\n\n- 下调由角色 HIM 替代 八云紫 出现的概率，权重降至0.00067%\n- 修复了禅境花园中金盏花可用于冒险模式跳关的bug",
+      "changelog": "",
+      "filename": "更好的触摸控制-操控优化.pck",
+      "size": 42656,
+      "sha256": "f237fe260397b76d23737fb83e8fc9559de19a40224b9ca4fc84eec4b6391135",
+      "mode": "direct",
+      "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jrbgda-v1.0-1th8p/mod-jrbgda.pck",
+      "release_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/tag/mod-mod-jrbgda-v1.0-1th8p",
+      "release_tag": "mod-mod-jrbgda-v1.0-1th8p",
+      "media_release_tag": "",
+      "cover_url": "",
+      "cover_fit": "cover",
+      "manual_url": "",
+      "manual_type": "",
+      "manual_filename": "",
+      "manual_size": 0,
+      "mobile_package": {
+        "filename": "更好的触摸控制-操控优化.pck",
+        "asset_name": "mobile__mod-jrbgda_tg41.pck",
+        "size": 42656,
+        "sha256": "f237fe260397b76d23737fb83e8fc9559de19a40224b9ca4fc84eec4b6391135",
+        "download_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/mod-mod-jrbgda-v1.0-1th8p/mobile__mod-jrbgda_tg41.pck",
+        "release_tag": "mod-mod-jrbgda-v1.0-1th8p",
+        "autoloads": [
+          "更好的触摸控制-操控优化.gd"
+        ],
+        "security_level": "safe",
+        "security_badge": "🟢 零联网绿标",
+        "zero_network": true,
+        "capabilities": [
+          "纯明文源码",
+          "零联网"
+        ],
+        "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+        "updated_at": "2026-12-15T01:54:31.464Z"
+      },
+      "dual_platform": true,
+      "godot_version": "4.7.2",
+      "autoloads": [
+        "更好的触摸控制-操控优化.gd"
+      ],
+      "dependencies": [],
+      "security_level": "safe",
+      "security_badge": "🟢 零联网绿标",
+      "zero_network": true,
+      "capabilities": [
+        "纯明文源码",
+        "零联网"
+      ],
+      "audit_summary": "通过全部 5 道静态安检（共 1 项文件），纯明文源码且零联网，可放心食用。",
+      "update_key_hash": "c44522d5eab8f0b23e16ff5d7a8fac37b27c467eaf424004a2d3e9ec625eaed1",
+      "key_scheme": "author_v2",
+      "author_id": "佚名",
+      "reviewer_note": "auto-security-pass",
+      "created_at": "2026-12-15T01:53:59.181Z",
+      "updated_at": "2026-12-15T01:54:29.916Z"
+    },
     {
       "id": "mod-8ho5aa",
       "title": "自动转译行动输入",
