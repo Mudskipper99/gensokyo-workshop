@@ -1,14 +1,20 @@
 import { bytesToUtf8 } from "./bytes.js";
 import {
-  deleteGitTag,
-  deleteRelease,
-  deleteReleaseAsset,
-  downloadReleaseAsset,
-  putIndexJson,
-  updateRelease,
-  uploadReleaseAsset,
-} from "./github.js";
+  getModById,
+  getModsByIds,
+  getSubmissionById,
+  getSubmissionByReleaseId,
+  updateSubmissionStatus,
+  upsertModRecord,
+  upsertSubmissionRecord,
+} from "./db.js";
 import { isCoverAssetName, isManualAssetName, normalizeCoverFit } from "./media.js";
+import {
+  deleteBinaryAsset,
+  deleteStagingContainer,
+  downloadBinaryAsset,
+  publishStagingContainer,
+} from "./storage.js";
 
 function sanitizeTagPart(str) {
   return String(str || "")
@@ -102,6 +108,17 @@ export function mergeAuditSeverity(levelA, levelB) {
   return (AUDIT_RANK[lb] || 2) > (AUDIT_RANK[la] || 2) ? lb : la;
 }
 
+export function extractDependencyModIds(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const ids = [];
+  for (const item of rawList) {
+    if (!item || typeof item !== "object") continue;
+    const mid = String(item.mod_id || "").trim();
+    if (mid && !item.external) ids.push(mid);
+  }
+  return Array.from(new Set(ids));
+}
+
 export function normalizeDependencies(rawList, indexMods = [], selfModId = "") {
   if (!Array.isArray(rawList)) return [];
   const modsById = new Map();
@@ -178,33 +195,48 @@ export function normalizeDependencies(rawList, indexMods = [], selfModId = "") {
   return out;
 }
 
-export async function readSubmissionFromRelease(repo, token, release, timeoutMs = 8000) {
-  const assets = Array.isArray(release.assets) ? release.assets : [];
+export async function normalizeDependenciesWithDb(context, rawList, selfModId = "") {
+  const depIds = extractDependencyModIds(rawList);
+  const referencedMods = depIds.length > 0 ? await getModsByIds(context, depIds).catch(() => []) : [];
+  return normalizeDependencies(rawList, referencedMods, selfModId);
+}
+
+/**
+ * 优先从 Supabase `mod_submissions` 读取投稿元数据；
+ * 若遇到迁移前的遗留 Draft Release，再兼容回退读取 GitHub Release 内的 `submission.json`。
+ */
+export async function loadSubmissionRecord(
+  context,
+  { submissionId = "", releaseId = 0, repo = "", token = "", release = null, timeoutMs = 8000 } = {}
+) {
+  if (submissionId) {
+    const byId = await getSubmissionById(context, submissionId).catch(() => null);
+    if (byId) return byId;
+  }
+  if (releaseId) {
+    const byRel = await getSubmissionByReleaseId(context, releaseId).catch(() => null);
+    if (byRel) return byRel;
+  }
+  if (release && repo && token) {
+    return await readLegacySubmissionFromRelease(repo, token, release, timeoutMs).catch(() => null);
+  }
+  return null;
+}
+
+export async function readLegacySubmissionFromRelease(repo, token, release, timeoutMs = 8000) {
+  const assets = Array.isArray(release && release.assets) ? release.assets : [];
   const subAsset = assets.find((a) => a.name === "submission.json");
   if (!subAsset) return null;
-  const raw = await downloadReleaseAsset(repo, token, subAsset.id, timeoutMs);
+  const raw = await downloadBinaryAsset(repo, token, subAsset.id, timeoutMs);
   const obj = JSON.parse(bytesToUtf8(raw));
   obj._release_id = release.id;
+  obj.release_id = release.id;
   obj._submission_asset_id = subAsset.id;
   return obj;
 }
 
-export async function saveSubmissionToRelease(repo, token, release, submissionObj) {
-  const assets = Array.isArray(release.assets) ? release.assets : [];
-  for (const a of assets) {
-    if (a.name === "submission.json") {
-      await deleteReleaseAsset(repo, token, a.id);
-    }
-  }
-  const uploaded = await uploadReleaseAsset(
-    repo,
-    token,
-    release.upload_url,
-    "submission.json",
-    JSON.stringify(submissionObj, null, 2),
-    "application/json"
-  );
-  return uploaded;
+export async function saveSubmissionRecord(context, submissionObj) {
+  return await upsertSubmissionRecord(context, submissionObj);
 }
 
 export function findPckAsset(assets, submissionObj = {}) {
@@ -267,7 +299,7 @@ export function buildMobilePackageRecord(submissionObj, mobileAsset, releaseTag)
   };
 }
 
-export async function publishSubmissionRelease(repo, token, release, submissionObj, reviewerNote = "") {
+export async function publishSubmissionRelease(context, repo, token, release, submissionObj, reviewerNote = "") {
   const modId = submissionObj.mod_id;
   const nowIso = new Date().toISOString();
   let downloadUrl = "";
@@ -300,11 +332,11 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
           (a.name && (a.name.startsWith("__part_") || a.name.startsWith("__mpart_")))
       );
       await Promise.all(
-        garbageAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false))
+        garbageAssets.map((a) => deleteBinaryAsset(repo, token, a.id).catch(() => false))
       );
       const shortTs = Date.now().toString(36).slice(-5);
       mediaReleaseTag = `media-${sanitizeTagPart(modId)}-${shortTs}`;
-      const publishedRel = await updateRelease(repo, token, release.id, {
+      const publishedRel = await publishStagingContainer(repo, token, release.id, {
         tag_name: mediaReleaseTag,
         name: `[附件/手机版] ${submissionObj.title} ${submissionObj.version}`,
         body: `MOD ${modId} 手机优化版与媒体附件`,
@@ -326,10 +358,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
         if (!manualSize) manualSize = Math.max(0, Number(pubManual.size || 0) || 0);
       }
     } else if (release && release.id) {
-      await deleteRelease(repo, token, release.id);
-      if (release.tag_name) {
-        await deleteGitTag(repo, token, release.tag_name).catch(() => {});
-      }
+      await deleteStagingContainer(repo, token, release.id, release.tag_name || "");
     }
   } else {
     const assets = Array.isArray(release.assets) ? release.assets : [];
@@ -343,7 +372,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
         (a.name && (a.name.startsWith("__part_") || a.name.startsWith("__mpart_")))
     );
     await Promise.all(
-      garbageAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false))
+      garbageAssets.map((a) => deleteBinaryAsset(repo, token, a.id).catch(() => false))
     );
     const shortTs = Date.now().toString(36).slice(-5);
     releaseTag = `mod-${sanitizeTagPart(modId)}-${sanitizeTagPart(submissionObj.version)}-${shortTs}`;
@@ -371,7 +400,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
       .filter((x, i, arr) => !(x === "" && i > 0 && arr[i - 1] === ""))
       .join("\n");
 
-    const publishedRel = await updateRelease(repo, token, release.id, {
+    const publishedRel = await publishStagingContainer(repo, token, release.id, {
       tag_name: releaseTag,
       name: `${submissionObj.title} ${submissionObj.version}`,
       body: bodyText,
@@ -416,6 +445,8 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
 
   const audit = submissionObj.server_audit || {};
   const depsProvided = submissionObj.dependencies_provided === true || Array.isArray(submissionObj.dependencies);
+  const existing = await getModById(context, modId);
+
   const newEntry = {
     id: modId,
     title: submissionObj.title,
@@ -442,7 +473,7 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     dual_platform: Boolean(mobilePackage && mobilePackage.download_url),
     godot_version: audit.godot_version || "",
     autoloads: Array.isArray(audit.autoloads) ? audit.autoloads : [],
-    dependencies: normalizeDependencies(submissionObj.dependencies, [], modId),
+    dependencies: [],
     security_level: audit.level || "warn",
     security_badge: audit.badge || "🟡 待复核",
     zero_network: Boolean(audit.zero_network),
@@ -456,76 +487,71 @@ export async function publishSubmissionRelease(repo, token, release, submissionO
     updated_at: nowIso,
   };
 
-  await putIndexJson(
-    repo,
-    token,
-    (idx) => {
-      const list = Array.isArray(idx.mods) ? idx.mods : [];
-      const existingIdx = list.findIndex((m) => m.id === modId);
-      if (existingIdx >= 0) {
-        const old = list[existingIdx];
-        newEntry.created_at = old.created_at || nowIso;
-        if (!newEntry.update_key_hash && old.update_key_hash) {
-          newEntry.update_key_hash = old.update_key_hash;
-        }
-        if ((!submissionObj.key_scheme || submissionObj.key_scheme === "legacy") && old.key_scheme) {
-          newEntry.key_scheme = old.key_scheme;
-        }
-        if (!newEntry.author_id && old.author_id) {
-          newEntry.author_id = old.author_id;
-        }
-        if (!newEntry.description && old.description) {
-          newEntry.description = String(old.description).trim().slice(0, 4000);
-        }
-        if (!newEntry.cover_url && !submissionObj.clear_cover && old.cover_url) {
-          newEntry.cover_url = old.cover_url;
-          if (!submissionObj.cover_fit_provided && old.cover_fit) {
-            newEntry.cover_fit = normalizeCoverFit(old.cover_fit);
-          }
-          if (!newEntry.media_release_tag) {
-            if (old.media_release_tag) newEntry.media_release_tag = old.media_release_tag;
-            else if (old.release_tag) newEntry.media_release_tag = old.release_tag;
-          }
-        } else if (submissionObj.clear_cover) {
-          newEntry.cover_url = "";
-        }
-        if (!newEntry.manual_url && !submissionObj.clear_manual && old.manual_url) {
-          newEntry.manual_url = old.manual_url;
-          newEntry.manual_type = old.manual_type || "";
-          newEntry.manual_filename = old.manual_filename || "";
-          newEntry.manual_size = Math.max(0, Number(old.manual_size || 0) || 0);
-          if (!newEntry.media_release_tag) {
-            if (old.media_release_tag) newEntry.media_release_tag = old.media_release_tag;
-            else if (old.release_tag) newEntry.media_release_tag = old.release_tag;
-          }
-        } else if (submissionObj.clear_manual) {
-          newEntry.manual_url = "";
-          newEntry.manual_type = "";
-          newEntry.manual_filename = "";
-          newEntry.manual_size = 0;
-        }
-        if (!newEntry.mobile_package && !submissionObj.clear_mobile && hasValidMobilePackage(old)) {
-          newEntry.mobile_package = { ...old.mobile_package };
-          newEntry.dual_platform = true;
-        } else if (submissionObj.clear_mobile && !newEntry.mobile_package) {
-          newEntry.mobile_package = null;
-          newEntry.dual_platform = false;
-        }
-        if (!depsProvided && Array.isArray(old.dependencies)) {
-          newEntry.dependencies = normalizeDependencies(old.dependencies, list, modId);
-        } else {
-          newEntry.dependencies = normalizeDependencies(newEntry.dependencies, list, modId);
-        }
-        list.splice(existingIdx, 1);
-      } else {
-        newEntry.dependencies = normalizeDependencies(newEntry.dependencies, list, modId);
+  if (existing) {
+    newEntry.created_at = existing.created_at || nowIso;
+    if (!newEntry.update_key_hash && existing.update_key_hash) {
+      newEntry.update_key_hash = existing.update_key_hash;
+    }
+    if ((!submissionObj.key_scheme || submissionObj.key_scheme === "legacy") && existing.key_scheme) {
+      newEntry.key_scheme = existing.key_scheme;
+    }
+    if (!newEntry.author_id && existing.author_id) {
+      newEntry.author_id = existing.author_id;
+    }
+    if (!newEntry.description && existing.description) {
+      newEntry.description = String(existing.description).trim().slice(0, 4000);
+    }
+    if (!newEntry.cover_url && !submissionObj.clear_cover && existing.cover_url) {
+      newEntry.cover_url = existing.cover_url;
+      if (!submissionObj.cover_fit_provided && existing.cover_fit) {
+        newEntry.cover_fit = normalizeCoverFit(existing.cover_fit);
       }
-      list.unshift(newEntry);
-      idx.mods = list;
-      return idx;
-    },
-    `Publish MOD ${submissionObj.title} ${submissionObj.version} (${modId})`
-  );
+      if (!newEntry.media_release_tag) {
+        if (existing.media_release_tag) newEntry.media_release_tag = existing.media_release_tag;
+        else if (existing.release_tag) newEntry.media_release_tag = existing.release_tag;
+      }
+    } else if (submissionObj.clear_cover) {
+      newEntry.cover_url = "";
+    }
+    if (!newEntry.manual_url && !submissionObj.clear_manual && existing.manual_url) {
+      newEntry.manual_url = existing.manual_url;
+      newEntry.manual_type = existing.manual_type || "";
+      newEntry.manual_filename = existing.manual_filename || "";
+      newEntry.manual_size = Math.max(0, Number(existing.manual_size || 0) || 0);
+      if (!newEntry.media_release_tag) {
+        if (existing.media_release_tag) newEntry.media_release_tag = existing.media_release_tag;
+        else if (existing.release_tag) newEntry.media_release_tag = existing.release_tag;
+      }
+    } else if (submissionObj.clear_manual) {
+      newEntry.manual_url = "";
+      newEntry.manual_type = "";
+      newEntry.manual_filename = "";
+      newEntry.manual_size = 0;
+    }
+    if (!newEntry.mobile_package && !submissionObj.clear_mobile && hasValidMobilePackage(existing)) {
+      newEntry.mobile_package = { ...existing.mobile_package };
+      newEntry.dual_platform = true;
+    } else if (submissionObj.clear_mobile && !newEntry.mobile_package) {
+      newEntry.mobile_package = null;
+      newEntry.dual_platform = false;
+    }
+    const depsSource = !depsProvided && Array.isArray(existing.dependencies)
+      ? existing.dependencies
+      : submissionObj.dependencies;
+    newEntry.dependencies = await normalizeDependenciesWithDb(context, depsSource, modId);
+  } else {
+    newEntry.dependencies = await normalizeDependenciesWithDb(context, submissionObj.dependencies, modId);
+  }
 
-  return newEntry;
+  const saved = await upsertModRecord(context, newEntry, { includeCounters: false });
+
+  if (submissionObj.submission_id || (release && release.id)) {
+    await updateSubmissionStatus(context, {
+      submissionId: submissionObj.submission_id || "",
+      releaseId: (release && release.id) || submissionObj.release_id || 0,
+      status: "published",
+    }).catch(() => {});
+  }
+
+  return saved || newEntry;
 }

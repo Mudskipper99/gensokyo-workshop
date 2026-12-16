@@ -7,22 +7,23 @@ import {
   verifyUploadToken,
 } from "../../../_lib/auth.js";
 import { concatBytes } from "../../../_lib/bytes.js";
-import {
-  deleteRelease,
-  deleteReleaseAsset,
-  downloadReleaseAsset,
-  getReleaseById,
-  uploadReleaseAsset,
-} from "../../../_lib/github.js";
+import { deleteSubmissionByReleaseOrId } from "../../../_lib/db.js";
 import { auditPckBuffer } from "../../../_lib/pck_audit.js";
 import { guardNotPaused } from "../../../_lib/service_state.js";
 import {
+  deleteBinaryAsset,
+  deleteStagingContainer,
+  downloadBinaryAsset,
+  getStagingContainer,
+  uploadBinaryAsset,
+} from "../../../_lib/storage.js";
+import {
+  loadSubmissionRecord,
   makeSafeMobileAssetName,
   makeSafeReleaseAssetName,
   mergeAuditSeverity,
   publishSubmissionRelease,
-  readSubmissionFromRelease,
-  saveSubmissionToRelease,
+  saveSubmissionRecord,
 } from "../../../_lib/workshop_ops.js";
 
 export function onRequestOptions() {
@@ -52,7 +53,14 @@ export async function onRequestPost(context) {
     }
     const tok = verified.payload;
 
-    const release = await getReleaseById(repo, ghToken, tok.release_id);
+    const cleanupAbandoned = async () => {
+      await Promise.all([
+        deleteStagingContainer(repo, ghToken, tok.release_id),
+        deleteSubmissionByReleaseOrId(context, { submissionId: tok.sub_id, releaseId: tok.release_id }).catch(() => {}),
+      ]);
+    };
+
+    const release = await getStagingContainer(repo, ghToken, tok.release_id);
     const assets = Array.isArray(release.assets) ? release.assets : [];
     const tempAssetIds = [];
     const isExternalPc = tok.mode === "external";
@@ -86,9 +94,16 @@ export async function onRequestPost(context) {
     }
 
     const [pcPartBufs, mobilePartBufs, fetchedSubObj] = await Promise.all([
-      Promise.all(pcPartAssets.map((asset) => downloadReleaseAsset(repo, ghToken, asset.id, 25000))),
-      Promise.all(mobilePartAssets.map((asset) => downloadReleaseAsset(repo, ghToken, asset.id, 25000))),
-      readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null),
+      Promise.all(pcPartAssets.map((asset) => downloadBinaryAsset(repo, ghToken, asset.id, 25000))),
+      Promise.all(mobilePartAssets.map((asset) => downloadBinaryAsset(repo, ghToken, asset.id, 25000))),
+      loadSubmissionRecord(context, {
+        submissionId: tok.sub_id,
+        releaseId: tok.release_id,
+        repo,
+        token: ghToken,
+        release,
+        timeoutMs: 12000,
+      }).catch(() => null),
     ]);
 
     const subObj = fetchedSubObj || {
@@ -98,6 +113,8 @@ export async function onRequestPost(context) {
       filename: tok.filename,
       size: tok.expected_size,
       sha256: tok.expected_sha256,
+      release_id: tok.release_id,
+      tag_name: release.tag_name || "",
     };
 
     const uploadedFinalAssets = [];
@@ -106,18 +123,18 @@ export async function onRequestPost(context) {
     if (!isExternalPc) {
       const fullBuf = concatBytes(pcPartBufs);
       if (fullBuf.byteLength !== Number(tok.expected_size)) {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse({ ok: false, error: "合并后文件大小与声明不一致，草稿已丢弃" }, 400);
       }
       const actualSha = await sha256HexAsync(fullBuf);
       if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse({ ok: false, error: "合并后 SHA-256 校验失败，请重新上传" }, 400);
       }
 
       pcServerAudit = auditPckBuffer(fullBuf, tok.filename);
       if (pcServerAudit.level === "blocked") {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse(
           {
             ok: false,
@@ -130,7 +147,7 @@ export async function onRequestPost(context) {
       }
 
       const safeAssetName = makeSafeReleaseAssetName(tok.mod_id, tok.filename);
-      const pckAsset = await uploadReleaseAsset(
+      const pckAsset = await uploadBinaryAsset(
         repo,
         ghToken,
         release.upload_url,
@@ -142,24 +159,25 @@ export async function onRequestPost(context) {
       subObj.asset_name = pckAsset.name || safeAssetName;
       subObj.server_audit = pcServerAudit;
       subObj.pck_asset_id = pckAsset.id;
+      subObj.has_pck_asset = true;
     }
 
     let mobileServerAudit = null;
     if (tok.has_mobile) {
       const mobileBuf = concatBytes(mobilePartBufs);
       if (mobileBuf.byteLength !== Number(tok.mobile_expected_size)) {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse({ ok: false, error: "手机优化版合并大小与声明不一致，草稿已丢弃" }, 400);
       }
       const mobileSha = await sha256HexAsync(mobileBuf);
       if (mobileSha !== String(tok.mobile_expected_sha256 || "").toLowerCase()) {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse({ ok: false, error: "手机优化版 SHA-256 校验失败，请重新上传" }, 400);
       }
 
       mobileServerAudit = auditPckBuffer(mobileBuf, tok.mobile_filename);
       if (mobileServerAudit.level === "blocked") {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse(
           {
             ok: false,
@@ -172,7 +190,7 @@ export async function onRequestPost(context) {
       }
 
       const safeMobileName = makeSafeMobileAssetName(tok.mod_id, tok.mobile_filename);
-      const mobileAsset = await uploadReleaseAsset(
+      const mobileAsset = await uploadBinaryAsset(
         repo,
         ghToken,
         release.upload_url,
@@ -182,6 +200,7 @@ export async function onRequestPost(context) {
       );
       uploadedFinalAssets.push(mobileAsset);
       subObj.has_mobile = true;
+      subObj.has_mobile_pck = true;
       subObj.mobile_asset_name = mobileAsset.name || safeMobileName;
       subObj.mobile_filename = tok.mobile_filename;
       subObj.mobile_size = tok.mobile_expected_size;
@@ -203,8 +222,8 @@ export async function onRequestPost(context) {
         assets: [...assets.filter((a) => !tempAssetIds.includes(a.id)), ...uploadedFinalAssets],
       };
       const [published] = await Promise.all([
-        publishSubmissionRelease(repo, ghToken, releaseForPublish, subObj, noteTag),
-        Promise.all(tempAssetIds.map((tid) => deleteReleaseAsset(repo, ghToken, tid).catch(() => false))),
+        publishSubmissionRelease(context, repo, ghToken, releaseForPublish, subObj, noteTag),
+        Promise.all(tempAssetIds.map((tid) => deleteBinaryAsset(repo, ghToken, tid).catch(() => false))),
       ]);
       return jsonResponse({
         ok: true,
@@ -222,8 +241,8 @@ export async function onRequestPost(context) {
     }
 
     await Promise.all([
-      saveSubmissionToRelease(repo, ghToken, release, subObj),
-      Promise.all(tempAssetIds.map((tid) => deleteReleaseAsset(repo, ghToken, tid).catch(() => false))),
+      saveSubmissionRecord(context, subObj),
+      Promise.all(tempAssetIds.map((tid) => deleteBinaryAsset(repo, ghToken, tid).catch(() => false))),
     ]);
 
     return jsonResponse({

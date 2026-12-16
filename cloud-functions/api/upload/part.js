@@ -7,14 +7,15 @@ import {
   verifyUploadToken,
 } from "../../../_lib/auth.js";
 import { bytesToAscii } from "../../../_lib/bytes.js";
-import { deleteRelease, getReleaseById, uploadReleaseAsset } from "../../../_lib/github.js";
+import { deleteSubmissionByReleaseOrId } from "../../../_lib/db.js";
 import { auditPckBuffer } from "../../../_lib/pck_audit.js";
 import { guardNotPaused } from "../../../_lib/service_state.js";
+import { deleteStagingContainer, getStagingContainer, uploadBinaryAsset } from "../../../_lib/storage.js";
 import {
+  loadSubmissionRecord,
   makeSafeReleaseAssetName,
   publishSubmissionRelease,
-  readSubmissionFromRelease,
-  saveSubmissionToRelease,
+  saveSubmissionRecord,
 } from "../../../_lib/workshop_ops.js";
 
 const MAX_PART_BYTES = 4.5 * 1024 * 1024;
@@ -36,15 +37,23 @@ export async function onRequestPost(context) {
     const reqUrl = new URL(context.request.url);
     const uploadToken = reqUrl.searchParams.get("token") || "";
     const partIdx = parseInt(reqUrl.searchParams.get("part") || "0", 10);
-    const variant = String(reqUrl.searchParams.get("variant") || "pc").trim().toLowerCase() === "mobile"
-      ? "mobile"
-      : "pc";
+    const variant =
+      String(reqUrl.searchParams.get("variant") || "pc").trim().toLowerCase() === "mobile"
+        ? "mobile"
+        : "pc";
 
     const verified = verifyUploadToken(context, uploadToken);
     if (!verified.ok) {
       return jsonResponse({ ok: false, error: verified.error }, 401);
     }
     const tok = verified.payload;
+
+    const cleanupAbandoned = async () => {
+      await Promise.all([
+        deleteStagingContainer(repo, ghToken, tok.release_id),
+        deleteSubmissionByReleaseOrId(context, { submissionId: tok.sub_id, releaseId: tok.release_id }).catch(() => {}),
+      ]);
+    };
 
     if (variant === "mobile") {
       if (!tok.has_mobile) {
@@ -76,17 +85,17 @@ export async function onRequestPost(context) {
     }
 
     if (partIdx === 0 && bytesToAscii(chunkBuf.subarray(0, 4)) !== "GDPC") {
-      await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+      await cleanupAbandoned();
       return jsonResponse(
         { ok: false, error: `${variant === "mobile" ? "手机版" : "主包"}文件魔数不是 GDPC，已拒绝并清理草稿` },
         400
       );
     }
 
-    const release = await getReleaseById(repo, ghToken, tok.release_id);
+    const release = await getStagingContainer(repo, ghToken, tok.release_id);
 
     if (variant === "mobile") {
-      await uploadReleaseAsset(
+      await uploadBinaryAsset(
         repo,
         ghToken,
         release.upload_url,
@@ -104,21 +113,21 @@ export async function onRequestPost(context) {
       });
     }
 
-    // 单片快速路径：仅在未附带手机优化版时生效（≤ 3.5 MB 一次完成）
+    // 单片快速路径：仅在未附带手机优化版时生效
     if (Number(tok.total_parts) === 1 && !tok.has_mobile) {
       if (chunkBuf.byteLength !== Number(tok.expected_size)) {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse({ ok: false, error: "上传字节数与声明不一致，草稿已丢弃" }, 400);
       }
       const actualSha = await sha256HexAsync(chunkBuf);
       if (actualSha !== String(tok.expected_sha256 || "").toLowerCase()) {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse({ ok: false, error: "SHA-256 校验失败，上传已损毁" }, 400);
       }
 
       const serverAudit = auditPckBuffer(chunkBuf, tok.filename);
       if (serverAudit.level === "blocked") {
-        await deleteRelease(repo, ghToken, tok.release_id).catch(() => {});
+        await cleanupAbandoned();
         return jsonResponse(
           {
             ok: false,
@@ -132,7 +141,7 @@ export async function onRequestPost(context) {
 
       const safeAssetName = makeSafeReleaseAssetName(tok.mod_id, tok.filename);
       const [pckAsset, fetchedSubObj] = await Promise.all([
-        uploadReleaseAsset(
+        uploadBinaryAsset(
           repo,
           ghToken,
           release.upload_url,
@@ -140,7 +149,14 @@ export async function onRequestPost(context) {
           chunkBuf,
           "application/octet-stream"
         ),
-        readSubmissionFromRelease(repo, ghToken, release, 15000).catch(() => null),
+        loadSubmissionRecord(context, {
+          submissionId: tok.sub_id,
+          releaseId: tok.release_id,
+          repo,
+          token: ghToken,
+          release,
+          timeoutMs: 12000,
+        }).catch(() => null),
       ]);
 
       const subObj = fetchedSubObj || {
@@ -149,11 +165,14 @@ export async function onRequestPost(context) {
         filename: tok.filename,
         size: tok.expected_size,
         sha256: tok.expected_sha256,
+        release_id: tok.release_id,
+        tag_name: release.tag_name || "",
       };
       subObj.asset_name = pckAsset.name || safeAssetName;
       subObj.server_audit = serverAudit;
       subObj.pck_asset_id = pckAsset.id;
       subObj.status = "pending_review";
+      subObj.has_pck_asset = true;
 
       if (shouldAutoApprove(context, serverAudit.level, tok.whitelisted)) {
         const noteTag = tok.whitelisted ? "whitelist-auto" : "auto-security-pass";
@@ -161,7 +180,7 @@ export async function onRequestPost(context) {
           ...release,
           assets: [...(Array.isArray(release.assets) ? release.assets : []), pckAsset],
         };
-        const published = await publishSubmissionRelease(repo, ghToken, releaseForPublish, subObj, noteTag);
+        const published = await publishSubmissionRelease(context, repo, ghToken, releaseForPublish, subObj, noteTag);
         return jsonResponse({
           ok: true,
           completed: true,
@@ -176,7 +195,7 @@ export async function onRequestPost(context) {
         });
       }
 
-      await saveSubmissionToRelease(repo, ghToken, release, subObj);
+      await saveSubmissionRecord(context, subObj);
 
       return jsonResponse({
         ok: true,
@@ -190,7 +209,7 @@ export async function onRequestPost(context) {
     }
 
     // 多分片（或含双端包待 complete.js 统一合并）暂存至 Draft Release
-    await uploadReleaseAsset(
+    await uploadBinaryAsset(
       repo,
       ghToken,
       release.upload_url,

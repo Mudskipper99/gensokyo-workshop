@@ -1,4 +1,5 @@
 import { sha256Hex } from "./auth.js";
+import { dbRpc, isSupabaseConfigured } from "./db.js";
 
 const MAX_BUCKET_ENTRIES = 2500;
 const STRIKE_WINDOW_MS = 10 * 60 * 1000;
@@ -154,6 +155,81 @@ export function getIpPenaltyRemainingSec(ipHash) {
   }
   if (until > 0) _penalties.delete(penKey);
   return 0;
+}
+
+export async function checkSlidingRateLimitDistributed(context, bucketName, key, windows = []) {
+  const cleanKey = String(key || "").trim();
+  if (!cleanKey) return { ok: true, retryAfterSec: 0, penalized: false };
+  if (isSupabaseConfigured(context)) {
+    try {
+      const res = await dbRpc(
+        context,
+        "check_sliding_rate_limit",
+        { p_bucket: String(bucketName || "default"), p_key: cleanKey, p_windows: windows },
+        { timeoutMs: 3500 }
+      );
+      if (res && typeof res === "object") {
+        return {
+          ok: Boolean(res.ok),
+          retryAfterSec: Math.max(0, Number(res.retry_after_sec || 0) || 0),
+          penalized: Boolean(res.penalized),
+        };
+      }
+    } catch {
+      // Fall back to in-memory limiter if DB RPC momentarily times out
+    }
+  }
+  return checkSlidingRateLimit(bucketName, cleanKey, windows);
+}
+
+export async function recordAbuseStrikeDistributed(
+  context,
+  ipHash,
+  { threshold1 = 4, block1Ms = 10 * 60 * 1000, threshold2 = 8, block2Ms = 60 * 60 * 1000 } = {}
+) {
+  const cleanHash = String(ipHash || "").trim();
+  if (!cleanHash) return { penalized: false, retryAfterSec: 0, strikes: 0 };
+  if (isSupabaseConfigured(context)) {
+    try {
+      const res = await dbRpc(
+        context,
+        "record_abuse_strike",
+        {
+          p_ip_hash: cleanHash,
+          p_threshold1: threshold1,
+          p_block1_ms: block1Ms,
+          p_threshold2: threshold2,
+          p_block2_ms: block2Ms,
+        },
+        { timeoutMs: 3500 }
+      );
+      if (res && typeof res === "object") {
+        return {
+          penalized: Boolean(res.penalized),
+          retryAfterSec: Math.max(0, Number(res.retry_after_sec || 0) || 0),
+          strikes: Math.max(0, Number(res.strikes || 0) || 0),
+        };
+      }
+    } catch {
+      // Fallback to in-memory strike tracker
+    }
+  }
+  return recordAbuseStrike(cleanHash, { threshold1, block1Ms, threshold2, block2Ms });
+}
+
+export async function getIpPenaltyRemainingSecDistributed(context, ipHash) {
+  const cleanHash = String(ipHash || "").trim();
+  if (!cleanHash) return 0;
+  if (isSupabaseConfigured(context)) {
+    try {
+      const sec = await dbRpc(context, "get_ip_penalty_remaining", { p_ip_hash: cleanHash }, { timeoutMs: 3000 });
+      const n = Number(sec || 0);
+      if (Number.isFinite(n) && n >= 0) return Math.floor(n);
+    } catch {
+      // Fallback to in-memory check
+    }
+  }
+  return getIpPenaltyRemainingSec(cleanHash);
 }
 
 export function _resetRateLimitForTests() {

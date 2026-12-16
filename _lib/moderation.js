@@ -1,9 +1,8 @@
-import { readLatestJsonAsset, writeVersionedJsonAsset } from "./data_store.js";
+import { getAppSetting, isSupabaseConfigured, setAppSetting } from "./db.js";
 
-export const MODERATION_RULES_PREFIX = "moderation_rules";
+export const MODERATION_RULES_SETTING_KEY = "moderation_rules";
 
 const RULES_CACHE_TTL_MS = 20 * 1000;
-const _rulesCache = new Map(); // repo -> { ts, rules }
 
 const ZERO_WIDTH_RE = /[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u00ad]/g;
 const COMPACT_SEP_RE = /[\s_\-.*|/\\·•~`'\"!@#$%^&()+=[\]{}<>?？!！,，。、:：;；]+/g;
@@ -182,28 +181,21 @@ export function normalizeModerationRules(raw) {
   return base;
 }
 
-export async function loadDynamicModerationRules(repo, token, { forceRefresh = false } = {}) {
-  if (!repo) return createDefaultModerationRules();
-  const now = Date.now();
-  const cached = _rulesCache.get(repo);
-  if (!forceRefresh && cached && (now - cached.ts) < RULES_CACHE_TTL_MS && cached.rules) {
-    return normalizeModerationRules(cached.rules);
-  }
-  if (!token) {
-    return cached && cached.rules ? normalizeModerationRules(cached.rules) : createDefaultModerationRules();
-  }
+export async function loadDynamicModerationRules(context, { forceRefresh = false } = {}) {
+  if (!isSupabaseConfigured(context)) return createDefaultModerationRules();
   try {
-    const res = await readLatestJsonAsset(repo, token, MODERATION_RULES_PREFIX, { forceRefresh, timeoutMs: 8000 });
-    const rules = normalizeModerationRules(res && res.exists ? res.data : null);
-    _rulesCache.set(repo, { ts: Date.now(), rules });
-    return rules;
+    const raw = await getAppSetting(context, MODERATION_RULES_SETTING_KEY, {
+      forceRefresh,
+      ttlMs: RULES_CACHE_TTL_MS,
+    });
+    return normalizeModerationRules(raw);
   } catch {
-    return cached && cached.rules ? normalizeModerationRules(cached.rules) : createDefaultModerationRules();
+    return createDefaultModerationRules();
   }
 }
 
-export async function saveDynamicModerationRules(repo, token, patch = {}) {
-  const current = await loadDynamicModerationRules(repo, token, { forceRefresh: true });
+export async function saveDynamicModerationRules(context, patch = {}) {
+  const current = await loadDynamicModerationRules(context, { forceRefresh: true });
   const merged = {
     schema_version: 1,
     updated_at: new Date().toISOString(),
@@ -228,8 +220,7 @@ export async function saveDynamicModerationRules(repo, token, patch = {}) {
   };
   const nextDoc = normalizeModerationRules(merged);
   nextDoc.updated_at = merged.updated_at;
-  await writeVersionedJsonAsset(repo, token, MODERATION_RULES_PREFIX, nextDoc);
-  _rulesCache.set(repo, { ts: Date.now(), rules: nextDoc });
+  await setAppSetting(context, MODERATION_RULES_SETTING_KEY, nextDoc);
   return nextDoc;
 }
 

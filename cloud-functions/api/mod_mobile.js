@@ -10,22 +10,20 @@ import {
   verifyUploadToken,
 } from "../../_lib/auth.js";
 import { bytesToAscii, concatBytes } from "../../_lib/bytes.js";
-import {
-  createDraftRelease,
-  createPublishedRelease,
-  deleteGitTag,
-  deleteRelease,
-  deleteReleaseAsset,
-  downloadReleaseAsset,
-  getIndexJson,
-  getReleaseById,
-  getReleaseByTag,
-  putIndexJson,
-  uploadReleaseAsset,
-} from "../../_lib/github.js";
+import { getModById, patchModRecord, stripPrivateModFields } from "../../_lib/db.js";
 import { extractReleaseTagFromMod } from "../../_lib/media.js";
 import { auditPckBuffer } from "../../_lib/pck_audit.js";
 import { guardNotPaused } from "../../_lib/service_state.js";
+import {
+  createStagingContainer,
+  deleteBinaryAsset,
+  deleteStagingContainer,
+  downloadBinaryAsset,
+  getOrCreateMediaContainer,
+  getPublishedContainerByTag,
+  getStagingContainer,
+  uploadBinaryAsset,
+} from "../../_lib/storage.js";
 import {
   buildMobilePackageRecord,
   isMobilePckAssetName,
@@ -59,9 +57,6 @@ export async function onRequestPost(context) {
     if (pausedResp) return pausedResp;
     const token = getEnv(context, "GITHUB_TOKEN", "");
     const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    if (!token) {
-      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
-    }
 
     const reqUrl = new URL(context.request.url);
     const contentType = String(context.request.headers.get("content-type") || "").toLowerCase();
@@ -69,6 +64,9 @@ export async function onRequestPost(context) {
 
     // 分片二进制上传：?action=part&token=...&part=i
     if (urlAction === "part" || (!contentType.includes("application/json") && reqUrl.searchParams.get("token"))) {
+      if (!token) {
+        return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
+      }
       const uploadToken = reqUrl.searchParams.get("token") || "";
       const partIdx = parseInt(reqUrl.searchParams.get("part") || "0", 10);
       const verified = verifyUploadToken(context, uploadToken);
@@ -94,12 +92,12 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: `分片大小异常 (${chunkBuf.byteLength} bytes)` }, 400);
       }
       if (partIdx === 0 && bytesToAscii(chunkBuf.subarray(0, 4)) !== "GDPC") {
-        await deleteRelease(repo, token, tok.release_id).catch(() => {});
+        await deleteStagingContainer(repo, token, tok.release_id, tok.draft_tag || "");
         return jsonResponse({ ok: false, error: "手机优化版文件魔数不是 GDPC，已拒绝并清理草稿" }, 400);
       }
 
-      const draftRel = await getReleaseById(repo, token, tok.release_id);
-      await uploadReleaseAsset(
+      const draftRel = await getStagingContainer(repo, token, tok.release_id);
+      await uploadBinaryAsset(
         repo,
         token,
         draftRel.upload_url,
@@ -134,46 +132,45 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: "请提供创作者更新码，或作者代号 + 通用更新码" }, 400);
       }
 
-      const { index } = await getIndexJson(repo, token);
-      const existing = (index.mods || []).find((m) => m.id === modId);
+      const existing = await getModById(context, modId);
       if (!existing) return jsonResponse({ ok: false, error: `未找到已上架的 MOD ID: ${modId}` }, 404);
       if (!verifyModCredential(existing, { updateKey, authorId, masterKey })) {
         return jsonResponse({ ok: false, error: "创作者更新码校验失败，无权修改他人 MOD" }, 403);
       }
 
-      const relTag = String((existing.mobile_package && existing.mobile_package.release_tag) || existing.release_tag || existing.media_release_tag || "").trim();
-      if (relTag) {
+      const relTag = String(
+        (existing.mobile_package && existing.mobile_package.release_tag) ||
+          existing.release_tag ||
+          existing.media_release_tag ||
+          ""
+      ).trim();
+      if (relTag && token) {
         try {
-          const rel = await getReleaseByTag(repo, token, relTag);
-          const oldMobileAssets = (Array.isArray(rel.assets) ? rel.assets : []).filter((a) => isMobilePckAssetName(a.name));
-          await Promise.all(oldMobileAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false)));
+          const rel = await getPublishedContainerByTag(repo, token, relTag);
+          const oldMobileAssets = (Array.isArray(rel.assets) ? rel.assets : []).filter((a) =>
+            isMobilePckAssetName(a.name)
+          );
+          await Promise.all(oldMobileAssets.map((a) => deleteBinaryAsset(repo, token, a.id).catch(() => false)));
         } catch {
           // best-effort cleanup
         }
       }
 
-      let updatedMod = null;
-      await putIndexJson(
-        repo,
-        token,
-        (idx) => {
-          const list = Array.isArray(idx.mods) ? idx.mods : [];
-          const target = list.find((m) => m.id === modId);
-          if (!target) {
-            const err = new Error(`未找到已上架的 MOD ID: ${modId}`);
-            err.status = 404;
-            throw err;
-          }
-          target.mobile_package = null;
-          target.dual_platform = false;
-          target.updated_at = new Date().toISOString();
-          updatedMod = { ...target };
-          return idx;
-        },
-        `Clear mobile package (${modId})`
-      );
-      if (updatedMod) delete updatedMod.update_key_hash;
-      return jsonResponse({ ok: true, action: "clear", mod: updatedMod, message: "已移除手机优化版 .pck" });
+      const updatedMod = await patchModRecord(context, modId, {
+        mobile_package: null,
+        dual_platform: false,
+        updated_at: new Date().toISOString(),
+      });
+      return jsonResponse({
+        ok: true,
+        action: "clear",
+        mod: stripPrivateModFields(updatedMod),
+        message: "已移除手机优化版 .pck",
+      });
+    }
+
+    if (!token) {
+      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN 环境变量" }, 500);
     }
 
     if (action === "init") {
@@ -201,11 +198,13 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: "手机优化版体积需在 32 B ~ 25 MB 之间" }, 400);
       }
       if (clientAudit && clientAudit.level === "blocked") {
-        return jsonResponse({ ok: false, error: `本地安检拒收：${clientAudit.blocked_reason || "包含违禁文件或加密"}` }, 400);
+        return jsonResponse(
+          { ok: false, error: `本地安检拒收：${clientAudit.blocked_reason || "包含违禁文件或加密"}` },
+          400
+        );
       }
 
-      const { index } = await getIndexJson(repo, token);
-      const existing = (index.mods || []).find((m) => m.id === modId);
+      const existing = await getModById(context, modId);
       if (!existing) return jsonResponse({ ok: false, error: `未找到已上架的 MOD ID: ${modId}` }, 404);
       if (!verifyModCredential(existing, { updateKey, authorId, masterKey })) {
         return jsonResponse({ ok: false, error: "创作者更新码校验失败，无权修改他人 MOD" }, 403);
@@ -218,7 +217,7 @@ export async function onRequestPost(context) {
       }
 
       const subId = `msub_${Date.now().toString(36)}_${randomTokenStr(4).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6)}`;
-      const draftRelease = await createDraftRelease(repo, token, {
+      const draftRelease = await createStagingContainer(repo, token, {
         tagName: `mpending-${subId}`,
         name: `[手机版暂存] ${existing.title || modId}`,
         body: `mod_id=${modId}\nfilename=${filename}\nsha256=${sha256}`,
@@ -258,11 +257,10 @@ export async function onRequestPost(context) {
       }
 
       const cleanupDraft = async () => {
-        await deleteRelease(repo, token, tok.release_id).catch(() => {});
-        if (tok.draft_tag) await deleteGitTag(repo, token, tok.draft_tag).catch(() => {});
+        await deleteStagingContainer(repo, token, tok.release_id, tok.draft_tag || "");
       };
 
-      const draftRel = await getReleaseById(repo, token, tok.release_id);
+      const draftRel = await getStagingContainer(repo, token, tok.release_id);
       const draftAssets = Array.isArray(draftRel.assets) ? draftRel.assets : [];
       const totalParts = Number(tok.total_parts || 1);
       const partAssets = [];
@@ -275,9 +273,7 @@ export async function onRequestPost(context) {
         partAssets.push(a);
       }
 
-      const partBufs = await Promise.all(
-        partAssets.map((a) => downloadReleaseAsset(repo, token, a.id, 25000))
-      );
+      const partBufs = await Promise.all(partAssets.map((a) => downloadBinaryAsset(repo, token, a.id, 25000)));
       const fullBuf = concatBytes(partBufs);
       if (fullBuf.byteLength !== Number(tok.expected_size)) {
         await cleanupDraft();
@@ -314,44 +310,30 @@ export async function onRequestPost(context) {
         );
       }
 
-      const { index } = await getIndexJson(repo, token);
-      const existing = (index.mods || []).find((m) => m.id === tok.mod_id);
+      const existing = await getModById(context, tok.mod_id);
       if (!existing) {
         await cleanupDraft();
         return jsonResponse({ ok: false, error: `未找到已上架的 MOD ID: ${tok.mod_id}` }, 404);
       }
 
-      let targetRelease = null;
-      let resolvedTag = String(
+      const shortTs = Date.now().toString(36).slice(-4);
+      const preferredTag = String(
         existing.release_tag || existing.media_release_tag || extractReleaseTagFromMod(existing) || ""
       ).trim();
-      if (resolvedTag) {
-        try {
-          targetRelease = await getReleaseByTag(repo, token, resolvedTag);
-        } catch {
-          targetRelease = null;
-        }
-      }
-      let createdNewMediaTag = false;
-      if (!targetRelease) {
-        const shortTs = Date.now().toString(36).slice(-4);
-        resolvedTag = `media-${sanitizeTagPart(tok.mod_id)}-${shortTs}`;
-        targetRelease = await createPublishedRelease(repo, token, {
-          tagName: resolvedTag,
+      const { container: targetRelease, tag: resolvedTag, created: createdNewMediaTag } =
+        await getOrCreateMediaContainer(repo, token, {
+          preferredTag,
+          fallbackTag: `media-${sanitizeTagPart(tok.mod_id)}-${shortTs}`,
           name: `[手机版/附件] ${existing.title || tok.mod_id}`,
           body: `MOD ${tok.mod_id} 手机优化版与媒体附件`,
         });
-        createdNewMediaTag = true;
-      }
 
       const existingAssets = Array.isArray(targetRelease.assets) ? targetRelease.assets : [];
       const oldMobileAssets = existingAssets.filter((a) => isMobilePckAssetName(a.name));
-      await Promise.all(
-        oldMobileAssets.map((a) => deleteReleaseAsset(repo, token, a.id).catch(() => false))
-      );
+      await Promise.all(oldMobileAssets.map((a) => deleteBinaryAsset(repo, token, a.id).catch(() => false)));
 
       const safeMobileName = makeSafeMobileAssetName(tok.mod_id, tok.filename);
-      const uploadedMobile = await uploadReleaseAsset(
+      const uploadedMobile = await uploadBinaryAsset(
         repo,
         token,
         targetRelease.upload_url,
@@ -373,37 +355,22 @@ export async function onRequestPost(context) {
         resolvedTag
       );
 
-      let updatedMod = null;
-      await putIndexJson(
-        repo,
-        token,
-        (idx) => {
-          const list = Array.isArray(idx.mods) ? idx.mods : [];
-          const target = list.find((m) => m.id === tok.mod_id);
-          if (!target) {
-            const err = new Error(`未找到已上架的 MOD ID: ${tok.mod_id}`);
-            err.status = 404;
-            throw err;
-          }
-          if (createdNewMediaTag && !target.media_release_tag) {
-            target.media_release_tag = resolvedTag;
-          }
-          target.mobile_package = mobilePkg;
-          target.dual_platform = true;
-          target.updated_at = new Date().toISOString();
-          updatedMod = { ...target };
-          return idx;
-        },
-        `Update mobile package (${tok.mod_id})`
-      );
+      const patch = {
+        mobile_package: mobilePkg,
+        dual_platform: true,
+        updated_at: new Date().toISOString(),
+      };
+      if (createdNewMediaTag && !existing.media_release_tag) {
+        patch.media_release_tag = resolvedTag;
+      }
 
+      const updatedMod = await patchModRecord(context, tok.mod_id, patch);
       await cleanupDraft();
 
-      if (updatedMod) delete updatedMod.update_key_hash;
       return jsonResponse({
         ok: true,
         action: "complete",
-        mod: updatedMod,
+        mod: stripPrivateModFields(updatedMod),
         mobile_package: mobilePkg,
         server_audit: mobileAudit,
         message: "手机优化版 .pck 已上传并立即生效，已自动亮起「📱 双端通用」标签！",

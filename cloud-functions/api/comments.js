@@ -1,31 +1,27 @@
 import {
   checkAdminSecret,
   deriveAuthorKeyHash,
-  getEnv,
-  getReadToken,
   jsonResponse,
   optionsResponse,
-  timingSafeEqualStr,
   validateAuthorCredentials,
   verifyModCredential,
 } from "../../_lib/auth.js";
 import {
   createModComment,
   deleteModComment,
-  getCommentsMeta,
   getModComments,
   pinModComment,
   toggleModCommentsEnabled,
 } from "../../_lib/comments.js";
-import { getPublicIndexJson } from "../../_lib/github.js";
+import { getModById, getModsByUpdateKeyHash } from "../../_lib/db.js";
 import { getExtraBlockWords } from "../../_lib/moderation.js";
 import {
   checkBodySizeLimit,
-  checkSlidingRateLimit,
+  checkSlidingRateLimitDistributed,
   extractClientIp,
-  getIpPenaltyRemainingSec,
+  getIpPenaltyRemainingSecDistributed,
   hashClientIp,
-  recordAbuseStrike,
+  recordAbuseStrikeDistributed,
 } from "../../_lib/rate_limit.js";
 import { guardNotPaused } from "../../_lib/service_state.js";
 
@@ -56,14 +52,10 @@ export async function onRequestGet(context) {
       return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
     }
 
-    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getReadToken(context);
     const fallbackIp = getClientIp(context.request);
-
-    const res = await getModComments(repo, token, modId, {
+    const res = await getModComments(context, modId, {
       clientId,
       fallbackIp,
-      forceRefresh: nocache,
     });
     const cacheHeader =
       !nocache && !clientId
@@ -89,23 +81,6 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: sizeCheck.error }, sizeCheck.status);
     }
 
-    const repo = getEnv(context, "GITHUB_REPO", "Mudskipper99/gensokyo-workshop");
-    const token = getEnv(context, "GITHUB_TOKEN", "");
-    const readToken = getReadToken(context);
-    if (!token) {
-      return jsonResponse({ ok: false, error: "服务端未配置 GITHUB_TOKEN，暂无法操作评论区" }, 500);
-    }
-
-    const loadModOrIndex = async (targetModId) => {
-      const { index } = await getPublicIndexJson(repo, readToken);
-      let mods = Array.isArray(index && index.mods) ? index.mods : [];
-      if (targetModId && !mods.find((m) => m.id === targetModId)) {
-        const fresh = await getPublicIndexJson(repo, readToken, { forceRefresh: true });
-        mods = Array.isArray(fresh && fresh.index && fresh.index.mods) ? fresh.index.mods : mods;
-      }
-      return mods;
-    };
-
     const body = await context.request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return jsonResponse({ ok: false, error: "请求体必须是合法 JSON" }, 400);
@@ -124,7 +99,7 @@ export async function onRequestPost(context) {
 
     if (action === "create" || action === "delete_own") {
       isPlayerWriteAction = true;
-      const penSec = getIpPenaltyRemainingSec(reqIpHash);
+      const penSec = await getIpPenaltyRemainingSecDistributed(context, reqIpHash);
       if (penSec > 0) {
         return rateLimitResponse(`触发异常频繁/违规保护，请 ${penSec} 秒后再试`, penSec);
       }
@@ -132,15 +107,15 @@ export async function onRequestPost(context) {
         { windowMs: 60 * 1000, maxHits: 4, blockMs: 60 * 1000 },
         { windowMs: 10 * 60 * 1000, maxHits: 15, blockMs: 5 * 60 * 1000 },
       ];
-      const ipLim = checkSlidingRateLimit("cmt_ip", reqIpHash || "anon", ipWindows);
+      const ipLim = await checkSlidingRateLimitDistributed(context, "cmt_ip", reqIpHash || "anon", ipWindows);
       if (!ipLim.ok) {
-        recordAbuseStrike(reqIpHash);
+        await recordAbuseStrikeDistributed(context, reqIpHash);
         return rateLimitResponse(`操作过于频繁，请 ${ipLim.retryAfterSec} 秒后再试`, ipLim.retryAfterSec);
       }
       if (clientId) {
-        const cidLim = checkSlidingRateLimit("cmt_cid", clientId, ipWindows);
+        const cidLim = await checkSlidingRateLimitDistributed(context, "cmt_cid", clientId, ipWindows);
         if (!cidLim.ok) {
-          recordAbuseStrike(reqIpHash);
+          await recordAbuseStrikeDistributed(context, reqIpHash);
           return rateLimitResponse(`账号操作过于频繁，请 ${cidLim.retryAfterSec} 秒后再试`, cidLim.retryAfterSec);
         }
       }
@@ -148,12 +123,7 @@ export async function onRequestPost(context) {
 
     if (action === "create") {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
-      const mods = await loadModOrIndex(modId);
-      const existing = mods.find((m) => m.id === modId);
-      if (!existing) {
-        return jsonResponse({ ok: false, error: `未找到已上架的 MOD: ${modId}` }, 404);
-      }
-      const res = await createModComment(repo, token, {
+      const res = await createModComment(context, {
         modId,
         nickname: body.nickname || "",
         content: body.content || "",
@@ -168,7 +138,7 @@ export async function onRequestPost(context) {
 
     if (action === "delete_own") {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
-      const res = await deleteModComment(repo, token, {
+      const res = await deleteModComment(context, {
         modId,
         commentId: body.comment_id || "",
         clientId,
@@ -179,10 +149,8 @@ export async function onRequestPost(context) {
     }
 
     if (action === "author_list") {
-      const mods = await loadModOrIndex(modId);
-
       if (modId) {
-        const targetMod = mods.find((m) => m.id === modId);
+        const targetMod = await getModById(context, modId);
         if (!targetMod) {
           return jsonResponse({ ok: false, error: `未找到已上架的 MOD: ${modId}` }, 404);
         }
@@ -190,8 +158,7 @@ export async function onRequestPost(context) {
         if (!adminOk && !verifyModCredential(targetMod, { updateKey, authorId, masterKey })) {
           return jsonResponse({ ok: false, error: "创作者更新码校验失败，无权维护该 MOD 评论区" }, 403);
         }
-        const res = await getModComments(repo, token, modId, {
-          forceRefresh: true,
+        const res = await getModComments(context, modId, {
           includeIpHash: adminOk,
         });
         return jsonResponse({
@@ -208,29 +175,21 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: cred.error }, 400);
       }
       const targetHash = deriveAuthorKeyHash(cred.authorId, cred.masterKey);
-      const myMods = mods.filter(
-        (m) => m && m.update_key_hash && timingSafeEqualStr(m.update_key_hash, targetHash)
-      );
-      const meta = await getCommentsMeta(repo, token, { forceRefresh: true });
-      const metaMap = (meta && meta.mods) || {};
-      const summaries = myMods.map((m) => {
-        const rec = metaMap[m.id] || {};
-        return {
-          mod_id: m.id,
-          title: m.title,
-          version: m.version,
-          comment_count: Number(rec.count || 0),
-          comments_enabled: rec.enabled === undefined ? true : Boolean(rec.enabled),
-          last_comment_at: rec.last_comment_at || "",
-        };
-      });
+      const myMods = await getModsByUpdateKeyHash(context, targetHash);
+      const summaries = myMods.map((m) => ({
+        mod_id: m.id,
+        title: m.title,
+        version: m.version,
+        comment_count: Number(m.comment_count || 0),
+        comments_enabled: m.comments_enabled === undefined ? true : Boolean(m.comments_enabled),
+        last_comment_at: m.last_comment_at || "",
+      }));
       return jsonResponse({ ok: true, action: "author_list", total: summaries.length, mods: summaries });
     }
 
     if (["author_reply", "author_delete", "author_pin", "author_toggle"].includes(action)) {
       if (!modId) return jsonResponse({ ok: false, error: "缺少 mod_id 参数" }, 400);
-      const mods = await loadModOrIndex(modId);
-      const targetMod = mods.find((m) => m.id === modId);
+      const targetMod = await getModById(context, modId);
       if (!targetMod) {
         return jsonResponse({ ok: false, error: `未找到已上架的 MOD: ${modId}` }, 404);
       }
@@ -241,7 +200,7 @@ export async function onRequestPost(context) {
       }
 
       if (action === "author_reply") {
-        const res = await createModComment(repo, token, {
+        const res = await createModComment(context, {
           modId,
           nickname: body.nickname || targetMod.author || "MOD 作者",
           content: body.content || "",
@@ -255,7 +214,7 @@ export async function onRequestPost(context) {
       }
 
       if (action === "author_delete") {
-        const res = await deleteModComment(repo, token, {
+        const res = await deleteModComment(context, {
           modId,
           commentId: body.comment_id || "",
           clientId,
@@ -266,7 +225,7 @@ export async function onRequestPost(context) {
       }
 
       if (action === "author_pin") {
-        const res = await pinModComment(repo, token, {
+        const res = await pinModComment(context, {
           modId,
           commentId: body.comment_id || "",
           pinned: body.pinned === undefined ? true : Boolean(body.pinned),
@@ -280,7 +239,7 @@ export async function onRequestPost(context) {
       }
 
       if (action === "author_toggle") {
-        const res = await toggleModCommentsEnabled(repo, token, {
+        const res = await toggleModCommentsEnabled(context, {
           modId,
           enabled: body.enabled,
         });
@@ -297,10 +256,15 @@ export async function onRequestPost(context) {
   } catch (err) {
     const status = err && err.status >= 400 && err.status < 600 ? err.status : 500;
     if (isPlayerWriteAction && (status === 429 || (err && err.blocked))) {
-      recordAbuseStrike(reqIpHash);
+      await recordAbuseStrikeDistributed(context, reqIpHash).catch(() => {});
     }
     const resp = jsonResponse(
-      { ok: false, blocked: Boolean(err && err.blocked), category: (err && err.category) || "", error: (err && err.message) || String(err) },
+      {
+        ok: false,
+        blocked: Boolean(err && err.blocked),
+        category: (err && err.category) || "",
+        error: (err && err.message) || String(err),
+      },
       status
     );
     if (status === 429 || (err && err.retryAfter)) {
