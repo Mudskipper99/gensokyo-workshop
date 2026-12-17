@@ -18,9 +18,14 @@ import {
 
 const API_BASE = "https://api.github.com";
 const CHUNK_BYTES = 750000;
-const MAX_HOTFIX_BYTES = 4.5 * 1024 * 1024;
+const MAX_HOTFIX_BYTES = 10 * 1024 * 1024;
+const MAX_HOTFIX_PARTS = 16;
 const MAX_PART_BYTES = 1.2 * 1024 * 1024;
 const UNTAGGED_RELEASE_RE = /\/releases\/download\/untagged-[^/]+\//i;
+
+function validPartCount(count) {
+  return Number.isInteger(count) && count >= 1 && count <= MAX_HOTFIX_PARTS;
+}
 
 export function onRequestOptions() {
   return optionsResponse();
@@ -153,17 +158,17 @@ export async function onRequestPost(context) {
       const version = String(body.version || "").trim();
       const changelog = String(body.changelog || "").trim().slice(0, 4000);
       const size = Number(body.size || 0);
-      const totalParts = parseInt(body.total_parts || "1", 10);
+      const totalParts = Number(body.total_parts ?? 1);
       const expectedSha = String(body.sha256 || "").trim().toLowerCase();
 
       if (!version || version.length > 32) {
         return jsonResponse({ ok: false, error: "缺少有效版本号（例如 v1.80.2）" }, 400);
       }
-      if (!Number.isFinite(size) || size < 100 || size > MAX_HOTFIX_BYTES) {
-        return jsonResponse({ ok: false, error: "热更新补丁包体积无效或超过 4.5 MB 上限" }, 400);
+      if (!Number.isInteger(size) || size < 100 || size > MAX_HOTFIX_BYTES) {
+        return jsonResponse({ ok: false, error: "热更新补丁包体积无效或超过 10 MiB 上限" }, 400);
       }
-      if (!Number.isInteger(totalParts) || totalParts < 1 || totalParts > 10) {
-        return jsonResponse({ ok: false, error: "分片数量必须在 1~10 之间" }, 400);
+      if (!validPartCount(totalParts)) {
+        return jsonResponse({ ok: false, error: `分片数量必须在 1~${MAX_HOTFIX_PARTS} 之间` }, 400);
       }
 
       const { tagName, assetName } = makeAssetMeta(version);
@@ -185,8 +190,8 @@ export async function onRequestPost(context) {
 
     if (action === "part") {
       const releaseId = Number(reqUrl.searchParams.get("release_id") || 0);
-      const partIdx = parseInt(reqUrl.searchParams.get("part") || "0", 10);
-      if (!Number.isFinite(releaseId) || releaseId <= 0 || !Number.isInteger(partIdx) || partIdx < 0 || partIdx >= 10) {
+      const partIdx = Number(reqUrl.searchParams.get("part") ?? 0);
+      if (!Number.isFinite(releaseId) || releaseId <= 0 || !Number.isInteger(partIdx) || partIdx < 0 || partIdx >= MAX_HOTFIX_PARTS) {
         return jsonResponse({ ok: false, error: "缺少合法的 release_id 或 part 序号" }, 400);
       }
 
@@ -215,8 +220,14 @@ export async function onRequestPost(context) {
       const changelog = String(body.changelog || "").trim().slice(0, 4000);
       const expectedSha = String(body.sha256 || "").trim().toLowerCase();
       const requireFull = Boolean(body.require_full);
-      const totalParts = parseInt(body.total_parts || "1", 10);
-      const expectedSize = Number(body.size || 0);
+      const totalParts = Number(body.total_parts ?? 1);
+      const expectedSize = Number(body.size ?? 0);
+      if (!validPartCount(totalParts)) {
+        return jsonResponse({ ok: false, error: `分片数量必须在 1~${MAX_HOTFIX_PARTS} 之间` }, 400);
+      }
+      if (!Number.isInteger(expectedSize) || expectedSize < 0 || expectedSize > MAX_HOTFIX_BYTES) {
+        return jsonResponse({ ok: false, error: "热更新补丁包体积无效或超过 10 MiB 上限" }, 400);
+      }
 
       if (!Number.isFinite(releaseId) || releaseId <= 0 || !version) {
         return jsonResponse({ ok: false, error: "缺少合法的 release_id 或版本号" }, 400);
@@ -293,7 +304,7 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: "上传的文件不是有效的 .zip 热更新补丁包" }, 400);
     }
     if (zipBuf.byteLength > MAX_HOTFIX_BYTES) {
-      return jsonResponse({ ok: false, error: "补丁包体积超过 4.5 MB，请确认上传的是热更新补丁包而非完整整合包" }, 400);
+      return jsonResponse({ ok: false, error: "补丁包体积超过 10 MiB，请确认上传的是热更新补丁包而非完整整合包" }, 400);
     }
 
     const actualSha = await sha256HexAsync(zipBuf);

@@ -259,7 +259,7 @@
             <input type="file" id="fwJsonFile" accept=".json" onchange="onFwJsonPicked(this)" />
           </div>
           <div>
-            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">2. 选择热更新补丁包 (.zip，必须 ≤ 4.5 MB) *</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">2. 选择热更新补丁包 (.zip，必须 ≤ 10 MiB) *</div>
             <input type="file" id="fwZipFile" accept=".zip" />
           </div>
         </div>
@@ -425,7 +425,7 @@
       const file = fileInput.files && fileInput.files[0];
       if (!ver) return toast("请填写新版本号（例如 v1.63）");
       if (!file) return toast("请先选择热更新补丁包 (.zip)");
-      if (file.size > 4.5 * 1024 * 1024) return toast("❌ 文件超过 4.5 MB，请确认选的是「热更新补丁」压缩包而非完整整合包！");
+      if (file.size > 10 * 1024 * 1024) return toast("❌ 文件超过 10 MiB，请确认选的是「热更新补丁」压缩包而非完整整合包！");
       if (!confirm(`确定向所有玩家推送框架热更新 ${ver} 吗？`)) return;
 
       const btn = document.getElementById("btnPublishFw");
