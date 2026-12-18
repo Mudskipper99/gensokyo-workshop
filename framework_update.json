@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "version": "v2.19.1",
-  "changelog": "东方幻想绘卷 v2.19.1 · AI 响应保护兼容更新\n\n当游戏通过清影的 AI 优化代理 v0.4.0 处理请求时，绘卷将「保守修复」临时切为「仅检查」。代理停止或游戏改回直连接口后，绘卷恢复原选择。仅安装代理不会触发切换。原先选择「关闭」或「仅检查」的设置保持不变。\n\n按 F12 打开「护盾与体检」，在「AI 响应保护」查看当前生效状态。下拉框保留你的选择。绘卷不会更改代理、接口地址或剧情内容。代理自己的重写和补写选项仍由代理控制。\n\n升级前退出游戏和绘卷，备份原框架目录。将补丁解压至含 version.json 的绘卷根目录，合并目录并覆盖同名文件。不要放进游戏 mods。重新启动绘卷，核对版本 v2.19.1。",
-  "patch_filename": "gensokyo_hotfix_v2.19.1.zip",
-  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v2.19.1-t9zll/gensokyo_hotfix_v2.19.1.zip",
-  "patch_asset_id": 896873648,
-  "patch_sha256": "51675b77d820858f36c0ab27719a12e5ab95cade8a328c00cb678fce569a9c7b",
-  "patch_size": 4435168,
+  "version": "v2.19.2",
+  "changelog": "东方幻想绘卷 v2.19.2 · 修复幻想工坊误降级\n\n工坊主服务暂不可用时，备用清单会显示记录时间，仅供浏览。恢复后刷新即可继续安装和更新。备用清单不会覆盖原有的前置依赖缓存。\n\n只有可确认的更高版本才提示升级。安装前和写入前都会检查本地版本，避免旧页面覆盖新版。若之前已被降级，请在主服务恢复后刷新并安装较新版本。\n\n手动更新前请退出游戏和绘卷，备份框架目录。将补丁解压至含 version.json 的绘卷根目录并覆盖同名文件，保留 data 目录。重新启动后确认版本为 v2.19.2。",
+  "patch_filename": "gensokyo_hotfix_v2.19.2.zip",
+  "patch_sha256": "48f537d6d4be5eb19aaa42893304f3f0dd38b93540450f3b5d742a87bc909b5a",
+  "patch_size": 4436466,
   "require_full_package": false,
-  "published_at": "2026-12-17T17:06:53.987Z"
+  "patch_asset_id": 901756405,
+  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v2.19.2/gensokyo_hotfix_v2.19.2.zip",
+  "published_at": "2026-12-18T15:40:19Z"
 }
