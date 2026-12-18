@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "version": "v2.19.2",
-  "changelog": "东方幻想绘卷 v2.19.2 · 修复幻想工坊误降级\n\n工坊主服务暂不可用时，备用清单会显示记录时间，仅供浏览。恢复后刷新即可继续安装和更新。备用清单不会覆盖原有的前置依赖缓存。\n\n只有可确认的更高版本才提示升级。安装前和写入前都会检查本地版本，避免旧页面覆盖新版。若之前已被降级，请在主服务恢复后刷新并安装较新版本。\n\n手动更新前请退出游戏和绘卷，备份框架目录。将补丁解压至含 version.json 的绘卷根目录并覆盖同名文件，保留 data 目录。重新启动后确认版本为 v2.19.2。",
-  "patch_filename": "gensokyo_hotfix_v2.19.2.zip",
-  "patch_sha256": "48f537d6d4be5eb19aaa42893304f3f0dd38b93540450f3b5d742a87bc909b5a",
-  "patch_size": 4436466,
+  "version": "v2.19.3",
+  "changelog": "东方幻想绘卷 v2.19.3 · 工坊检查自动重试\n\n框架与 MOD 清单遇到临时网络错误或 429 限流时，会在等待预算内自动重试，最多两次。主站仍不可用时保留原有备用线路和防降级保护。投稿、评论和点赞不会因此重复发送。\n\n上传遇到限流时，会区分旧站额度、新站限流和来源不明的响应。排查连接问题时可查看绘卷目录 data/update_checks.jsonl。这里记录失败来源、重试间隔和恢复结果，保留最近两份日志。无需发送个人配置。",
+  "patch_filename": "gensokyo_hotfix_v2.19.3.zip",
+  "patch_sha256": "11ff94c71d6a8460c7b3cf58c24318318a3953e5b785541eeb537565fbbf0afd",
+  "patch_size": 4439436,
   "require_full_package": false,
-  "patch_asset_id": 901756405,
-  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v2.19.2/gensokyo_hotfix_v2.19.2.zip",
-  "published_at": "2026-12-18T15:40:19Z"
+  "patch_url": "https://github.com/Mudskipper99/gensokyo-workshop/releases/download/fw-v2.19.3/gensokyo_hotfix_v2.19.3.zip",
+  "patch_asset_id": 902077495,
+  "published_at": "2026-12-18T16:55:29Z"
 }
